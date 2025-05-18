@@ -1,4 +1,4 @@
-class Estado {
+export class Estado {
   idEstado: number;
   descripcion: string;
 
