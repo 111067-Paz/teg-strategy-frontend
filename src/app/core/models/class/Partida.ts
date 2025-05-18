@@ -8,6 +8,7 @@ import { Movimiento } from './Movimiento';
  */
 export class Partida {
   /**
+   *
    * Identificador de la partida.
    */
   id: number;
