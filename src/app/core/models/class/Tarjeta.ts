@@ -21,4 +21,5 @@ export class Tarjeta {
     this.figura = figura;
     this.pais = pais;
   }
+
 }

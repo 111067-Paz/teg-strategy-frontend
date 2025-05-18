@@ -16,4 +16,5 @@ export class Objetivo {
     this.id = id;
     this.descripcion = descripcion;
   }
+
 }
