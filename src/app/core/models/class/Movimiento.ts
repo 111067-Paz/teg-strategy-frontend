@@ -57,7 +57,7 @@ export class Movimiento {
     tipoMovimiento: string = '',
     paisJugador: Pais = new Pais(),
     paisAtacado: Pais | null = null,
-    jugador: Jugador = new Jugador(),
+    jugador: Jugador,
     fechaHora: Date = new Date(),
     tropasInvolucradas: number = 0,
     tarjetas: Tarjeta[] = []
