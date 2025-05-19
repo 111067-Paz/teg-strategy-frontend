@@ -1,9 +1,8 @@
-
-import { Jugador } from './Jugador';
-import { Color } from './Color';
-import { Pais } from './Pais';
-import { Tarjeta } from './Tarjeta';
-import { Objetivo } from './Objetivo';
+import {Jugador} from './Jugador';
+import {Color} from './Color';
+import {Pais} from './Pais';
+import {Tarjeta} from './Tarjeta';
+import {Objetivo} from './Objetivo';
 
 /**
  * Representa un jugador real que extiende la clase {@link Jugador}, heredando sus métodos y atributos.

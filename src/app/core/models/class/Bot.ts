@@ -1,8 +1,9 @@
-import { Jugador } from './Jugador';
-import { Color } from './Color';
-import { Pais } from './Pais';
-import { Tarjeta } from './Tarjeta';
-import { Objetivo } from './Objetivo';
+import {Jugador} from './Jugador';
+import {Color} from './Color';
+import {Pais} from './Pais';
+import {Tarjeta} from './Tarjeta';
+import {Objetivo} from './Objetivo';
+
 /**
  * Representa un bot que extiende la clase {@link Jugador}, heredando sus métodos y atributos.
  * Esta clase maneja la lógica específica del comportamiento de un jugador controlado por la computadora.
@@ -26,8 +27,8 @@ export class Bot extends Jugador {
    * Este metodo realiza la lógica de los movimientos estratégicos que deben cumplir las tropas del bot para atacar a otro país.
    */
   override atacar = (): void => {
-   // Lógica del bot para atacar
- };
+    // Lógica del bot para atacar
+  };
 
   /**
    * Este metodo implementa la lógica para reorganizar las tropas del bot moviéndolas entre sus países.
