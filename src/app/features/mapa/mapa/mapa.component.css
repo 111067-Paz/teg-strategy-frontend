@@ -1,0 +1,135 @@
+.teg-map-wrapper {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 66.67%;
+  overflow: hidden;
+  background: #f4e4bc;
+}
+
+.teg-map {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s ease;
+}
+
+/* Connection styles */
+.connection {
+  stroke: black;
+  stroke-width: 4;
+  stroke-dasharray: 4, 4;
+  stroke-opacity: 0.5;
+  pointer-events: none;
+
+}
+
+/* Continent styles */
+.continent-label {
+  font-family: 'Palatino', serif;
+  font-size: 24px;
+  font-weight: bold;
+  text-anchor: middle;
+  fill: #5d4037;
+  pointer-events: none;
+  font-style: italic;
+}
+
+.continent-bg {
+  opacity: 0.3;
+  stroke: #8b4513;
+  stroke-width: 1;
+}
+
+/* Country styles */
+.country {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.country path, .country polygon {
+  stroke-width: 1.5;
+  transition: all 0.3s ease;
+}
+
+.country:hover path, .country:hover polygon {
+  fill: #e6d5b8;
+  stroke-width: 2;
+  filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.2));
+}
+
+.country.selected path, .country.selected polygon {
+  fill: #d4b78c;
+  stroke-width: 2;
+  stroke: #5d4037;
+  filter: drop-shadow(3px 3px 3px rgba(0, 0, 0, 0.3));
+}
+
+.country-label {
+  font-family: 'Palatino', serif;
+  font-size: 10px;
+  text-anchor: middle;
+  fill: #5d4037;
+  pointer-events: none;
+  user-select: none;
+  font-style: italic;
+}
+
+/* Troop count styles */
+.troop-count-container {
+  pointer-events: none;
+}
+
+.troop-count-bg {
+  fill: #8b4513;
+  stroke: #f4e4bc;
+  stroke-width: 2;
+  filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.2));
+}
+
+.troop-count {
+  font-family: 'Palatino', serif;
+  font-size: 16px;
+  font-weight: bold;
+  text-anchor: middle;
+  fill: #f4e4bc;
+  user-select: none;
+}
+
+/* Animations */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.country.selected .troop-count-container {
+  animation: pulse 0.5s ease;
+}
+
+/* Continent-specific colors */
+#continent_north_america .continent-bg {
+  fill: #ffb74d;
+}
+
+#continent_south_america .continent-bg {
+  fill: #aed581;
+}
+
+#continent_europe .continent-bg {
+  fill: #9575cd;
+}
+
+#continent_africa .continent-bg {
+  fill: #ff8a65;
+}
+
+#continent_asia .continent-bg {
+  fill: #4db6ac;
+}
+
+#continent_oceania .continent-bg {
+  fill: #f06292;
+}

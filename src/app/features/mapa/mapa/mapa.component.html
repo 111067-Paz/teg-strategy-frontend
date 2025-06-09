@@ -1,0 +1,119 @@
+<div class="teg-map-wrapper">
+  <svg
+    #mapSvg
+    viewBox="0 50 1200 700"
+    xmlns="http://www.w3.org/2000/svg"
+    class="teg-map"
+  >
+    <!-- SVG embebido: países -->
+    <g id="continent_north_america" class="continent">
+      <path class="continent-bg"  fill="#FEB580" stroke="black"/>
+      <text x="420" y="320" class="continent-label">MAR DEL NORTE</text>
+
+      /* North American Countries */
+      /* CANADA */
+      <g id="canada"
+      data-country="canada"
+      transform="translate(169, 77) scale(1.5)">
+      <path d="M27 99.5L20 100.5L19 97L15 96V91.5L12.5 88.5V81L1 65.5L3 51.5L4 42L1 35.5H4L11 24.5L7.5 22L11 12.5C29.4539 3.96941 39.3558 2.31196 60 1L62.5 5H68L69 10.5L80.5 16L78.5 22L75.5 21L71.5 29L75.5 32V37L69 39L66.5 43L70 49.5L65 55L57 52.5L55.5 60.5L47 70L36.5 71L35.5 81L29 88.5L27 99.5Z" fill="#FEB580" stroke="black" />
+      <text x="30" y="50" class="country-label">Canadá</text>
+      </g>
+
+    /* YUKON */
+    <g id="yukon"
+    data-country="yukon"
+    transform="translate(111, 124) scale(1.5)">
+    <path d="M5 73.5L15 81L20.5 76.5L31.5 74H40L49.5 69.5L57.5 68L52.5 61.5L49.5 56.5V49L39 32.5L41.5 11.5L38.5 4.5L31.5 1L17 4.5V16.5L11 19.5L5 27.5H11L8.5 33.5L11 39.5L8.5 44.5L1 46.5V55L5 61.5V73.5Z" fill="#FEB580" stroke="black"/>
+    <text x="25" y="50" class="country-label">Yukón</text>
+    </g>
+
+    /* ALASKA */
+    <g id="alaska"
+    data-country="alaska"
+    transform="translate(68, 171) scale(1.5)">
+    <path d="M9 73V81.5L15 79.5L22.5 73L25 65.5L32.5 63L42 50L41 47.5L32.5 42V30L27.5 22.5H21.5V10L26.5 8.5V3.5L21.5 7L19 1L13.5 3.5L9 10L2.5 29L1 31.5V67.5L9 73Z" fill="#FEB580" stroke="black"/>
+    <text x="15" y="35" class="country-label" transform="rotate(-90 15 35)">Alaska</text>
+    </g>
+
+    /* GROENLANDIA */
+    <g id="groenlandia"
+    data-country="groenlandia"
+    transform="translate(310, 80) scale(1.5)">
+    <path d="M69 23L77.5 24C56.9663 11.1998 44.6127 5.72941 20 1H10L5.5 4L7.5 8.5L4 13.5L1 21L4 25L12 24L16.5 27.5L18 31L21 27.5L25.5 31V35L31.5 37.5L30 57.5L33 61.5L30 65.5L35 66.5L39.5 69.5V73L43 71V73L49.5 84.5L53 88L59 84.5L57.5 79.5L60 75.5V69.5L65.5 66.5L69 61.5L66.5 58.5V51.5L71 45.5L67.5 41.5L71 36L69 31V23Z" fill="#FEB580" stroke="black"/>
+    <text x="40" y="30" class="country-label" transform="rotate(30 40 30)">Groenlandia</text>
+    </g>
+
+    /* OREGON */
+    <g id="oregon"
+    data-country="oregon"
+    transform="translate(85, 225) scale(1.5)">
+    <path d="M93.5 14.5L96 20.5L82.5 29L78 27.5L65 32.5L61 44.5L58 55L53 59L52 63L49.5 67L46 71.5H37H28.5L20 68V59L15 57L11.5 62L7 60.5L5.5 52L1 47L13 37V32.5L16.5 29L22 27.5L28.5 17.5L37 9.5L46 8L56.5 7L65 2L73 1H80L88.5 14.5H93.5Z" fill="#FEB580" stroke="black"/>
+    <text x="40" y="30" class="country-label" transform="rotate(-30 40 30)">Oregón</text>
+    </g>
+
+    /* CALIFORNIA */
+    <g id="california"
+    data-country="california"
+    transform="translate(156, 255) scale(1.5)">
+    <path d="M60.5 66.5L68.5 68.5L63.5 59L52.5 56.5L50.5 52L44.5 49L36.5 46L34 40.5L40 39L41 35.5L44.5 32H50.5L57 23.5L59.5 25L76.5 23.5L81 20L86.5 16.5V12.5L83 10.5L68.5 8.5L65 7L61.5 3.5L59.5 6H57L53.5 3.5L48 1L44.5 3.5L36.5 8.5L25.5 9.5L17 14L14.5 23.5L11 31L8 38L4 40.5V44L1 47L2 50L17 51L18 53H22L31.5 54L37.5 60.5L45.5 63L44.5 66.5H60.5Z" fill="#FEB580" stroke="black"/>
+    <text x="35" y="20" class="country-label" transform="rotate(-30 35 20)">California</text>
+    </g>
+
+    /* MEXICO */
+    <g id="mexico"
+    data-country="mexico"
+    transform="translate(215, 290) scale(1.5)">
+    <path d="M63 48.5L70 54L74.5 48.5L73.5 46L72 43.5H69.5V38L67.5 36.5V33L66.5 32L64.5 30.5L63.5 28.5L62 27.5L59.5 26L58 24.5L57 19.5L54.5 16.5L50.5 15.5L47 11.5H43L39.5 6.5L38 0.5H33L31.5 1.5H27.5L24.5 2.5L20.5 2H17.5L11 9.5L7 10.5L6.5 9.5L3.5 10.5L2 13.5L1 17L9.5 24H15.5L18.5 25.5L22 27.5H26.5L30 28.5L33 30.5L32 33L34 36.5L58 45L59.5 47.5L63 46.5V48.5Z" fill="#FEB580" stroke="black" />
+    <text x="35" y="25" class="country-label" transform="rotate(50 35 25)">México</text>
+    </g>
+
+    /* NUEVA_YORK */
+    <g id="nueva_york"
+    data-country="nueva_york"
+    transform="translate(204, 180) scale(1.5)">
+    <path d="M80 56.5L81 68.5L87.5 67L88.5 58.5L87 54L88.5 48L85.5 45L87.5 40.5L84.5 38L76.5 41.5L71.5 43H66L58.5 41.5L50 36H42L28 28L30 16L22 8L20.5 1L10.5 2L9.5 11.5L4 17.5L3 25.5L1 27L2 31.5L8.5 43L14.5 45L17.5 50.5L26 55.5L30 53.5L36 57.5L51.5 59.5L56 62L65 56.5H80Z" fill="#FEB580" stroke="black"/>
+    <text x="25" y="35" class="country-label" transform="rotate(40 25 35)">Nueva York</text>
+    </g>
+
+    /* TERRANOVA */
+    <g id="terranova"
+    data-country="terranova"
+    transform="translate(235, 165) scale(1.5)">
+    <path d="M1 10L8.5 2V3.5V8L19 13L25 11L24 14.5L30 18L35.5 16.5V23.5L40 27.5L47 26L51.5 29L56.5 27.5L60 30H69L64.5 36.5V46L49 53.5L44.5 51H38.5L30 46L19 44.5L8.5 38.5V26L1 16.5V10Z" fill="#FEB580" stroke="black"/>
+    <text x="20" y="35" class="country-label" transform="rotate(40 25 35)">Terranova</text>
+    </g>
+
+    /* LABRADOR */
+    <g id="labrador"
+    data-country="labrador"
+    transform="translate(285, 152) scale(1.4)">
+    <path d="M2.5 34.5V28.5L1 27V18.5L4 16.5V8L5 5H10.5L15.5 1L19.5 2H25.5L29.5 8L33.5 12L32.5 16.5L38.5 15V23L42.5 28.5L41.5 36.5L37 40L29.5 41.5L26.5 39L19.5 40L15.5 37.5L8.5 39L2.5 34.5Z" fill="#FEB580" stroke="black"/>
+    <text x="20" y="30" class="country-label">Labrador</text>
+    </g>
+    </g>
+
+
+    <!-- Render dinámico de tropas -->
+    <ng-container *ngFor="let entry of troopEntries">
+      <ng-container *ngIf="getTroopPosition(entry[0]) as pos">
+        <g class="troop-count-container">
+          <circle
+            [attr.cx]="pos.x"
+            [attr.cy]="pos.y"
+            r="15"
+            class="troop-count-bg"
+          />
+          <text
+            [attr.x]="pos.x"
+            [attr.y]="pos.y"
+            dy=".3em"
+            class="troop-count"
+            text-anchor="middle"
+          >
+            {{ entry[1] }}
+          </text>
+        </g>
+      </ng-container>
+    </ng-container>
+  </svg>
+</div>
