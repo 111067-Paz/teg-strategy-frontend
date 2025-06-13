@@ -5,6 +5,220 @@
   <title>Title</title>
 </head>
 <body>
+<div class="container mx-auto p-4 md:p-8 min-h-screen bg-gray-50">
+  <div class="bg-white rounded-lg shadow-lg p-6 md:p-10">
+    <h1 class="text-4xl md:text-5xl font-extrabold text-center text-blue-800 mb-8 py-4 bg-blue-100 rounded-lg">
+      REGLAS DEL JUEGO TEG
+    </h1>
 
+    <div class="prose max-w-none text-gray-700 leading-relaxed text-justify">
+      <section class="mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-700 mb-4 border-b-2 border-blue-300 pb-2">
+          1. IDEA GENERAL
+        </h2>
+        <p>
+          El juego propone un conflicto bélico que tiene lugar sobre un mapa-tablero dividido en 50 países. Para empezar se reparten los 50 países entre los jugadores, quienes ocupan sus dominios con fichas (ejércitos).
+        </p>
+        <p class="mt-2">
+          Cada jugador tiene un OBJETIVO SECRETO a cumplir, que se le asigna por azar y que el resto de los jugadores desconoce. Para cumplir con su objetivo (ocupar cierta cantidad de países o destruir otros bandos) el jugador deberá ampliar sus dominios y reordenar sus fuerzas, lo que exigirá emprender ataques y defenderse de ataques adversarios; agrupar y desplazar ejércitos; concertar pactos con otros contendientes.
+        </p>
+        <p class="mt-2">
+          La conquista de nuevos territorios le permitirá aumentar el número de ejércitos a su disposición, otorgándole mayores chances para triunfar en los combates.
+        </p>
+        <p class="mt-2">
+          La mecánica de los combates se basa en el tiro de los dados, pero toma en cuenta la cantidad de ejércitos de ataque y defensa. Este mecanismo indica que no es sólo el azar lo que decide las batallas, sino también, y fundamentalmente, la inteligencia táctica y estratégica del jugador para disponer sus fuerzas.
+        </p>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-700 mb-4 border-b-2 border-blue-300 pb-2">
+          2. ELEMENTOS DE JUEGO
+        </h2>
+        <ul class="list-disc pl-5 space-y-2">
+          <li>
+            <h3 class="text-xl font-semibold text-blue-600 inline">MAPA:</h3>
+            Un planisferio dividido en 50 países agrupados en 6 continentes: América del Norte, América del Sur, Europa, Asia, África y Oceanía. Las dimensiones y divisiones políticas del planisferio son las utilizadas en el TEG original. Algunos países se tocan en el mapa, son "limítrofes". Hay países no limítrofes que, sin embargo, se consideran vecinos por un "puente intercontinental" (por ejemplo, Kamchatka y Alaska; África del Norte y Brasil). Estos enlaces especiales estarán claramente indicados en el juego.
+          </li>
+          <li>
+            <h3 class="text-xl font-semibold text-blue-600 inline">FICHAS:</h3>
+            Seis colores diferentes, uno para cada jugador. Cada jugador recibe fichas redondas que representan "Ejércitos". El valor de cada ficha es indistinto.
+          </li>
+          <li>
+            <h3 class="text-xl font-semibold text-blue-600 inline">DADOS:</h3>
+            Seis dados de seis caras: tres rojos para el ATACANTE y tres negros para el DEFENSOR.
+          </li>
+          <li>
+            <h3 class="text-xl font-semibold text-blue-600 inline">TARJETAS DE PAÍS:</h3>
+            50 tarjetas, una por cada país del mapa. Cada tarjeta lleva, además del nombre de un país, el dibujo de un fuerte, un cañón o una bandera. Hay además 2 tarjetas "Comodín", con los 3 dibujos.
+          </li>
+          <li>
+            <h3 class="text-xl font-semibold text-blue-600 inline">TARJETAS DE OBJETIVO SECRETO:</h3>
+            15 tarjetas con objetivos distintos.
+          </li>
+        </ul>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-700 mb-4 border-b-2 border-blue-300 pb-2">
+          3. COMIENZO DEL JUEGO
+        </h2>
+        <h3 class="text-xl font-semibold text-blue-600 mb-2">REPARTO DE PAÍSES</h3>
+        <p>
+          Se reparten aleatoriamente los 50 países entre los jugadores. Cada jugador recibe el mismo número de países inicial. Si el número de países no es divisible por el número de jugadores, los países restantes se asignan también aleatoriamente hasta completar la totalidad de 50.
+        </p>
+        <h3 class="text-xl font-semibold text-blue-600 mt-4 mb-2">ASIGNACIÓN DE OBJETIVOS SECRETOS</h3>
+        <p>
+          Se barajan las tarjetas de Objetivo Secreto y se reparte una a cada jugador. Es importante que nadie vea el objetivo de los demás. El objetivo secreto es la condición de victoria personal de cada jugador.
+        </p>
+        <h3 class="text-xl font-semibold text-blue-600 mt-4 mb-2">UBICACIÓN DE EJÉRCITOS</h3>
+        <p>
+          Cada jugador recibe una cantidad inicial de ejércitos (fichas) que deberá ubicar en sus países. La cantidad de ejércitos iniciales depende del número de jugadores:
+        </p>
+        <ul class="list-disc pl-5 mt-2 space-y-1">
+          <li>2 Jugadores: 50 ejércitos</li>
+          <li>3 Jugadores: 35 ejércitos</li>
+          <li>4 Jugadores: 30 ejércitos</li>
+          <li>5 Jugadores: 25 ejércitos</li>
+          <li>6 Jugadores: 20 ejércitos</li>
+        </ul>
+        <p class="mt-2">
+          Los ejércitos se ubican de a uno por turno. Cada jugador deberá ubicar un ejército en un país que ya le pertenezca. Es obligatorio ubicar al menos un ejército en cada país propio. Luego se irán agregando ejércitos adicionales a discreción del jugador.
+        </p>
+        <p class="mt-2 font-bold">
+          Una vez ubicados todos los ejércitos iniciales, cada país del mapa deberá tener, al menos, un ejército.
+        </p>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-700 mb-4 border-b-2 border-blue-300 pb-2">
+          4. DESARROLLO DEL JUEGO
+        </h2>
+        <h3 class="text-xl font-semibold text-blue-600 mb-2">EL TURNO</h3>
+        <p>
+          El juego se desarrolla por turnos. El orden de los jugadores puede ser determinado por azar o por algún otro criterio (por ejemplo, el jugador que tenga más países al principio). Una vez que un jugador termina su turno, pasa al siguiente jugador en el orden preestablecido.
+        </p>
+        <h3 class="text-xl font-semibold text-blue-600 mt-4 mb-2">FASES DEL TURNO</h3>
+        <p>Cada turno se compone de las siguientes fases, a cumplir en este orden:</p>
+        <ol class="list-decimal pl-5 mt-2 space-y-3">
+          <li>
+            <h4 class="text-lg font-semibold text-blue-500 inline">INCORPORAR EJÉRCITOS:</h4>
+            El jugador recibe ejércitos adicionales que deberá ubicar en los países que ya le pertenecen. La cantidad de ejércitos a incorporar se calcula de la siguiente manera:
+            <ul class="list-disc pl-5 mt-1 space-y-1">
+              <li>
+                <span class="font-semibold">Por Países:</span> Dividiendo por dos el número total de países que posee el jugador (redondeando para abajo). Mínimo 2 ejércitos.
+              </li>
+              <li>
+                <span class="font-semibold">Por Continentes:</span> Si el jugador domina un continente entero (todos los países de ese continente), recibe ejércitos adicionales según el siguiente listado:
+                <ul class="list-circle pl-5 mt-1">
+                  <li>América del Norte: 5 ejércitos</li>
+                  <li>Europa: 5 ejércitos</li>
+                  <li>Asia: 7 ejércitos</li>
+                  <li>América del Sur: 3 ejércitos</li>
+                  <li>África: 3 ejércitos</li>
+                  <li>Oceanía: 2 ejércitos</li>
+                </ul>
+              </li>
+              <li>
+                <span class="font-semibold">Por Canje de Tarjetas de País:</span> (Ver sección Canje de Tarjetas)
+              </li>
+            </ul>
+            <p class="mt-2">
+              Los ejércitos incorporados deben distribuirse entre los países propios del jugador. Pueden ubicarse todos en un mismo país, o repartirse. Es fundamental que cada país tenga al menos un ejército.
+            </p>
+          </li>
+          <li>
+            <h4 class="text-lg font-semibold text-blue-500 inline">ATAQUE:</h4>
+            Esta es la fase de combates. El jugador puede atacar los países limítrofes a los suyos que sean propiedad de otro jugador.
+            <ul class="list-disc pl-5 mt-2 space-y-2">
+              <li>
+                <span class="font-semibold">Cómo atacar:</span> Se selecciona el país atacante y el país defensor. El atacante puede lanzar hasta 3 dados, siempre que tenga al menos 2 ejércitos más que el número de dados a lanzar en el país atacante (ej: para lanzar 3 dados, debe tener 5 ejércitos en el país atacante). El defensor puede lanzar hasta 3 dados (si tiene 3 o más ejércitos), o menos si tiene menos ejércitos en el país defendido.
+              </li>
+              <li>
+                <span class="font-semibold">Resolución del Combate:</span> Se comparan los dados de mayor a menor. Cada dado del atacante se compara con un dado del defensor.
+                <ul class="list-circle pl-5 mt-1">
+                  <li>Si el dado del atacante es mayor, el defensor pierde un ejército.</li>
+                  <li>Si el dado del defensor es mayor o igual, el atacante pierde un ejército.</li>
+                </ul>
+                <p class="mt-1">
+                  Se pueden comparar hasta 3 pares de dados (el mayor del atacante con el mayor del defensor, el segundo del atacante con el segundo del defensor, etc.).
+                </p>
+              </li>
+              <li>
+                <span class="font-semibold">Conquista:</span> Si el país atacado pierde todos sus ejércitos, el atacante lo conquista. El atacante debe trasladar a ese nuevo país conquistado al menos la misma cantidad de ejércitos con los que atacó (mínimo 1).
+              </li>
+              <li>
+                <span class="font-semibold">Ejército mínimo en países:</span> Un país atacante o defensor siempre debe conservar al menos un ejército en su territorio.
+              </li>
+            </ul>
+          </li>
+          <li>
+            <h4 class="text-lg font-semibold text-blue-500 inline">REAGRUPACIÓN:</h4>
+            Una vez finalizados los ataques, el jugador tiene la opción de reagrupar sus ejércitos. Puede mover cualquier cantidad de ejércitos de uno de sus países a un país adyacente que también le pertenezca. Solo se puede realizar una reagrupación por turno. El país de origen debe conservar al menos un ejército.
+          </li>
+          <li>
+            <h4 class="text-lg font-semibold text-blue-500 inline">SOLICITAR TARJETA DE PAÍS:</h4>
+            Si el jugador ha conquistado al menos un país durante su turno (independientemente del número de países conquistados), recibe una tarjeta de país. Solo se puede recibir una tarjeta por turno.
+          </li>
+        </ol>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-700 mb-4 border-b-2 border-blue-300 pb-2">
+          5. CANJE DE TARJETAS DE PAÍS
+        </h2>
+        <p>
+          Cuando un jugador posee 3 o más tarjetas de país, puede optar por canjearlas por ejércitos adicionales en la fase de Incorporar Ejércitos. Existen dos tipos de canje:
+        </p>
+        <ul class="list-disc pl-5 mt-2 space-y-2">
+          <li>
+            <span class="font-semibold">Por combinación de dibujos:</span> Si posee 3 tarjetas con el mismo dibujo (3 fuertes, 3 cañones, 3 banderas) o 3 tarjetas con dibujos distintos (1 fuerte, 1 cañón, 1 bandera), incluyendo comodines.
+          </li>
+          <li>
+            <span class="font-semibold">Por combinación de países (Opcional):</span> Si además de la combinación de dibujos, una de las tarjetas coincide con un país que el jugador posee en el mapa, recibe 2 ejércitos adicionales.
+          </li>
+        </ul>
+        <p class="mt-2">
+          La cantidad de ejércitos recibidos por canje es progresiva: el primer canje otorga 4 ejércitos, el segundo 7, el tercero 10, y así sucesivamente (4, 7, 10, 15, 20, 25, 30...).
+        </p>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-700 mb-4 border-b-2 border-blue-300 pb-2">
+          6. FIN DEL JUEGO
+        </h2>
+        <p>
+          El juego termina cuando un jugador cumple su Objetivo Secreto al final de su turno. En ese momento, el jugador debe declararlo y el juego finaliza con su victoria.
+        </p>
+        <p class="mt-2">
+          Si el objetivo secreto de un jugador implica destruir un ejército de un color que ya ha sido eliminado por otro jugador (o por él mismo), su objetivo secreto se convierte en el "Objetivo Común": Ocupar 30 países.
+        </p>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-700 mb-4 border-b-2 border-blue-300 pb-2">
+          7. OBJETIVOS SECRETOS (Resumen)
+        </h2>
+        <p>
+          Existen 15 objetivos secretos diferentes que se asignan al inicio del juego. Estos pueden involucrar ocupar continentes específicos, una cantidad determinada de países, o destruir el ejército de un color particular. Aquí algunos ejemplos:
+        </p>
+        <ul class="list-disc pl-5 mt-2 space-y-2">
+          <li>Ocupar África, 5 países de América del Norte y 4 países de Europa.</li>
+          <li>Ocupar América del Sur, 7 países de Europa y 3 países limítrofes entre sí.</li>
+          <li>Destruir el ejército azul (si es imposible, destruir al jugador a la derecha).</li>
+          <li>Ocupar 30 países (Objetivo Común, si el objetivo original es imposible).</li>
+        </ul>
+        <p class="mt-2 text-sm italic">
+          La lista completa y detallada de los objetivos se encuentra en las tarjetas de objetivo secretas del juego físico.
+        </p>
+      </section>
+    </div>
+
+    <div class="flex justify-center mt-10">
+      <button routerLink="/menu" class="px-8 py-3 bg-blue-600 text-white font-semibold rounded-full hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50 transition-all duration-300 transform hover:scale-105">
+        Volver al Menú Principal
+      </button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
