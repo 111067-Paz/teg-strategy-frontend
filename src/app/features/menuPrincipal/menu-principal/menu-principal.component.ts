@@ -1,0 +1,53 @@
+
+import { Component, OnInit }      from '@angular/core';
+import { Router }                 from '@angular/router';
+import { CommonModule }           from '@angular/common';
+import { DatePipe }               from '@angular/common';
+import { PartidaService }         from '../../../core/services/partida.service';
+import { PartidaResponseDto }     from '../../../core/models/interfaces/partidaResponse.dto';
+import {of} from 'rxjs';
+
+@Component({
+  selector: 'app-menu-principal',
+  standalone: true,
+  imports: [ CommonModule ],
+  providers: [ DatePipe ],
+  templateUrl: './menu-principal.component.html',
+  styleUrls: ['./menu-principal.component.css']
+})
+export class MenuPrincipalComponent implements OnInit {
+  partidas: PartidaResponseDto[] = [];
+
+  constructor(
+    private router: Router,
+    private partidaService: PartidaService,
+    private datePipe: DatePipe
+  ) {}
+
+  ngOnInit(): void {
+    this.partidaService.obtenerPartidas().subscribe({
+      next: (datos) => {
+        console.log('Partidas desde el servicio:', datos);
+        this.partidas = datos;
+      },
+      error: (err) => {
+        console.error('Error al cargar partidas', err);
+        this.partidas = [];
+      }
+    });
+  }
+
+
+  logout(): void {
+    this.router.navigate(['/login']);
+  }
+
+  /** Convierte [yyyy,MM,dd,HH,mm,ss,…] a “dd/MM/yyyy HH:mm” */
+  formatFecha(fechaArr: number[]): string {
+    const [y, m, d, h, mi] = fechaArr;
+    const dt = new Date(y, m - 1, d, h, mi);
+    return this.datePipe.transform(dt, 'dd/MM/yyyy HH:mm')!;
+  }
+
+  protected readonly of = of;
+}
