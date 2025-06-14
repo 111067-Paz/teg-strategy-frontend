@@ -1,0 +1,22 @@
+<div class="jugadores-container">
+  <div class="jugadores-header">
+    <h2>Información de Jugadores</h2>
+  </div>
+
+  <div class="jugadores-lista">
+    <div class="jugador-item" *ngFor="let jugador of jugadores">
+      <div class="jugador-info">
+        <div class="jugador-nombre" [style.color]="jugador.color">
+          {{ jugador.nombre }}
+        </div>
+        <div class="jugador-detalles">
+          <span class="label">Países:</span>
+          <span class="value">{{ jugador.paises.length }}</span>
+        </div>
+        <div class="jugador-estado" [class.inactivo]="!jugador.activo">
+          {{ jugador.activo ? 'Activo' : 'Inactivo' }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

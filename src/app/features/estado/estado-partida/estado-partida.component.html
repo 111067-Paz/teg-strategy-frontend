@@ -1,0 +1,22 @@
+<div class="estado-container">
+  <div class="estado-header">
+    <h2>Estado de la Partida</h2>
+  </div>
+
+  <div class="estado-info" *ngIf="partida">
+    <div class="info-item">
+      <span class="label">Estado:</span>
+      <span class="value">{{partida.estado.descripcion}}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Vuelta:</span>
+      <span class="value">{{partida.vueltas}}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Turno actual</span>
+      <span class="value">{{partida.turno_actual?.nombre || 'No iniciado'}}</span>
+    </div>
+  </div>
+</div>

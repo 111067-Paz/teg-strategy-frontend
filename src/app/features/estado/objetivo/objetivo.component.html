@@ -1,0 +1,17 @@
+<div class="objetivo-container">
+  <div class="objetivo-header">
+    <h2>Tu Objetivo Secreto</h2>
+  </div>
+
+  <div class="objetivo-content" *ngIf="objetivo">
+    <div class="objetivo-descripcion">
+      <p>{{ objetivo.descripcion }}</p>
+    </div>
+
+    <div class="objetivo-info">
+      <div class="objetivo-id">
+        Objetivo #{{ objetivo.id }}
+      </div>
+    </div>
+  </div>
+</div>
