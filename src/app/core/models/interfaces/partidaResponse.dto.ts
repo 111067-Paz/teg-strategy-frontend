@@ -1,3 +1,6 @@
+import {UsuarioResponseDto} from '../class/Usuario';
+
+
 export interface EstadoDto {
   id: number;
   descripcion: string;
@@ -13,15 +16,6 @@ export interface JugadorResumenDto {
   color: ColorDto | null;
   esBot: boolean;
   activo: boolean;
-}
-
-export interface UsuarioResponseDto {
-  id: number;
-  nickName: string;
-  token: string;
-  email: string;
-
-  partidas: any[] | null;
 }
 
 export interface PartidaResponseDto {

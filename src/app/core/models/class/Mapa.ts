@@ -34,21 +34,21 @@ export class Mapa {
   }
 
   /**
-   * Este método obtiene un país.
+   * Este metodo obtiene un país.
    */
   obtenerPais(): Pais | undefined {
     return undefined;
   }
 
   /**
-   * Este método valida si dos países son limítrofes.
+   * Este metodo valida si dos países son limítrofes.
    */
   sonLimitrofes(p1: Pais, p2: Pais): boolean {
     return false;
   }
 
   /**
-   * Este método asigna un país a un jugador.
+   * Este metodo asigna un país a un jugador.
    */
   asignarPaisAJugador(pais: Pais, jugador: Jugador): void {
   }

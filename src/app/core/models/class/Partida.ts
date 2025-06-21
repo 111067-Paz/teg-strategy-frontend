@@ -1,7 +1,22 @@
 
-import { Estado } from './Estado';
+import {Estado, EstadoDto} from './Estado';
 import { Jugador } from './Jugador';
 import { Movimiento } from './Movimiento';
+import {JugadorResumenDto} from '../interfaces/partidaResponse.dto';
+import {UsuarioResponseDto} from './Usuario';
+
+
+export interface PartidaDto {
+  id: number;
+  nombre: string;
+  estado: EstadoDto;
+  token: string;
+  vueltas: number;
+  turnoActual: string;
+  usuarioCreador: UsuarioResponseDto;
+  fechaCreada: string;
+  jugadores: JugadorResumenDto[];
+}
 
 /**
  * Representa una partida del juego.
