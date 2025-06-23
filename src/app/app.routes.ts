@@ -3,10 +3,16 @@ import { Routes } from '@angular/router';
 //import { NotFoundPage }      from './components/not-found/not-found-page.component';
 //import {LoginComponent} from './features/login/login/login.component';
 import {MenuPrincipalComponent} from './features/menuPrincipal/menu-principal/menu-principal.component';
+import {IndexComponent} from './features/index/index.component';
+import {UsuarioLoginComponent} from './features/usuario/usuario-login/usuario-login.component';
+import {MapaComponent} from './features/mapa/mapa/mapa.component';
+import {UsuarioRegistroComponent} from './features/usuario/usuario-registro/usuario-registro.component';
 
 export const routes: Routes = [
-  { path: '',        redirectTo: 'Login',   pathMatch: 'full' },
-//  { path: 'Login',   component: LoginComponent },
+  { path: '', component: IndexComponent },
+  { path: 'login',   component: UsuarioLoginComponent },
   { path: 'MenuPrincipal', component: MenuPrincipalComponent },
+  { path: 'partida', component: MapaComponent },
+  { path: 'registro', component: UsuarioRegistroComponent }
   //{ path: '**',      component: NotFoundPage }  hacer Not found
 ];

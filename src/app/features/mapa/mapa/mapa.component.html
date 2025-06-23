@@ -1,7 +1,8 @@
+<div class="map-container">
 <div class="teg-map-wrapper">
   <svg
     #mapSvg
-    viewBox="0 50 1200 700"
+    viewBox="20 35 1200 700"
     xmlns="http://www.w3.org/2000/svg"
     class="teg-map"
   >
@@ -767,7 +768,7 @@
       <line data-source="java" data-target="australia" x1="1160" y1="375" x2="1160" y2="465" class="connection" />
       <line data-source="australia" data-target="chile" x1="1175" y1="490" x2="1300" y2="500" class="connection" />
     </g>
-    <!-- Render dinámico de tropas -->
+    <!-- Render dinámico de tropas
     <ng-container *ngFor="let entry of troopEntries">
       <ng-container *ngIf="getTroopPosition(entry[0]) as pos">
         <g class="troop-count-container">
@@ -788,7 +789,8 @@
           </text>
         </g>
       </ng-container>
-    </ng-container>
+    </ng-container> -->
     </g>
   </svg>
+</div>
 </div>
