@@ -10,10 +10,8 @@ import {RouterLink} from '@angular/router';
   styleUrls: ['reglas.component.css']
 })
 export class ReglasComponent {
-  constructor() {
-  }
+  constructor() { }
 
-  ngOnInit(): void{
+  ngOnInit(): void { }
 
-  }
 }

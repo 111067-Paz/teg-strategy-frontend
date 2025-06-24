@@ -1,6 +1,6 @@
 
 import { Component, OnInit }      from '@angular/core';
-import { Router }                 from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import { CommonModule }           from '@angular/common';
 import { DatePipe }               from '@angular/common';
 import { PartidaService }         from '../../../core/services/partida.service';
@@ -10,7 +10,7 @@ import {of} from 'rxjs';
 @Component({
   selector: 'app-menu-principal',
   standalone: true,
-  imports: [ CommonModule ],
+  imports: [CommonModule, RouterLink],
   providers: [ DatePipe ],
   templateUrl: './menu-principal.component.html',
   styleUrls: ['./menu-principal.component.css']
