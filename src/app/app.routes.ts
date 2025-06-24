@@ -8,7 +8,6 @@ import {UsuarioLoginComponent} from './features/usuario/usuario-login/usuario-lo
 import {MapaComponent} from './features/mapa/mapa/mapa.component';
 import {UsuarioRegistroComponent} from './features/usuario/usuario-registro/usuario-registro.component';
 import {ReglasComponent} from './features/help/reglas/reglas.component';
-import {CreditosComponent} from './features/help/creditos/creditos.component';
 
 export const routes: Routes = [
   { path: '', component: IndexComponent },
@@ -16,7 +15,6 @@ export const routes: Routes = [
   { path: 'MenuPrincipal', component: MenuPrincipalComponent },
   { path: 'partida', component: MapaComponent },
   { path: 'registro', component: UsuarioRegistroComponent },
-  { path: 'reglas', component: ReglasComponent },
-  { path: 'creditos', component: CreditosComponent },
+  { path: 'reglas', component: ReglasComponent }
   //{ path: '**',      component: NotFoundPage }  hacer Not found
 ];
