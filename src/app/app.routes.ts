@@ -8,6 +8,9 @@ import {UsuarioLoginComponent} from './features/usuario/usuario-login/usuario-lo
 import {MapaComponent} from './features/mapa/mapa/mapa.component';
 import {UsuarioRegistroComponent} from './features/usuario/usuario-registro/usuario-registro.component';
 import {ReglasComponent} from './features/help/reglas/reglas.component';
+import {CrearPartidaComponent} from './features/partida/crear-partida/crear-partida.component';
+import {SidebarComponent} from './features/sidebar/sidebar/sidebar.component';
+import {HeaderComponent} from './features/header/header/header.component';
 
 export const routes: Routes = [
   { path: '', component: IndexComponent },
@@ -15,6 +18,9 @@ export const routes: Routes = [
   { path: 'MenuPrincipal', component: MenuPrincipalComponent },
   { path: 'partida', component: MapaComponent },
   { path: 'registro', component: UsuarioRegistroComponent },
-  { path: 'reglas', component: ReglasComponent }
+  { path: 'reglas', component: ReglasComponent },
+  { path: 'crearPartida', component: CrearPartidaComponent },
+  { path: 'sidebar', component: SidebarComponent },
+  { path: 'header', component: HeaderComponent },
   //{ path: '**',      component: NotFoundPage }  hacer Not found
 ];
