@@ -6,12 +6,15 @@
   </div>
   <div class="menu-content">
     <div class="menu-inputs">
-      <input type="text" class="menu-input" placeholder="Email">
-      <input type="password" class="menu-input" placeholder="Contraseña">
-      <input type="password" class="menu-input" placeholder="Repetir contraseña">
+      <input type="text" class="menu-input" placeholder="Email"
+      [(ngModel)]="usuario.email">
+      <input type="password" class="menu-input" placeholder="Contraseña"
+      [(ngModel)]="usuario.contrasenia">
+      <input type="password" class="menu-input" placeholder="Repetir contraseña"
+      [(ngModel)]="contrasenia2">
     </div>
     <div class="menu-actions">
-      <button class="menu-btn crear" routerLink="/MenuPrincipal">
+      <button class="menu-btn crear" (click)="registrar()">
         REGISTRARME
       </button>
     </div>
@@ -19,6 +22,9 @@
       <a routerLink="/login" class="register-link">
         En realidad, ya tengo usuario!
       </a>
+    </div>
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
     </div>
   </div>
 </div>
