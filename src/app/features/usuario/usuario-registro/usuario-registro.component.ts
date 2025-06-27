@@ -20,7 +20,7 @@ export class UsuarioRegistroComponent {
   usuario: UsuarioRequestDto = {
     email: '',
     contrasenia: '',
-    nickName: ''
+    nickName: 'null'
   };
   contrasenia2: string = "";
   errorMessage: string | null = null;
