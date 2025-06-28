@@ -14,7 +14,6 @@ export class PartidaService {
   private http = inject(HttpClient)
 
   currentPlayer$ = new BehaviorSubject<string>('Jugador 1');
-  abandonarPartida() { /* todo llama al backend y limpia estado */ }
 
   getPartida(id: number): Observable<Partida> {
     return this.http.get<Partida>(`${this.apiUrl}/${id}`);

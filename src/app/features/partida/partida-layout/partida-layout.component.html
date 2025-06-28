@@ -2,7 +2,7 @@
   <!-- Header fijo -->
   <app-partida-header [playerName]="currentPlayer"
                       (objectiveRequested)="openObjetivo()"
-                      (abandonarPartida)="handleAbandonar()"
+                      (abandonarPartida)="onAbandonarPartida()"
   ></app-partida-header>
 
   <app-ver-objetivo [visible]="showObjetivo"
