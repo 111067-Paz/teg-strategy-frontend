@@ -8,7 +8,7 @@
     <form (ngSubmit)="login()">
     <div class="menu-inputs">
       <input type="email" class="menu-input" placeholder="Email"
-      [(ngModel)]="loginDto.login" name="email" required ngModel email>
+      [(ngModel)]="loginDto.email" name="email" required #asda="ngModel" email><!--Todo vewr-->
       <input type="password" class="menu-input" placeholder="Contraseña"
       [(ngModel)]="loginDto.contrasenia" name="password" required>
     </div>

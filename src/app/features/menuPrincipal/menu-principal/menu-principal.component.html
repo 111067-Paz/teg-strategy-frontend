@@ -48,9 +48,9 @@
                   <td>|</td>
                   <td>
               <span
-                [class.finalizada]="partida.estado.descripcion === 'FINALIZADA'"
-                [class.retoma]    ="partida.estado.descripcion === 'EN_CURSO'">
-                {{ partida.estado.descripcion }}
+                [class.finalizada]="partida.estado === 'FINALIZADA'"
+                [class.retoma]    ="partida.estado === 'EN_CURSO'">
+                {{ partida.estado }}
               </span>
                   </td>
                 </tr>

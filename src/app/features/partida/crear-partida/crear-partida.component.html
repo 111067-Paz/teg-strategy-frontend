@@ -3,21 +3,17 @@
     <h1 class="menu-title">CREAR PARTIDA</h1>
     <div class="menu-sep"></div>
 
-    @if (errorMsg) {
-      <div class="error">{{ errorMsg }}</div>
-    }
-
-    <form #f="ngForm" (ngSubmit)="crearPartida(f)" class="menu-content">
+    <form #f="ngForm" (ngSubmit)="crearPartidas(f)" class="menu-content">
       <label>Nombre de la Partida:</label>
       <input
         name="nombre"
-        [(ngModel)]="nombre"
+        [(ngModel)]="crearPartidaDto.nombre"
         #nombreP="ngModel"
         required
         placeholder="Escribí un nombre"
         class="menu-input"
       />
-      @if(nombreP.errors?.["required"]){
+      @if (nombreP.errors?.["required"]) {
         <p class="text-red-500">El nombre de la partida es requerido</p>
       }
 
@@ -26,27 +22,27 @@
         <label>
           <input
             type="radio"
-            name="modo"
-            [(ngModel)]="modo"
-            value="BOT"
+            name="contraBots"
+            [(ngModel)]="crearPartidaDto.contraBots"
+            [value]="true"
           /> Contra BOT
         </label>
         <label>
           <input
             type="radio"
-            name="modo"
-            [(ngModel)]="modo"
-            value="MULTI"
+            name="contraBots"
+            [(ngModel)]="crearPartidaDto.contraBots"
+            [value]="false"
           /> Contra otros jugadores
         </label>
       </div>
 
-      @if (modo === 'BOT') {
+      @if (crearPartidaDto.contraBots) {
         <div class="menu-content">
           <label>Seleccione dificultad</label>
           <select
             name="dificultad"
-            [(ngModel)]="dificultad"
+            [(ngModel)]=" crearPartidaDto.dificultadBot"
             #difi="ngModel"
             class="menu-input"
           >
@@ -55,7 +51,9 @@
             <option>Avanzado</option>
 
           </select>
-
+          @if (difi.invalid && (difi.dirty || difi.touched)) {
+            <p class="text-red-500">Elegí una dificultad</p>
+          }
 
         </div>
         <div class="menu-content">
@@ -63,19 +61,19 @@
           <input
             type="number"
             name="botCount"
-            [(ngModel)]="botCount"
+            [(ngModel)]="crearPartidaDto.cantidadBots"
             min="1"
             max="5"
             class="menu-input"
             #count="ngModel"
           />
-          @if(count.errors?.["required"]){
+          @if (count.errors?.["required"]) {
             <p class="text-red-500"> Ingrese una cantidad de bot</p>
           }
-          @if(count.errors?.["min"]){
+          @if (count.errors?.["min"]) {
             <p class="text-red-500"> Ingrese una cantidad mayor a 1 </p>
           }
-          @if(count.errors?.["max"]){
+          @if (count.errors?.["max"]) {
             <p class="text-red-500"> Ingrese una cantidad menor a 5 </p>
           }
 
@@ -83,7 +81,7 @@
       }
 
       <div class="menu-actions">
-        <button type="button" routerLink="/MenuPrincipal" class="menu-btn volver">
+        <button type="button" (click)="volver()" class="menu-btn volver">
           Volver al Menú Principal
         </button>
         <button type="submit" class="menu-btn unirse">

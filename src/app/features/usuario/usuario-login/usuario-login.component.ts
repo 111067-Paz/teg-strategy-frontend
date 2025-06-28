@@ -1,9 +1,10 @@
 import {Component, OnInit} from '@angular/core';
 import {Router, RouterLink, RouterModule} from '@angular/router';
-import {LoginDto} from '../../../core/models/class/Usuario';
+import {LoginDto, UsuarioResponseDto} from '../../../core/models/class/Usuario';
 import {UsuarioService} from '../../../core/services/usuario.service';
 import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
+import {AuthService} from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-usuario-login',
@@ -19,7 +20,7 @@ import {CommonModule} from '@angular/common';
 export class UsuarioLoginComponent{
 
   loginDto: LoginDto = {
-    login: '',
+    email: '',
     contrasenia: ''
   };
 
@@ -27,21 +28,22 @@ export class UsuarioLoginComponent{
 
   constructor(
     private usuarioService: UsuarioService,
-    private router: Router
+    private router: Router, private auth : AuthService
   ) { }
 
   login(): void {
     this.errorMessage = null;
 
-    if (!this.loginDto.login || !this.loginDto.contrasenia) {
+    if (!this.loginDto.email || !this.loginDto.contrasenia) {
       this.errorMessage = 'Por favor, introduce tu email y contraseña.';
       return;
     }
 
     this.usuarioService.login(this.loginDto).subscribe({
-      next: (response: LoginDto) => {
+      next: (response: UsuarioResponseDto) => {
         console.log('Login exitoso:', response);
-        this.router.navigate(['/MenuPrincipal']);
+        this.auth.setUserId(response.id)
+        this.router.navigate(['/menu_principal']);
       },
       error: (error) => {
         console.error('Error al iniciar sesión:', error);

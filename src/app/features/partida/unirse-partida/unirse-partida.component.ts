@@ -17,6 +17,7 @@ export class UnirsePartidaComponent implements OnInit {
   token = '';
   idUser = 0;
   errorMsg = '';
+
   private partidaService = inject(PartidaService);
   private router = inject(Router);
 
@@ -25,7 +26,7 @@ export class UnirsePartidaComponent implements OnInit {
   }
 
   volver() {
-    this.router.navigate(['/MenuPrincipal'])
+    this.router.navigate(['/menu_principal'])
   }
 
   unirme(form: NgForm) {

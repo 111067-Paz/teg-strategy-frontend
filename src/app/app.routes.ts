@@ -19,16 +19,16 @@ import {UnirsePartidaComponent} from './features/partida/unirse-partida/unirse-p
 export const routes: Routes = [
   { path: '', component: IndexComponent },
   { path: 'login',   component: UsuarioLoginComponent },
-  { path: 'MenuPrincipal', component: MenuPrincipalComponent },
+  { path: 'menu_principal', component: MenuPrincipalComponent },
   { path: 'lobby', component:  LobbyComponent },
   { path: 'partida', component: MapaComponent },
-  { path: 'partida-layout', component: PartidaLayoutComponent },
+  { path: 'partida_layout', component: PartidaLayoutComponent },
   { path: 'registro', component: UsuarioRegistroComponent },
   { path: 'reglas', component: ReglasComponent },
-  { path: 'crearPartida', component: CrearPartidaComponent },
-  { path: 'unirsePartida', component: UnirsePartidaComponent },
-  { path: 'partida-sidebar', component: SidebarComponent },
-  { path: 'ver-objetivo', component: VerObjetivoComponent},
-  { path: 'header', component: HeaderComponent },
+  { path: 'crear_partida', component: CrearPartidaComponent },
+  { path: 'unirse_partida', component: UnirsePartidaComponent },
+  { path: 'partida_sidebar', component: SidebarComponent },
+  { path: 'ver_objetivo', component: VerObjetivoComponent},
+  { path: 'header', component: HeaderComponent }
   //{ path: '**',      component: NotFoundPage }  hacer Not found
 ];

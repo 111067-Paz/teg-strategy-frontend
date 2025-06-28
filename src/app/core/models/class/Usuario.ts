@@ -15,7 +15,7 @@ export interface UsuarioResponseDto {
 }
 
 export interface LoginDto {
-  login: string;
+  email: string;
   contrasenia: string;
 }
 export interface UsuarioRegistrarDto {

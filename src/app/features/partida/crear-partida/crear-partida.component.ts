@@ -1,35 +1,72 @@
-import { Component, inject } from '@angular/core';
+import {Component, EventEmitter, inject, Input, OnInit, Output} from '@angular/core';
 import {PartidaService} from '../../../core/services/partida.service';
 import {Router, RouterLink} from '@angular/router';
 import {FormsModule, NgForm} from '@angular/forms';
 import {CommonModule} from '@angular/common';
+import {CrearPartidaDto, PartidaResponseDto} from '../../../core/models/interfaces/partidaResponse.dto';
+import {AuthService} from '../../../core/services/auth.service';
 
 
 @Component({
   selector: 'app-crear-partida',
   imports: [
-    FormsModule, CommonModule, RouterLink
+    FormsModule, CommonModule
   ],
   templateUrl: './crear-partida.component.html',
   styleUrl: './crear-partida.component.css'
 })
-export class CrearPartidaComponent {
+export class CrearPartidaComponent implements OnInit {
 
-  nombre       = '';
-  modo: 'BOT' | 'MULTI' = 'BOT';
-  dificultad   = 'Novato';
-  botCount     = 1;
-  errorMsg     = '';
+
+  crearPartidaDto: CrearPartidaDto = {
+    nombre: '',
+    contraBots: false,
+    dificultadBot: '',
+    cantidadBots: 0,
+    idUsuarioCreador: 0
+  }
 
   private partidaService = inject(PartidaService);
   private router: Router = inject(Router);
+  private authService = inject(AuthService);
 
+  ngOnInit(): void {
+    const userId=this.authService.getUserId();
+    if(!userId) return;
+    this.crearPartidaDto.idUsuarioCreador = userId;
+    this.crearPartidaDto.dificultadBot = 'Novato'
+  }
 
   volver() {
-
+    this.router.navigate(['/menu_principal'])
   }
 
-  crearPartida(form: NgForm) {
+  crearPartidas(form: NgForm) {
+    if (form.invalid) {
+      alert("Complete los campos para continuar.");
+      return;
+    }
+    if(!this.crearPartidaDto.contraBots){
+      this.crearPartidaBots();
+    }else{
+      this.goLobby();
+    }
 
   }
+  goLobby(){
+    this.router.navigate(['/lobby'])
+  }
+
+  crearPartidaBots() {
+    this.partidaService.crearPartida(this.crearPartidaDto).subscribe({
+      next: (resp) => {
+        this.router.navigate(['/partida_layout'])
+      },
+      error: err => {
+        console.error("error creando partida", err)
+        alert("No se puede crear la partida")
+      }
+    })
+  }
+
 }

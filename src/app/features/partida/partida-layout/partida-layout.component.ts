@@ -50,7 +50,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     // Lógica para abandonar la partida
     this.partidaService.abandonarPartida();
     // Redirigir al menú principal
-    this.router.navigate(['/menuPrincipal']);
+    this.router.navigate(['/menu_principal']);
   }
 
   openObjetivo() {

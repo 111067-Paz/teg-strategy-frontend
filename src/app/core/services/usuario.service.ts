@@ -30,16 +30,9 @@ export class UsuarioService {
     return this.http.delete<void>(`${this.API}/eliminar/${id}`);
   }
 
-  login(creds: LoginDto): Observable<LoginDto> {
-    const params = new HttpParams()
-      .set('login', creds.login)
-      .set('contrasenia', creds.contrasenia);
+  login(creds: LoginDto): Observable<UsuarioResponseDto> {
 
-    return this.http.post<LoginDto>(
-      `${this.API}/login`,
-      null,
-      {params}
-    );
+    return this.http.post<UsuarioResponseDto>( `${this.API}/login`, creds);
   }
 
   logout(id: number): Observable<void> {
