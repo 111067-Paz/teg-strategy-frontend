@@ -215,8 +215,10 @@
     </div>
 
     <div class="flex justify-center mt-10">
-      <button routerLink="/MenuPrincipal" class="px-8 py-3 bg-blue-600 text-white font-semibold rounded-full hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50 transition-all duration-300 transform hover:scale-105">
-        Volver al Menú Principal
+      <button type="button"
+              (click)="volver()"
+              class="px-8 py-3 bg-blue-600 text-white font-semibold rounded-full hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50 transition-all duration-300 transform hover:scale-105">
+        Volver
       </button>
     </div>
   </div>

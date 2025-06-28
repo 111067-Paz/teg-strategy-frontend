@@ -1,5 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {RouterLink} from '@angular/router';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-reglas',
@@ -10,7 +11,11 @@ import {RouterLink} from '@angular/router';
   styleUrls: ['reglas.component.css']
 })
 export class ReglasComponent {
-  constructor() { }
+  constructor(private location: Location) { }
+
+  volver(): void {
+    this.location.back();
+  }
 
   ngOnInit(): void { }
 
