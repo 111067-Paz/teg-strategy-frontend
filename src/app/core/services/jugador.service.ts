@@ -15,4 +15,8 @@ export class JugadorService {
   getObjetivoSecreto(id: number): Observable<TarjetaObjetivoDto> {
     return this.http.get<TarjetaObjetivoDto>(`${this.API}/${id}/mostrarObjetivo`);
   }
+
+  abandonarPartida(jugadorId: number) {
+    return this.http.post<void>(`${this.API}/${jugadorId}/abandonarPartida`, null);
+  }
 }

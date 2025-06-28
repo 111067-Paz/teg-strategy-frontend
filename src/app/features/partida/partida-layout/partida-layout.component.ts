@@ -1,5 +1,5 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {SidebarComponent} from '../partida-sidebar/sidebar.component';
+import {PartidaSidebarComponent} from '../partida-sidebar/partida-sidebar.component';
 import {MapaComponent} from '../../mapa/mapa/mapa.component';
 import {PartidaHeaderComponent} from '../partida-header/partida-header.component';
 import {Subscription} from 'rxjs';
@@ -12,7 +12,7 @@ import {TarjetaObjetivoDto} from '../../../core/models/class/Jugador';
 @Component({
   selector: 'app-partida-layout',
   imports: [
-    SidebarComponent,
+    PartidaSidebarComponent,
     MapaComponent,
     PartidaHeaderComponent,
     VerObjetivoComponent
@@ -41,20 +41,25 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   currentPlayer: string = 'Jugador';
-  currentPlayerId = 1;
+  jugadorId = 1;
   private subscription: Subscription = new Subscription();
   showObjetivo = false;
   objetivoTexto = '';
 
-  handleAbandonar(): void {
-    // Lógica para abandonar la partida
-    this.partidaService.abandonarPartida();
-    // Redirigir al menú principal
-    this.router.navigate(['/menu_principal']);
+  onAbandonarPartida(): void {
+    this.jugadorService.abandonarPartida(this.jugadorId)
+      .subscribe({
+        next: () => {
+          this.router.navigate(['/MenuPrincipal']);
+        },
+        error: err => {
+          alert('Error al abandonar la partida');
+        }
+      });
   }
 
   openObjetivo() {
-    this.jugadorService.getObjetivoSecreto(this.currentPlayerId)
+    this.jugadorService.getObjetivoSecreto(this.jugadorId)
       .subscribe({
         next: (dto: TarjetaObjetivoDto) => {
           this.objetivoTexto = dto.descripcion;

@@ -27,7 +27,7 @@ export class PartidaHeaderComponent {
     this.objectiveRequested.emit();
   }
 
-  /** Navegar al historial de movimientos */
+  /** Navegar a mostar el objetivo */
   viewObjective(): void {
     this.router.navigate(['/ver-objetivo']);
   }
