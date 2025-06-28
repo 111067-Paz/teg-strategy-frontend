@@ -1,0 +1,101 @@
+.menu-bg {
+  min-height: 100vh;
+  min-width: 100vw;
+  background: url('/assets/images/tablero.jpg') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.menu-overlay {
+  background: rgba(248, 235, 210, 0.92);
+  border-radius: 28px;
+  box-shadow: 0 8px 38px rgba(110, 0, 0, 0.4);
+  padding: 2.5rem;
+  width: 450px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.menu-title {
+  font-family: 'Times New Roman', Times, serif;
+  color: #6e0000;
+  font-size: 2.5rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.menu-sep {
+  width: 90%;
+  height: 2px;
+  background: #6e0000;
+  margin: 0.5rem auto 1.5rem;
+  border-radius: 2px;
+}
+
+.menu-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.token-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff;
+  padding: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid #ccc;
+}
+
+.btn-token {
+  padding: 0.3rem 0.6rem;
+  border: none;
+  border-radius: 9999px;
+  background: #9c6a33;
+  color: #fff;
+  cursor: pointer;
+}
+.btn-token:hover {
+  background: #bf8c53;
+}
+
+.players-list {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.player-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #a8753b;
+  object-fit: cover;
+}
+
+.menu-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.menu-btn.unirse {
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 27px;
+  background: #9c6a33;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(124,45,18,0.1);
+}
+.menu-btn.unirse:hover {
+  background: #bf8c53;
+  box-shadow: 0 8px 38px rgba(255,142,0,0.2);
+}

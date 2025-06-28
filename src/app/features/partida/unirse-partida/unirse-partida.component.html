@@ -1,0 +1,35 @@
+<div class="menu-bg">
+  <div class="menu-overlay">
+    <div class="menu-header">
+      <h1 class="menu-title">INGRESAR TOKEN PARA UNIRTE</h1>
+    </div>
+    <div class="menu-sep"></div>
+
+    @if (errorMsg) {
+      <div class="error">{{ errorMsg }}</div>
+    }
+
+    <form #f="ngForm" (ngSubmit)="unirme(f)" class="menu-content">
+      <input
+        name="token"
+        [(ngModel)]="token"
+        #tokens="ngModel"
+        required
+        placeholder="Ingresar token de partida"
+        class="menu-input"
+      />
+      @if (tokens.invalid && (tokens.dirty || tokens.touched)) {
+        <div class="error">Ingrese token para continuar</div>
+      }
+
+      <div class="menu-actions">
+        <button type="submit" class="menu-btn unirme">
+          UNIRME
+        </button>
+        <button type="button" (click)="volver()" class="menu-btn volver">
+          Volver al Menú Principal
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

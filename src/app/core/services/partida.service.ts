@@ -1,8 +1,8 @@
 
 import {inject, Injectable} from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {BehaviorSubject, Observable} from 'rxjs';
-import {Partida} from '../models/class/Partida';
+import {Partida, PartidaDto} from '../models/class/Partida';
 import {PartidaResponseDto} from '../models/interfaces/partidaResponse.dto';
 
 @Injectable({
@@ -21,5 +21,10 @@ export class PartidaService {
   }
   obtenerPartidas() : Observable<PartidaResponseDto[]> {
     return this.http.get<PartidaResponseDto[]>(this.apiUrl+"/partidasDto");
+  }
+  unirseAPartida(token: string, userId: number): Observable<PartidaDto> {
+    const url    = this.apiUrl + '/' + token + '/unirse';
+    const params = new HttpParams().set('idUsuario', userId.toString());
+    return this.http.post<PartidaDto>(url, null, { params });
   }
 }

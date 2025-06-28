@@ -1,1 +1,95 @@
-<p>crear-partida works!</p>
+<div class="menu-bg">
+  <div class="menu-overlay">
+    <h1 class="menu-title">CREAR PARTIDA</h1>
+    <div class="menu-sep"></div>
+
+    @if (errorMsg) {
+      <div class="error">{{ errorMsg }}</div>
+    }
+
+    <form #f="ngForm" (ngSubmit)="crearPartida(f)" class="menu-content">
+      <label>Nombre de la Partida:</label>
+      <input
+        name="nombre"
+        [(ngModel)]="nombre"
+        #nombreP="ngModel"
+        required
+        placeholder="Escribí un nombre"
+        class="menu-input"
+      />
+      @if(nombreP.errors?.["required"]){
+        <p class="text-red-500">El nombre de la partida es requerido</p>
+      }
+
+      <div class="menu-content">
+        <label>¿Contra quién querés jugar?</label>
+        <label>
+          <input
+            type="radio"
+            name="modo"
+            [(ngModel)]="modo"
+            value="BOT"
+          /> Contra BOT
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="modo"
+            [(ngModel)]="modo"
+            value="MULTI"
+          /> Contra otros jugadores
+        </label>
+      </div>
+
+      @if (modo === 'BOT') {
+        <div class="menu-content">
+          <label>Seleccione dificultad</label>
+          <select
+            name="dificultad"
+            [(ngModel)]="dificultad"
+            #difi="ngModel"
+            class="menu-input"
+          >
+            <option>Novato</option>
+            <option>Intermedio</option>
+            <option>Avanzado</option>
+
+          </select>
+
+
+        </div>
+        <div class="menu-content">
+          <label>Seleccione cantidad de bot</label>
+          <input
+            type="number"
+            name="botCount"
+            [(ngModel)]="botCount"
+            min="1"
+            max="5"
+            class="menu-input"
+            #count="ngModel"
+          />
+          @if(count.errors?.["required"]){
+            <p class="text-red-500"> Ingrese una cantidad de bot</p>
+          }
+          @if(count.errors?.["min"]){
+            <p class="text-red-500"> Ingrese una cantidad mayor a 1 </p>
+          }
+          @if(count.errors?.["max"]){
+            <p class="text-red-500"> Ingrese una cantidad menor a 5 </p>
+          }
+
+        </div>
+      }
+
+      <div class="menu-actions">
+        <button type="button" routerLink="/MenuPrincipal" class="menu-btn volver">
+          Volver al Menú Principal
+        </button>
+        <button type="submit" class="menu-btn unirse">
+          Crear Partida
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

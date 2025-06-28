@@ -1,0 +1,34 @@
+<div class="menu-bg">
+  <div class="menu-overlay">
+    <h1 class="menu-title">LOBBY DE ESPERA</h1>
+    <div class="menu-sep"></div>
+
+    <div class="menu-content">
+      <label>Token de la partida:</label>
+      <div class="token-box">
+        {{ token }}
+        <button type="button" class="btn-token" (click)="copyToken()">
+          Copiar
+        </button>
+      </div>
+      @if (copyMsg) {
+        <div class="text-green-500">{{ copyMsg }}</div>
+      }
+    </div>
+
+    <div class="menu-content">
+      <label>Jugadores conectados ({{ players.length }}):</label>
+      <div class="players-list">
+        @for (p of players; track p.id) {
+          <img [src]="p.avatarUrl" [alt]="p.nombre" class="player-avatar">
+        }
+      </div>
+    </div>
+
+    <div class="menu-actions">
+      <button type="button" class="menu-btn unirse" (click)="iniciarPartida()">
+        Iniciar Partida
+      </button>
+    </div>
+  </div>
+</div>

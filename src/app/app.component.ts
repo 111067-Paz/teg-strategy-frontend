@@ -12,7 +12,7 @@ import {UsuarioLoginComponent} from './features/usuario/usuario-login/usuario-lo
 
 @Component({
   selector: 'app-root',
-  imports: [DummyComponent, MapaComponent, MenuPrincipalComponent, IndexComponent, RouterOutlet, UsuarioLoginComponent],
+  imports: [ RouterOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
