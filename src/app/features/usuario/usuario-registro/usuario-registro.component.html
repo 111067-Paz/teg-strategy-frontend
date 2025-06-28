@@ -5,19 +5,21 @@
   <div class="menu-sep">
   </div>
   <div class="menu-content">
+    <form (ngSubmit)="registrar()">
     <div class="menu-inputs">
-      <input type="text" class="menu-input" placeholder="Email"
-      [(ngModel)]="usuario.email" ngModel email>
+      <input type="email" class="menu-input" placeholder="Email"
+      [(ngModel)]="usuario.email" email name="email" [ngModelOptions]="{updateOn: 'blur'}" #emailInput="ngModel">
       <input type="password" class="menu-input" placeholder="Contraseña"
-      [(ngModel)]="usuario.contrasenia">
+      [(ngModel)]="usuario.contrasenia" name="password1">
       <input type="password" class="menu-input" placeholder="Repetir contraseña"
-      [(ngModel)]="contrasenia2">
+      [(ngModel)]="contrasenia2" name="password2">
     </div>
     <div class="menu-actions">
-      <button class="menu-btn crear" (click)="registrar()">
+      <button class="menu-btn crear" type="submit">
         REGISTRARME
       </button>
     </div>
+    </form>
     <div class="register-prompt">
       <a routerLink="/login" class="register-link">
         En realidad, ya tengo usuario!
@@ -26,6 +28,14 @@
       <br>
       <div *ngIf="errorMessage" class="error-message">
         {{ errorMessage }}
+      </div>
+      <div *ngIf="emailInput.invalid && (emailInput.touched && emailInput.invalid )" class="error-message">
+        <div *ngIf="emailInput.errors?.['required']">Email es requerido</div>
+        <div *ngIf="emailInput.errors?.['email']">Ingrese un email válido</div>
+      </div>
+        <div *ngIf="showSuccess" class="success-message">
+        <div class="spinner-border text-success" role="status"></div>
+        <p>¡Registro exitoso! Inicia Sesión para comenzar</p>
       </div>
     </div>
   </div>

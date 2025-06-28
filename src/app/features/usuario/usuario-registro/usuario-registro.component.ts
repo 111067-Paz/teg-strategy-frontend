@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import {Router, RouterLink, RouterModule} from '@angular/router';
 import {LoginDto, UsuarioRegistrarDto, UsuarioRequestDto, UsuarioResponseDto} from '../../../core/models/class/Usuario';
 import {UsuarioService} from '../../../core/services/usuario.service';
-import {FormsModule} from '@angular/forms';
+import {FormsModule, Validators} from '@angular/forms';
 import {CommonModule} from '@angular/common';
 
 @Component({
@@ -24,6 +24,7 @@ export class UsuarioRegistroComponent {
   };
   contrasenia2: string = "";
   errorMessage: string | null = null;
+  showSuccess = false;
 
   constructor(
     private usuarioService: UsuarioService,
@@ -49,7 +50,10 @@ export class UsuarioRegistroComponent {
     this.usuarioService.crearUsuario(this.usuario).subscribe({
       next: (response: UsuarioResponseDto) => {
         console.log('Registro exitoso:', response);
-        this.router.navigate(['/login']);
+        this.showSuccess = true;
+        setTimeout(() => {
+          this.router.navigate(['/login']);
+        }, 2000);
       },
       error: (error) => {
         console.error('Error al registrarse:', error);
