@@ -1,1 +1,18 @@
-<p>partida-layout works!</p>
+<div class="partida-bg">
+  <!-- Header fijo -->
+  <app-partida-header [playerName]="currentPlayer"
+                      (objectiveRequested)="openObjetivo()"
+                      (abandonarPartida)="handleAbandonar()"
+  ></app-partida-header>
+
+  <app-ver-objetivo [visible]="showObjetivo"
+                    (closeModal)="showObjetivo = false"
+  ></app-ver-objetivo>
+
+  <!-- Contenedor sidebar + mapa -->
+  <div class="partida-container">
+    <app-partida-sidebar></app-partida-sidebar>
+    <app-mapa></app-mapa>
+  </div>
+</div>
+

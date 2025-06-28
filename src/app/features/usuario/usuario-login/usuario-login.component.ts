@@ -38,20 +38,20 @@ export class UsuarioLoginComponent{
       return;
     }
 
-    this.usuarioService.login(this.loginDto).subscribe({
-      next: (response: LoginDto) => {
-        console.log('Login exitoso:', response);
-        this.router.navigate(['/MenuPrincipal']);
-      },
-      error: (error) => {
-        console.error('Error al iniciar sesión:', error);
-        this.errorMessage = 'Error al iniciar sesión. Verifica tus credenciales.';
-        if (error.status === 401) {
-          this.errorMessage = 'Credenciales inválidas. Inténtalo de nuevo.';
-        } else if (error.status === 404) {
-          this.errorMessage = 'El servicio de login no está disponible.';
-        }
-      }
-    });
+    // this.usuarioService.login(this.loginDto).subscribe({
+    //   next: (response: LoginDto) => {
+    //     console.log('Login exitoso:', response);
+    //     this.router.navigate(['/MenuPrincipal']);
+    //   },
+    //   error: (error) => {
+    //     console.error('Error al iniciar sesión:', error);
+    //     this.errorMessage = 'Error al iniciar sesión. Verifica tus credenciales.';
+    //     if (error.status === 401) {
+    //       this.errorMessage = 'Credenciales inválidas. Inténtalo de nuevo.';
+    //     } else if (error.status === 404) {
+    //       this.errorMessage = 'El servicio de login no está disponible.';
+    //     }
+    //   }
+    // });
   }
 }

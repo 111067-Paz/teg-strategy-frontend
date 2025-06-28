@@ -1,1 +1,25 @@
-<p>partida-header works!</p>
+<header class="partida-header">
+  <div class="logo">
+    <img src="/assets/images/soldado1.png" alt="Soldado">
+  </div>
+
+  <span class="player-name">{{ playerName }}</span>
+
+  <div class="actions">
+    <button class="menu-btn cerrar" (click)="viewRules()">
+      Ver Reglamento
+    </button>
+    <button class="menu-btn cerrar" (click)="onRequestObjective()">
+      Ver Objetivo
+    </button>
+  </div>
+
+  <div class="logo">
+    <img src="/assets/images/soldado2.png" alt="Soldado">
+  </div>
+
+  <button class="menu-btn cerrar" (click)="onAbandonar">
+    Abandonar Partida
+  </button>
+</header>
+

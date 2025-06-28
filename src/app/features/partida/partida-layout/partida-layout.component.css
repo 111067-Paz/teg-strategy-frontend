@@ -1,0 +1,14 @@
+.partida-bg {
+  min-height: 100vh;
+  min-width: 100vw;
+  background: linear-gradient(90deg, #f5f5f0, #d8f8be);
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+}
+
+.partida-container {
+  display: flex;
+  flex: 1;
+  margin-top: 60px; /* despeja la altura del header */
+}

@@ -11,16 +11,20 @@ import {ReglasComponent} from './features/help/reglas/reglas.component';
 import {CrearPartidaComponent} from './features/partida/crear-partida/crear-partida.component';
 import {SidebarComponent} from './features/partida/partida-sidebar/sidebar.component';
 import {HeaderComponent} from './features/header/header/header.component';
+import {PartidaLayoutComponent} from './features/partida/partida-layout/partida-layout.component';
+import {VerObjetivoComponent} from './features/help/ver-objetivo/ver-objetivo.component';
 
 export const routes: Routes = [
   { path: '', component: IndexComponent },
   { path: 'login',   component: UsuarioLoginComponent },
   { path: 'MenuPrincipal', component: MenuPrincipalComponent },
   { path: 'partida', component: MapaComponent },
+  { path: 'partida-layout', component: PartidaLayoutComponent },
   { path: 'registro', component: UsuarioRegistroComponent },
   { path: 'reglas', component: ReglasComponent },
   { path: 'crearPartida', component: CrearPartidaComponent },
   { path: 'partida-sidebar', component: SidebarComponent },
+  { path: 'ver-objetivo', component: VerObjetivoComponent},
   { path: 'header', component: HeaderComponent },
   //{ path: '**',      component: NotFoundPage }  hacer Not found
 ];

@@ -1,7 +1,7 @@
 
 import {inject, Injectable} from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import {Observable} from 'rxjs';
+import {BehaviorSubject, Observable} from 'rxjs';
 import {Partida} from '../models/class/Partida';
 import {PartidaResponseDto} from '../models/interfaces/partidaResponse.dto';
 
@@ -13,6 +13,9 @@ export class PartidaService {
 
   private http = inject(HttpClient)
 
+  currentPlayer$ = new BehaviorSubject<string>('Jugador 1');
+  abandonarPartida() { /* todo llama al backend y limpia estado */ }
+
   getPartida(id: number): Observable<Partida> {
     return this.http.get<Partida>(`${this.apiUrl}/${id}`);
   }
@@ -20,4 +23,3 @@ export class PartidaService {
     return this.http.get<PartidaResponseDto[]>(this.apiUrl+"/partidasDto");
   }
 }
-

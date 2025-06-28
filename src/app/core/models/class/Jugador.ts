@@ -4,6 +4,11 @@ import {Tarjeta} from './Tarjeta';
 import {Objetivo} from './Objetivo';
 import {IJugador} from '../interfaces/IJugador';
 
+export interface TarjetaObjetivoDto {
+  id: number;
+  descripcion: string;
+}
+
 /**
  * Clase abstracta que representa a un jugador en el juego. Los jugadores pueden ser
  * personas o bots. La clase también define métodos para realizar operaciones como
