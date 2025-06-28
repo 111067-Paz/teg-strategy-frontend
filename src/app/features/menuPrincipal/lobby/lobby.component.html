@@ -6,7 +6,7 @@
     <div class="menu-content">
       <label>Token de la partida:</label>
       <div class="token-box">
-        {{ token }}
+        {{ player.token }}
         <button type="button" class="btn-token" (click)="copyToken()">
           Copiar
         </button>
@@ -17,7 +17,7 @@
     </div>
 
     <div class="menu-content">
-      <label>Jugadores conectados ({{ players.length }}):</label>
+      <label>Jugadores conectados ({{ players }}):</label>
       <div class="players-list">
         @for (p of players; track p.id) {
           <img [src]="p.avatarUrl" [alt]="p.nombre" class="player-avatar">

@@ -31,11 +31,12 @@ export class LobbyComponent implements OnInit {
     fechaCreada: [],
     jugadores: [],
   };
-  token = 'ABC-123-DEF';
-  players: PlayerDto[] = [
-    {id: 1, nombre: 'Juancito', avatarUrl: '/assets/images/soldado.png'},
-    {id: 2, nombre: 'Martita', avatarUrl: '/assets/images/soldado3.png'},
-  ];
+  // token = 'ABC-123-DEF';
+  players: PlayerDto[] | null= null;
+
+  //   {id: 1, nombre: 'Juancito', avatarUrl: '/assets/images/soldado.png'},
+  //   {id: 2, nombre: 'Martita', avatarUrl: '/assets/images/soldado3.png'},
+  // ];
   copyMsg = '';
   @Input() partidaId = 0
   private partidaService = Inject(PartidaService);
@@ -54,7 +55,7 @@ export class LobbyComponent implements OnInit {
   }
 
   copyToken() {
-    navigator.clipboard.writeText(this.token)
+    navigator.clipboard.writeText(this.partidaService.token)
       .then(() => {
         this.copyMsg = 'Token copiado';
         setTimeout(() => this.copyMsg = '', 2000);

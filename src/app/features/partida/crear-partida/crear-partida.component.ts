@@ -5,6 +5,7 @@ import {FormsModule, NgForm} from '@angular/forms';
 import {CommonModule} from '@angular/common';
 import {CrearPartidaDto, PartidaResponseDto} from '../../../core/models/interfaces/partidaResponse.dto';
 import {AuthService} from '../../../core/services/auth.service';
+import {PartidaDto} from '../../../core/models/class/Partida';
 
 
 @Component({
@@ -16,7 +17,6 @@ import {AuthService} from '../../../core/services/auth.service';
   styleUrl: './crear-partida.component.css'
 })
 export class CrearPartidaComponent implements OnInit {
-
 
   crearPartidaDto: CrearPartidaDto = {
     nombre: '',
@@ -32,7 +32,11 @@ export class CrearPartidaComponent implements OnInit {
 
   ngOnInit(): void {
     const userId=this.authService.getUserId();
-    if(!userId) return;
+    if(!userId) {
+      alert('No estás logueado');
+      this.router.navigate(['/login']);
+      return;
+    }
     this.crearPartidaDto.idUsuarioCreador = userId;
     this.crearPartidaDto.dificultadBot = 'Novato'
   }
@@ -59,8 +63,10 @@ export class CrearPartidaComponent implements OnInit {
 
   crearPartidaBots() {
     this.partidaService.crearPartida(this.crearPartidaDto).subscribe({
-      next: (resp) => {
-        this.router.navigate(['/partida_layout'])
+      next: (partida: PartidaDto) => {
+        this.authService.setCurrentPartida(partida);
+        this.router.navigate(['/lobby', partida.token]);
+
       },
       error: err => {
         console.error("error creando partida", err)
