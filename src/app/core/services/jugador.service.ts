@@ -13,6 +13,6 @@ export class JugadorService {
   private http = inject(HttpClient);
 
   getObjetivoSecreto(id: number): Observable<TarjetaObjetivoDto> {
-    return this.http.get<TarjetaObjetivoDto>(`/api/${id}/mostrarObjetivo`);
+    return this.http.get<TarjetaObjetivoDto>(`${this.API}/${id}/mostrarObjetivo`);
   }
 }
