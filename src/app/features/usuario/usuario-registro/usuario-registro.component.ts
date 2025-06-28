@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import {Router, RouterLink, RouterModule} from '@angular/router';
-import {LoginDto, UsuarioRequestDto, UsuarioResponseDto} from '../../../core/models/class/Usuario';
+import {LoginDto, UsuarioRegistrarDto, UsuarioRequestDto, UsuarioResponseDto} from '../../../core/models/class/Usuario';
 import {UsuarioService} from '../../../core/services/usuario.service';
 import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
@@ -17,10 +17,10 @@ import {CommonModule} from '@angular/common';
   styleUrl: './usuario-registro.component.css'
 })
 export class UsuarioRegistroComponent {
-  usuario: UsuarioRequestDto = {
-    email: '',
+  usuario: UsuarioRegistrarDto = {
+    nickName: 'null',
     contrasenia: '',
-    nickName: 'null'
+    email: ''
   };
   contrasenia2: string = "";
   errorMessage: string | null = null;
@@ -49,15 +49,15 @@ export class UsuarioRegistroComponent {
     this.usuarioService.crearUsuario(this.usuario).subscribe({
       next: (response: UsuarioResponseDto) => {
         console.log('Registro exitoso:', response);
-        this.router.navigate(['/MenuPrincipal']);
+        this.router.navigate(['/login']);
       },
       error: (error) => {
         console.error('Error al registrarse:', error);
         this.errorMessage = 'Error al registrarse';
-        if (error.status === 401) {
-          this.errorMessage = 'Credenciales inválidas. Inténtalo de nuevo.';
-        } else if (error.status === 404) {
+        if (error.status === 404) {
           this.errorMessage = 'El servicio de login no está disponible.';
+        } else if (error.status === 409) {
+          this.errorMessage = `Ya existe un usuario con el email ${this.usuario.email}`;
         }
       }
     });

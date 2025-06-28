@@ -20,9 +20,12 @@
       <a routerLink="/registro" class="register-link">
         En realidad, debo registrarme!
       </a>
+      <br>
+      <br>
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
     </div>
-    <div *ngIf="errorMessage" class="error-message">
-      {{ errorMessage }}
-    </div>
+
   </div>
 </div>

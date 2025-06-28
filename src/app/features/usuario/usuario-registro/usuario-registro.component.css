@@ -153,5 +153,8 @@
   color: #9c6a33;
   text-decoration: underline;
 }
-
+.error-message{
+  color: #a31713;
+  text-decoration: none;
+}
 
