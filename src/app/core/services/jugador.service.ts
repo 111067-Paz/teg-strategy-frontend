@@ -18,7 +18,7 @@ export class JugadorService {
   }
 
   abandonarPartida(jugadorId: number, partidaId: number): Observable<void> {
-    return this.http.post<void>(`${this.API}/${jugadorId}/abandonarPartida/${partidaId}`, null);
+    return this.http.patch<void>(`${this.API}/${jugadorId}/abandonarPartida/${partidaId}`, null);
   }
 
   finalizarTurno(jugadorId: number): Observable<void> {
