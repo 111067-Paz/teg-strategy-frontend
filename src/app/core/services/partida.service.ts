@@ -28,7 +28,7 @@ export class PartidaService {
   }
 
   crearPartida(crearPartida:CrearPartidaDto){//espera
-    return this.http.post<PartidaDto>(this.apiUrl+"/crear",+crearPartida)//regresa
+    return this.http.post<PartidaDto>(this.apiUrl+"/crear",crearPartida)//regresa
   }
   iniciarPartida(id: number): Observable<PartidaResponseDto> {
     return this.http.post<PartidaResponseDto>(`${this.apiUrl}/${id}/iniciar`, null);

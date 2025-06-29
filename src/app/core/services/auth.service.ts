@@ -8,9 +8,9 @@ import {PartidaResponseDto} from '../models/partidaResponse.dto';
 })
 export class AuthService {
 
-  constructor() {
-  }
-
+  /**
+   * Usuario
+   */
   getUserId() {
     const userId = localStorage.getItem('userId');
     if (userId) {
@@ -28,6 +28,22 @@ export class AuthService {
   logout() {
     localStorage.clear();
   }
+
+  /**
+   * Token
+   */
+  setToken(token: string) {
+    localStorage.setItem('userId', token.toString());
+  }
+  getToken() {
+    const token = localStorage.getItem('token');
+    if (token) {
+      return token;
+    }
+    console.log("No se encontro el id del usuario")
+    return null;
+  }
+
 
   /**
    * Partida

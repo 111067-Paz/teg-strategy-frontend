@@ -24,15 +24,15 @@ export class CrearPartidaComponent implements OnInit {
     dificultadBot: '',
     cantidadBots: 0,
     idUsuarioCreador: 0
-  }
+  };
 
   private partidaService = inject(PartidaService);
   private router: Router = inject(Router);
   private authService = inject(AuthService);
 
   ngOnInit(): void {
-    const userId=this.authService.getUserId();
-    if(!userId) {
+    const userId = this.authService.getUserId();
+    if (!userId) {
       alert('No estás logueado');
       this.router.navigate(['/login']);
       return;
@@ -50,29 +50,26 @@ export class CrearPartidaComponent implements OnInit {
       alert("Complete los campos para continuar.");
       return;
     }
-    if(!this.crearPartidaDto.contraBots){
-      this.crearPartidaBots();
-    }else{
-      this.goLobby();
-    }
-
+    this.crearPartidaBots();
   }
-  goLobby(){
-    this.router.navigate(['/lobby'])
+
+  goLobby() {
+    this.router.navigate(['/lobby']);
   }
 
   crearPartidaBots() {
+  crearPartidaBots(): void {
     this.partidaService.crearPartida(this.crearPartidaDto).subscribe({
       next: (partida: PartidaDto) => {
         this.authService.setCurrentPartida(partida);
-        this.router.navigate(['/lobby', partida.token]);
-
+        this.authService.setToken(partida.token);
+        this.goLobby();
       },
       error: err => {
         console.error("error creando partida", err)
         alert("No se puede crear la partida")
       }
-    })
+    });
   }
 
 }
