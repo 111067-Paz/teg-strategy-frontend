@@ -49,7 +49,8 @@ export class LobbyComponent implements OnInit {
       .then(() => {
         this.copyMsg = 'Token copiado';
         setTimeout(() => this.copyMsg = '', 2000);
-      });
+      })
+      .catch(() => alert("Error al copiar token"));
   }
 
   iniciarPartida() {

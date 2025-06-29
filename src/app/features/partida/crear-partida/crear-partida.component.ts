@@ -1,12 +1,11 @@
-import {Component, EventEmitter, inject, Input, OnInit, Output} from '@angular/core';
+import {Component, OnInit, inject} from '@angular/core';
 import {PartidaService} from '../../../core/services/partida.service';
-import {Router, RouterLink} from '@angular/router';
+import {Router} from '@angular/router';
 import {FormsModule, NgForm} from '@angular/forms';
 import {CommonModule} from '@angular/common';
-import {CrearPartidaDto, PartidaResponseDto} from '../../../core/models/partidaResponse.dto';
+import {CrearPartidaDto} from '../../../core/models/partidaResponse.dto';
 import {AuthService} from '../../../core/services/auth.service';
 import {PartidaDto} from '../../../core/models/Partida';
-
 
 @Component({
   selector: 'app-crear-partida',
@@ -57,8 +56,8 @@ export class CrearPartidaComponent implements OnInit {
     this.router.navigate(['/lobby']);
   }
 
-  crearPartidaBots() {
   crearPartidaBots(): void {
+    console.log(this.crearPartidaDto);
     this.partidaService.crearPartida(this.crearPartidaDto).subscribe({
       next: (partida: PartidaDto) => {
         this.authService.setCurrentPartida(partida);

@@ -1,7 +1,5 @@
 import {Injectable} from '@angular/core';
 import {PartidaDto} from '../models/Partida';
-import {map, Observable, of} from 'rxjs';
-import {PartidaResponseDto} from '../models/partidaResponse.dto';
 
 @Injectable({
   providedIn: 'root'
