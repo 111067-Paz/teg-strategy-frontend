@@ -20,7 +20,7 @@ body {
 }
 
 h1 {
-  background: linear-gradient(90deg, #a87c4f 80%, #b53a2d 100%);
+  background: linear-gradient(90deg, #a87c4f, #b53a2d);
   color: #fffbe8;
   border-radius: 16px;
   font-family: 'Georgia', 'Times New Roman', serif;
@@ -149,5 +149,11 @@ hr {
   }
   .prose p, .prose ul, .prose ol {
     font-size: 0.95rem;
+  }
+  .menu-flotante {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
   }
 }
