@@ -8,11 +8,7 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 export class MapaComponent implements OnInit {
 
 
-  ngOnInit(): void {
-  }
-
-
-  /*selectedCountry: string | null = null;
+  selectedCountry: string | null = null;
   selectCountry(country: string) {
     this.selectedCountry = country;
   }
@@ -62,5 +58,5 @@ export class MapaComponent implements OnInit {
 
   get troopEntries(): [string, number][] {
     return Object.entries(this.troopCounts).filter(([_, count]) => count > 0);
-  }*/
+  }
 }
