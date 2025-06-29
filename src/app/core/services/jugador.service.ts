@@ -1,7 +1,8 @@
 import {inject, Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {Observable} from 'rxjs';
-import {TarjetaObjetivoDto} from '../models/JugadorDto';
+import {TarjetaObjetivoDto} from '../models/Objetivo';
+import {TarjetaPaisDto} from '../models/TarjetaPaisDto';
 
 @Injectable({
   providedIn: 'root'
@@ -16,7 +17,45 @@ export class JugadorService {
     return this.http.get<TarjetaObjetivoDto>(`${this.API}/${id}/mostrarObjetivo`);
   }
 
-  abandonarPartida(jugadorId: number) {
-    return this.http.post<void>(`${this.API}/${jugadorId}/abandonarPartida`, null);
+  abandonarPartida(jugadorId: number, partidaId: number): Observable<void> {
+    return this.http.post<void>(`${this.API}/${jugadorId}/abandonarPartida/${partidaId}`, null);
+  }
+
+  finalizarTurno(jugadorId: number): Observable<void> {
+    return this.http.post<void>(`${this.API}/${jugadorId}/finalizar-turno`, null);
+  }
+
+  atacar(jugadorId: number, idPaisOrigen: number, idPaisDestino: number, ejercitoAtaque: number, idJugadorDefensor: number): Observable<void> {
+    const params = new HttpParams()
+      .set('idPaisOrigen', idPaisOrigen.toString())
+      .set('idPaisDestino', idPaisDestino.toString())
+      .set('ejercitoAtaque', ejercitoAtaque.toString())
+      .set('idJugadorDefensor', idJugadorDefensor.toString());
+    return this.http.post<void>(`${this.API}/${jugadorId}/atacar`, null, { params });
+  }
+
+  reagrupar(jugadorId: number, idPaisOrigen: number, idPaisDestino: number, cantidadEjercitos: number): Observable<void> {
+    const params = new HttpParams()
+      .set('idPaisOrigen', idPaisOrigen.toString())
+      .set('idPaisDestino', idPaisDestino.toString())
+      .set('cantidadEjercitos', cantidadEjercitos.toString());
+    return this.http.post<void>(`${this.API}/${jugadorId}/reagrupar`, null, { params });
+  }
+
+  agregarEjercito(jugadorId: number, idPais: number, cantEjercitos: number): Observable<number> {
+    const params = new HttpParams()
+      .set('idPais', idPais.toString())
+      .set('cantEjercitos', cantEjercitos.toString());
+    return this.http.post<number>(`${this.API}/${jugadorId}/agregar-ejercito`, null, { params });
+  }
+
+  solicitarTarjeta(jugadorId: number): Observable<TarjetaPaisDto> {
+    return this.http.post<TarjetaPaisDto>(`${this.API}/${jugadorId}/solicitar-tarjeta`, null);
+  }
+
+  canjearTarjetas(jugadorId: number, idPaisRefuerzo: number): Observable<void> {
+    const params = new HttpParams()
+      .set('idPaisRefuerzo', idPaisRefuerzo.toString());
+    return this.http.post<void>(`${this.API}/${jugadorId}/canjear-tarjetas`, null, { params });
   }
 }
