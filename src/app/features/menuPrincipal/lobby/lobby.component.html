@@ -17,7 +17,7 @@
     </div>
 
     <div class="menu-content">
-      <label>Jugadores conectados {{players.length}}:</label>
+      <label>Jugadores conectados {{ players.length }}:</label>
       <div class="players-list">
         @for (p of players; track p.id) {
           <img [src]="p.avatarUrl" [alt]="p.nombre" class="player-avatar">
@@ -26,9 +26,11 @@
     </div>
 
     <div class="menu-actions">
-      <button type="button" class="menu-btn unirse" (click)="iniciarPartida()">
-        Iniciar Partida
-      </button>
+      @if (isUserCreator()) {
+        <button type="button" class="menu-btn unirse" (click)="iniciarPartida()">
+          Iniciar Partida
+        </button>
+      }
     </div>
   </div>
 </div>

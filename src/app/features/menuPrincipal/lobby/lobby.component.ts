@@ -1,8 +1,9 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {PartidaDto} from '../../../core/models/Partida';
+import {Component, inject, OnInit, OnDestroy} from '@angular/core';
+
 import {PartidaService} from '../../../core/services/partida.service';
 import {Router} from '@angular/router';
 import {AuthService} from '../../../core/services/auth.service';
+import {PartidaResponseDto} from '../../../core/models/partidaResponse.dto';
 
 interface PlayerDto {
   id: number;
@@ -12,39 +13,63 @@ interface PlayerDto {
 
 @Component({
   selector: 'app-lobby',
-  imports: [],
   templateUrl: './lobby.component.html',
   styleUrl: './lobby.component.css'
 })
-export class LobbyComponent implements OnInit {
-  partida: PartidaDto | null = null;
+export class LobbyComponent implements OnInit, OnDestroy {
+  partida: PartidaResponseDto | null = null;
   players: PlayerDto[] = [];
   token: string = '';
   copyMsg = '';
+  userId: number | null = null;
+  private intervalId: any;
 
   private authService = inject(AuthService);
   private partidaService = inject(PartidaService);
   private router = inject(Router);
 
   ngOnInit() {
-    this.partida = this.authService.getCurrentPartida();
-    if (!this.partida) {
+    this.userId = this.authService.getUserId();
+    this.loadPartida();
+
+    // intrvalo para acutalizar los jugadores del lobby cada 2 segundos
+    this.intervalId = setInterval(() => {
+      this.loadPartida();
+    }, 2000);
+  }
+
+  ngOnDestroy() {
+    if (this.intervalId) clearInterval(this.intervalId);
+  }
+
+  loadPartida() {
+    const partidaGuardada = this.authService.getCurrentPartida();
+    if (!partidaGuardada) {
       alert("No hay partida en curso");
       this.router.navigate(['/menu_principal']);
       return;
     }
-    this.token = this.partida.token;
-
-    if (this.partida.jugadores && Array.isArray(this.partida.jugadores)) {
-      this.players = this.partida.jugadores.map((j, i) => ({
-        id: i,
-        nombre: j.nombre,
-        avatarUrl: j.esBot ? '/assets/images/soldado.png' : '/assets/images/soldado2.png'
-      }));
-    }
+    this.partidaService.obtenerPartidaPorId(partidaGuardada.id).subscribe({
+      next: (data: PartidaResponseDto) => {
+        this.partida = data;
+        this.token = data.token;
+        if (data.jugadores && Array.isArray(data.jugadores)) {
+          this.players = data.jugadores.map((j, i) => ({
+            id: i,
+            nombre: j.nombre,
+            avatarUrl: j.esBot ? '/assets/images/soldado.png' : '/assets/images/soldado2.png'
+          }));
+        }
+      },
+      error: () => {
+        alert("No se pudo obtener la partida");
+        this.router.navigate(['/menu_principal']);
+      }
+    });
   }
 
   copyToken() {
+    if (!this.token) return;
     navigator.clipboard.writeText(this.token)
       .then(() => {
         this.copyMsg = 'Token copiado';
@@ -53,11 +78,17 @@ export class LobbyComponent implements OnInit {
       .catch(() => alert("Error al copiar token"));
   }
 
+  isUserCreator(): boolean {
+    if (!this.partida) return false;
+    return this.userId === this.partida.usuarioCreador?.id;
+  }
+
   iniciarPartida() {
     if (!this.partida) return;
     console.log(this.partida);
     this.partidaService.iniciarPartida(this.partida.id).subscribe({
       next: (respuesta) => {
+        console.log(respuesta);
         this.router.navigate(['/partida_layout']);
       },
       error: () => alert('No se pudo iniciar la partida')

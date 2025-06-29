@@ -11,10 +11,10 @@ export class AuthService {
    */
   getUserId() {
     const userId = localStorage.getItem('userId');
-    if (userId) {
+    if (userId && !isNaN(Number(userId))) {
       return Number(userId);
     }
-    console.log("No se encontro el id del usuario")
+    console.log("No se encontro el id del usuario",userId)
     return null;
 
   }
@@ -31,7 +31,7 @@ export class AuthService {
    * Token
    */
   setToken(token: string) {
-    localStorage.setItem('userId', token.toString());
+    localStorage.setItem('token', token.toString());
   }
   getToken() {
     const token = localStorage.getItem('token');

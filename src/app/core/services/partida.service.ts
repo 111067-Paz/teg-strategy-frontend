@@ -33,7 +33,8 @@ export class PartidaService {
   iniciarPartida(id: number): Observable<PartidaResponseDto> {
     return this.http.post<PartidaResponseDto>(`${this.apiUrl}/${id}/iniciar`, null);
   }
-  obtenerPartidaPorId (idPartida :number){
-    return this.http.get<PartidaResponseDto>(this.apiUrl+idPartida);
+  obtenerPartidaPorId(idPartida: number) {
+    return this.http.get<PartidaResponseDto>(`${this.apiUrl}/${idPartida}`);
   }
+
 }

@@ -1,9 +1,10 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {FormsModule, NgForm} from '@angular/forms';
+import {Component, inject} from '@angular/core';
+import {NgForm, FormsModule} from '@angular/forms';
 import {Router} from '@angular/router';
 import {PartidaService} from '../../../core/services/partida.service';
 import {CommonModule} from '@angular/common';
-import {HttpParams} from '@angular/common/http';
+import {AuthService} from '../../../core/services/auth.service';
+import {PartidaDto} from '../../../core/models/Partida';
 
 @Component({
   selector: 'app-unirse-partida',
@@ -13,35 +14,35 @@ import {HttpParams} from '@angular/common/http';
   templateUrl: './unirse-partida.component.html',
   styleUrl: './unirse-partida.component.css'
 })
-export class UnirsePartidaComponent implements OnInit {
-  token = '';
-  idUser = 0;
+export class UnirsePartidaComponent {
+  token: string = '';
   errorMsg = '';
-
   private partidaService = inject(PartidaService);
+  private authService = inject(AuthService);
   private router = inject(Router);
-
-  ngOnInit(): void {
-
-  }
-
   volver() {
     this.router.navigate(['/menu_principal'])
   }
-
-  unirme(form: NgForm) {
+  unirse(form: NgForm) {
     if (form.invalid) {
       alert("Ingrese el token de la partida para continuar.");
       return;
     }
-    this.partidaService.unirseAPartida(this.token, this.idUser).subscribe({
-      next: () => {
 
+    const userId = this.authService.getUserId();
+    if (!userId) {
+      this.errorMsg = 'No estás logueado.';
+      return;
+    }
+
+    this.partidaService.unirseAPartida(this.token.trim(), userId).subscribe({
+      next: (partida: PartidaDto) => {
+        this.authService.setCurrentPartida(partida);
+        this.router.navigate(['/lobby']);
       },
       error: () => {
         alert("La partida no se encuentra ")
       }
-
-    })
+    });
   }
 }
