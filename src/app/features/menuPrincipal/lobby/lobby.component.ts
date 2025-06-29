@@ -3,7 +3,7 @@ import {Component, inject, OnInit, OnDestroy} from '@angular/core';
 import {PartidaService} from '../../../core/services/partida.service';
 import {Router} from '@angular/router';
 import {AuthService} from '../../../core/services/auth.service';
-import {PartidaResponseDto} from '../../../core/models/partidaResponse.dto';
+import {PartidaResponseDto} from '../../../core/models/PartidaResponseDto';
 
 interface PlayerDto {
   id: number;

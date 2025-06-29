@@ -1,6 +1,6 @@
 import { PaisDto } from './PaisDto';
 
-export interface TarjetaDto {
+export interface TarjetaPaisDto {
 
 id: number;
 figura: string;

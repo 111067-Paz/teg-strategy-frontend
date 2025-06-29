@@ -1,11 +1,6 @@
 import {UsuarioResponseDto} from './Usuario';
 
 
-export interface EstadoDto {
-  id: number;
-  descripcion: string;
-}
-
 export interface ColorDto {
   id: number;
   descripcion: string;

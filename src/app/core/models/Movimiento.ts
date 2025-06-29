@@ -1,6 +1,6 @@
 import { PaisDto } from './PaisDto';
 import {JugadorDto} from './JugadorDto';
-import { TarjetaDto } from './Tarjeta';
+import { TarjetaDto } from './TarjetaPaisDto';
 
 export interface Movimiento {
 

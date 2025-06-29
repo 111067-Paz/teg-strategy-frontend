@@ -1,8 +1,8 @@
 import {Color} from './Color';
 import {PaisDto} from './PaisDto';
-import {TarjetaDto} from './Tarjeta';
+import {TarjetaDto} from './TarjetaPaisDto';
 import {Objetivo} from './Objetivo';
-import {ColorDto} from './partidaResponse.dto';
+import {ColorDto} from './PartidaResponseDto';
 
 export interface TarjetaObjetivoDto {
   id: number;

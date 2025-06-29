@@ -3,7 +3,7 @@ import {inject, Injectable} from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
 import {BehaviorSubject, Observable} from 'rxjs';
 import {PartidaDto} from '../models/Partida';
-import {CrearPartidaDto, PartidaResponseDto} from '../models/partidaResponse.dto';
+import {CrearPartidaDto, PartidaResponseDto} from '../models/PartidaResponseDto';
 import {EstadoDto} from '../models/Estado';
 
 @Injectable({

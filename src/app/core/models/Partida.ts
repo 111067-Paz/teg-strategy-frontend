@@ -1,6 +1,6 @@
 
 import {Estado} from './Estado';
-import {JugadorResumenDto} from './partidaResponse.dto';
+import {JugadorResumenDto} from './PartidaResponseDto';
 import {UsuarioResponseDto} from './Usuario';
 
 
@@ -13,6 +13,7 @@ export interface PartidaDto {
   turnoActual: string;
   usuarioCreador: UsuarioResponseDto;
   fechaCreada: string;
+  fechaActualizada: string;
   jugadores: JugadorResumenDto[];
 }
 

@@ -1,4 +1,3 @@
-
 export interface EstadoDto {
   idEstado: number;
   descripcion: string;

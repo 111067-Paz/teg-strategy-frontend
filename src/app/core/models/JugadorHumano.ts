@@ -1,7 +1,7 @@
 import {Jugador} from './JugadorDto';
 import {Color} from './Color';
 import {Pais} from './PaisDto';
-import {Tarjeta} from './Tarjeta';
+import {Tarjeta} from './TarjetaPaisDto';
 import {Objetivo} from './Objetivo';
 
 /**
