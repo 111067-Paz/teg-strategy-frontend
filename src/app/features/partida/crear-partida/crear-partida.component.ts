@@ -3,9 +3,9 @@ import {PartidaService} from '../../../core/services/partida.service';
 import {Router, RouterLink} from '@angular/router';
 import {FormsModule, NgForm} from '@angular/forms';
 import {CommonModule} from '@angular/common';
-import {CrearPartidaDto, PartidaResponseDto} from '../../../core/models/interfaces/partidaResponse.dto';
+import {CrearPartidaDto, PartidaResponseDto} from '../../../core/models/partidaResponse.dto';
 import {AuthService} from '../../../core/services/auth.service';
-import {PartidaDto} from '../../../core/models/class/Partida';
+import {PartidaDto} from '../../../core/models/Partida';
 
 
 @Component({

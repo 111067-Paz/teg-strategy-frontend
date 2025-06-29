@@ -1,4 +1,4 @@
-import {Partida, PartidaDto} from './Partida';
+import {PartidaDto} from './Partida';
 
 export interface UsuarioRequestDto {
   nickName: string;

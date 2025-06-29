@@ -4,7 +4,7 @@ import {Router, RouterLink} from '@angular/router';
 import { CommonModule }           from '@angular/common';
 import { DatePipe }               from '@angular/common';
 import { PartidaService }         from '../../../core/services/partida.service';
-import { PartidaResponseDto }     from '../../../core/models/interfaces/partidaResponse.dto';
+import { PartidaResponseDto }     from '../../../core/models/partidaResponse.dto';
 import {of} from 'rxjs';
 
 @Component({

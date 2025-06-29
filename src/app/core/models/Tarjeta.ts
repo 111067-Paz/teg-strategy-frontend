@@ -1,4 +1,4 @@
-import { PaisDto } from '../interfaces/PaisDto';
+import { PaisDto } from './PaisDto';
 
 export interface TarjetaDto {
 

@@ -1,6 +1,6 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
-import {UsuarioResponseDto, UsuarioRequestDto, LoginDto, UsuarioRegistrarDto} from '../models/class/Usuario';
+import {UsuarioResponseDto, UsuarioRequestDto, LoginDto, UsuarioRegistrarDto} from '../models/Usuario';
 import {Observable} from 'rxjs';
 
 @Injectable({ providedIn: 'root' })

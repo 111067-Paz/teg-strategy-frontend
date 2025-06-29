@@ -7,7 +7,7 @@ import {PartidaService} from '../../../core/services/partida.service';
 import {Router} from '@angular/router';
 import {VerObjetivoComponent} from '../../help/ver-objetivo/ver-objetivo.component';
 import {JugadorService} from '../../../core/services/jugador.service';
-import {TarjetaObjetivoDto} from '../../../core/models/class/JugadorDto';
+import {TarjetaObjetivoDto} from '../../../core/models/JugadorDto';
 
 @Component({
   selector: 'app-partida-layout',

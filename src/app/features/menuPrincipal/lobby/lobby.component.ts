@@ -1,6 +1,6 @@
 import {Component, Inject, Input, OnInit} from '@angular/core';
-import {EstadoPartida, PartidaResponseDto} from '../../../core/models/interfaces/partidaResponse.dto';
-import {Partida, PartidaDto} from '../../../core/models/class/Partida';
+import {EstadoPartida, PartidaResponseDto} from '../../../core/models/partidaResponse.dto';
+import {PartidaDto} from '../../../core/models/Partida';
 import {PartidaService} from '../../../core/services/partida.service';
 import {Router} from '@angular/router';
 

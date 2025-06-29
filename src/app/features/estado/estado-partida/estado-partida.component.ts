@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Partida } from '../../../core/models/class/Partida';
+import { Partida } from '../../../core/models/Partida';
 
 @Component({
   selector: 'app-estado-partida',

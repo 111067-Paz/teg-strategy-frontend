@@ -1,4 +1,4 @@
-import {UsuarioResponseDto} from '../class/Usuario';
+import {UsuarioResponseDto} from './Usuario';
 
 
 export interface EstadoDto {
@@ -47,15 +47,3 @@ export type EstadoPartida = "CREADA" |
   "FINALIZADA";
 
 
-export interface PartidaDto {
-  id: number;
-  nombre: string;
-  estado: EstadoPartida;
-  token: string;//todo: REVISAR COMO MANEJAR UUID
-  vueltas: number;
-  turnoActual: string;
-  usuarioCreador: UsuarioResponseDto;
-  fechaCreada: string;
-  fechaActualizada: string;
-  jugadores: JugadorResumenDto[];
-}

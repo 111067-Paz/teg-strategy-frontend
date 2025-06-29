@@ -1,7 +1,7 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
-import {TarjetaObjetivoDto} from '../models/class/JugadorDto';
+import {TarjetaObjetivoDto} from '../models/JugadorDto';
 
 @Injectable({
   providedIn: 'root'

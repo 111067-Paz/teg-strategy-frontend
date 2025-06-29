@@ -1,4 +1,4 @@
-import { Pais } from '../interfaces/PaisDto';
+import { Pais } from './PaisDto';
 import { Jugador } from './JugadorDto';
 
 /**

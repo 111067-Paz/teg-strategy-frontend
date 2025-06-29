@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Objetivo } from '../../../core/models/class/Objetivo';
+import { Objetivo } from '../../../core/models/Objetivo';
 
 @Component({
   selector: 'app-objetivo',

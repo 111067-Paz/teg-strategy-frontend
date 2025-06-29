@@ -1,16 +1,12 @@
 import {Color} from './Color';
-import {PaisDto} from '../interfaces/PaisDto';
-import {Tarjeta} from './Tarjeta';
+import {PaisDto} from './PaisDto';
+import {TarjetaDto} from './Tarjeta';
 import {Objetivo} from './Objetivo';
-import {IJugador} from '../interfaces/IJugador';
-import {ColorDto} from '../interfaces/partidaResponse.dto';
+import {ColorDto} from './partidaResponse.dto';
 
 export interface TarjetaObjetivoDto {
   id: number;
   descripcion: string;
-}
-
-class TarjetaPaisesDto {
 }
 
 export interface JugadorDto {
@@ -20,7 +16,7 @@ export interface JugadorDto {
   nombre: string;
   color: ColorDto;
   paises: PaisDto[];
-  tarjetas: TarjetaPaisesDto[];
+  tarjetas: TarjetaDto[];
   objetivo: TarjetaObjetivoDto;
   activo: boolean;
 }

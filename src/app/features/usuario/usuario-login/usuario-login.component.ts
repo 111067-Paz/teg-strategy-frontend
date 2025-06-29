@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {Router, RouterLink, RouterModule} from '@angular/router';
-import {LoginDto, UsuarioResponseDto} from '../../../core/models/class/Usuario';
+import {LoginDto, UsuarioResponseDto} from '../../../core/models/Usuario';
 import {UsuarioService} from '../../../core/services/usuario.service';
 import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';

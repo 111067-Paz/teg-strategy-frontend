@@ -1,6 +1,6 @@
 import {Component, Input} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {Jugador} from '../../../core/models/class/JugadorDto';
+import {Jugador} from '../../../core/models/JugadorDto';
 
 @Component({
   selector: 'app-jugadores-info',

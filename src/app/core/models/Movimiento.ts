@@ -1,6 +1,6 @@
-import { PaisDto } from '../interfaces/PaisDto';
+import { PaisDto } from './PaisDto';
 import {JugadorDto} from './JugadorDto';
-import { Tarjeta } from './Tarjeta';
+import { TarjetaDto } from './Tarjeta';
 
 export interface Movimiento {
 
@@ -14,7 +14,7 @@ export interface Movimiento {
 
   tropasInvolucradas: number;
 
-  tarjetas: Tarjeta[];
+  tarjetas: TarjetaDto[];
 
 
 }
