@@ -1,4 +1,6 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import {Component, ElementRef, inject, OnInit, ViewChild} from '@angular/core';
+import {PaisDto} from '../../../core/models/PaisDto';
+import {PaisService} from '../../../core/services/pais.service';
 
 @Component({
   selector: 'app-mapa',
@@ -6,57 +8,26 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
   styleUrls: ['./mapa.component.css']
 })
 export class MapaComponent implements OnInit {
-
-
-  selectedCountry: string | null = null;
-  selectCountry(country: string) {
-    this.selectedCountry = country;
-  }
-  troopCounts: Record<string, number> = {
-    argentina: 5,
-    brasil: 2,
-    canada: 0,
-    china: 3
-  };
+  paises: PaisDto[] = [];
+  pais: PaisDto | null = null;
+  paisService = inject(PaisService);
+  errorMessage: string | null = null;
 
   @ViewChild('mapSvg', { static: true }) mapRef!: ElementRef<SVGSVGElement>;
 
   ngOnInit(): void {
-    const countries = this.mapRef.nativeElement.querySelectorAll('.country');
-
-    countries.forEach(country => {
-      country.addEventListener('click', (e: Event) => {
-        e.preventDefault();
-        const id = country.getAttribute('id') || '';
-        this.onCountrySelect(id);
-      });
-
-      country.addEventListener('contextmenu', (e: Event) => {
-        e.preventDefault();
-        const id = country.getAttribute('id') || '';
-        this.onCountryRightClick(id);
-      });
-    });
+    this.listarPaises();
   }
 
-  onCountrySelect(id: string): void {
-    this.selectedCountry = id;
-  }
-
-  onCountryRightClick(id: string): boolean {
-    alert(`Right-clicked on ${id}`);
-    return false;
-  }
-
-  getTroopPosition(countryId: string): { x: number; y: number } | null {
-    const el = this.mapRef.nativeElement.querySelector(`#${countryId}`) as SVGGraphicsElement;
-    if (!el) return null;
-
-    const bbox = el.getBBox();
-    return { x: bbox.x + bbox.width / 2, y: bbox.y + bbox.height / 2 };
-  }
-
-  get troopEntries(): [string, number][] {
-    return Object.entries(this.troopCounts).filter(([_, count]) => count > 0);
+  listarPaises(): void {
+    this.paisService.listarPaises().subscribe({
+      next: response => {
+        this.paises = response;
+      },
+      error: err => {
+        console.log(err);
+        this.errorMessage = "Ocurrio un error al obtener los paises";
+      }
+    })
   }
 }

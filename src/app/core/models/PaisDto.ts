@@ -1,6 +1,5 @@
-
-
-import { ContinenteDto } from './Continente';
+import { ContinenteDto } from './ContinenteDto';
+import {JugadorDto} from './JugadorDto';
 
 export interface PaisDto {
 
@@ -8,5 +7,7 @@ export interface PaisDto {
   nombre: string;
   ejercitos: number;
   continente: ContinenteDto;
+  paisesLimitrofes: PaisDto[];
+  jugador: JugadorDto;
 
 }
