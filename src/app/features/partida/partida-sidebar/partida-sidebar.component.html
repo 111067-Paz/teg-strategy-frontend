@@ -1,5 +1,27 @@
 
-<div class="sidebar-overlay">
+<!--<div class="sidebar">-->
 
-</div>
+<!--</div>-->
 
+<aside class="sidebar-overlay">
+  @if (phase === 'PAISES') {
+    <h3>Tus {{ paisesList.length }} países son:</h3>
+    <ul class="territory-list">
+      @for (pais of paisesList; track pais) {
+        <li>{{ pais }}</li>
+      }
+    </ul>
+    <button class="menu-btn cerrar" (click)="onTerritoryOk()">OK</button>
+  }
+  @else if (phase === 'ACCIONES') {
+    <button class="menu-btn crear">Incorporar Ejército</button>
+    <button class="menu-btn crear">Atacar</button>
+    <button class="menu-btn crear">Reagrupar</button>
+    <button class="menu-btn crear">Canje Defensivo</button>
+    <button class="menu-btn crear">Solicitar Tarjeta</button>
+    <button class="menu-btn cerrar" (click)="onFinishTurn()">Finalizar mi turno</button>
+  }
+  @else {
+    <!-- todo algo mas? -->
+  }
+</aside>

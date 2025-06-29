@@ -4,6 +4,7 @@ import {HttpClient, HttpParams} from '@angular/common/http';
 import {BehaviorSubject, Observable} from 'rxjs';
 import {PartidaDto} from '../models/Partida';
 import {CrearPartidaDto, PartidaResponseDto} from '../models/partidaResponse.dto';
+import {EstadoDto} from '../models/Estado';
 
 @Injectable({
   providedIn: 'root'
@@ -37,4 +38,7 @@ export class PartidaService {
     return this.http.get<PartidaResponseDto>(`${this.apiUrl}/${idPartida}`);
   }
 
+  getEstadoPartida(idPartida: number){
+    return this.http.get<EstadoDto>(`${this.apiUrl}/${idPartida}/estado`);
+  }
 }

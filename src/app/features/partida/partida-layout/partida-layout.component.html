@@ -2,17 +2,30 @@
   <!-- Header fijo -->
   <app-partida-header [playerName]="currentPlayer"
                       (objectiveRequested)="openObjetivo()"
+
                       (abandonarPartida)="onAbandonarPartida()"
   ></app-partida-header>
+  <!--                      (objectiveRequested)="onSecretClose()"-->
 
-  <app-ver-objetivo [visible]="showObjetivo"
-                    [objetivo]="objetivoTexto"
-                    (closeModal)="showObjetivo = false"
-  ></app-ver-objetivo>
+  @if (phase === 'OBJETIVO') {
+    <app-ver-objetivo [visible]="showObjetivo"
+                      [objetivo]="objetivoTexto"
+                      [jugadorId]="currentPlayerId"
+                      (closeModal)="showObjetivo = false"
+    ></app-ver-objetivo>
+  }
 
   <!-- Contenedor sidebar + mapa -->
   <div class="partida-container">
-    <app-partida-sidebar></app-partida-sidebar>
+    <app-partida-sidebar
+      [phase]="phase"
+      [paisesList]="paisesList"
+      (territoryOk)="onTerritoryOk()"
+      (finishTurn)="onFinishTurn()"
+      (takeObjective)="onSecretClose()"
+    ></app-partida-sidebar>
+
+
     <app-mapa></app-mapa>
   </div>
 </div>
