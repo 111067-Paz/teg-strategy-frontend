@@ -1,16 +1,7 @@
 import {UsuarioResponseDto} from './Usuario';
 
+export interface JugadorPartidaDto {
 
-export interface ColorDto {
-  id: number;
-  descripcion: string;
-}
-
-export interface JugadorResumenDto {
-  nombre: string;
-  color: ColorDto | null;
-  esBot: boolean;
-  activo: boolean;
 }
 
 export interface PartidaResponseDto {
