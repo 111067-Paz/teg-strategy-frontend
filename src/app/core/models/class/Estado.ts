@@ -4,12 +4,14 @@ export interface EstadoDto {
   descripcion: string;
 }
 
-export class Estado {
-  idEstado: number;
-  descripcion: string;
+export enum Estado {
 
-  constructor(idEstado: number, descripcion: string) {
-    this.idEstado = idEstado;
-    this.descripcion = descripcion;
-  }
+  Creada = 'creada',
+  Iniciada = 'iniciada',
+  PrimeraRonda = 'primeraRonda',
+  SegundaRonda = 'segundaRonda',
+  InicioHostilidades = 'inicioHostilidades',
+  EnCurso = 'enCurso',
+  Pausada = 'pausada',
+  Finalizada = 'finalizada',
 }

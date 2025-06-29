@@ -8,10 +8,5 @@ import {Component, EventEmitter, Output} from '@angular/core';
 })
 export class PartidaSidebarComponent {
 
-  /** Evento que dispara cuando el jugador quiere tomar su tarjeta */
-  @Output() tomarObjetivo = new EventEmitter<void>();
 
-  onTomarObjetivo(): void {
-    this.tomarObjetivo.emit();
-  }
 }
