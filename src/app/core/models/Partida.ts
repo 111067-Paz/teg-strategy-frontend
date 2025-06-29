@@ -1,5 +1,5 @@
 
-import {EstadoDto} from './Estado';
+import {Estado} from './Estado';
 import {JugadorResumenDto} from './partidaResponse.dto';
 import {UsuarioResponseDto} from './Usuario';
 
@@ -7,7 +7,7 @@ import {UsuarioResponseDto} from './Usuario';
 export interface PartidaDto {
   id: number;
   nombre: string;
-  estado: EstadoDto;
+  estado: Estado;
   token: string;
   vueltas: number;
   turnoActual: string;

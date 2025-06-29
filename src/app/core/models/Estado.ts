@@ -6,12 +6,12 @@ export interface EstadoDto {
 
 export enum Estado {
 
-  Creada = 'creada',
-  Iniciada = 'iniciada',
-  PrimeraRonda = 'primeraRonda',
-  SegundaRonda = 'segundaRonda',
-  InicioHostilidades = 'inicioHostilidades',
-  EnCurso = 'enCurso',
-  Pausada = 'pausada',
-  Finalizada = 'finalizada',
+  CREADA = 'CREADA',
+  INICIADA = 'INICIADA',
+  PRIMERA_RONDA = 'PRIMERA_RONDA',
+  SEGUNDA_RONDA = 'SEGUNDA_RONDA',
+  INICIO_HOSTILIDADES = 'INICIO_HOSTILIDADES',
+  EN_CURSO = 'EN_CURSO',
+  PAUSADA = 'PAUSADA',
+  FINALIZADA = 'FINALIZADA',
 }

@@ -49,10 +49,21 @@ export class LobbyComponent implements OnInit, OnDestroy {
       this.router.navigate(['/menu_principal']);
       return;
     }
+
+    console.log(partidaGuardada);
     this.partidaService.obtenerPartidaPorId(partidaGuardada.id).subscribe({
       next: (data: PartidaResponseDto) => {
         this.partida = data;
         this.token = data.token;
+
+        console.log(data);
+       //TODO: VERIFICAR EN EL BACK PORQUE REGRESA PRIMERA RONDA DEBERIA SER INICIADA
+        if(data.estado==='PRIMERA_RONDA'){
+          console.log(data);
+          this.router.navigate(['/partida_layout']);
+          if(this.intervalId) clearInterval((this.intervalId));
+        }
+
         if (data.jugadores && Array.isArray(data.jugadores)) {
           this.players = data.jugadores.map((j, i) => ({
             id: i,
@@ -84,12 +95,15 @@ export class LobbyComponent implements OnInit, OnDestroy {
   }
 
   iniciarPartida() {
+    console.log(this.partida);
     if (!this.partida) return;
     console.log(this.partida);
     this.partidaService.iniciarPartida(this.partida.id).subscribe({
       next: (respuesta) => {
         console.log(respuesta);
+        console.log(this.partida);
         this.router.navigate(['/partida_layout']);
+        console.log(this.partida);
       },
       error: () => alert('No se pudo iniciar la partida')
     });
