@@ -6,7 +6,13 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
   styleUrls: ['./mapa.component.css']
 })
 export class MapaComponent implements OnInit {
-  selectedCountry: string | null = null;
+
+
+  ngOnInit(): void {
+  }
+
+
+  /*selectedCountry: string | null = null;
   selectCountry(country: string) {
     this.selectedCountry = country;
   }
@@ -15,7 +21,6 @@ export class MapaComponent implements OnInit {
     brasil: 2,
     canada: 0,
     china: 3
-    // ...agregá según tu juego
   };
 
   @ViewChild('mapSvg', { static: true }) mapRef!: ElementRef<SVGSVGElement>;
@@ -57,5 +62,5 @@ export class MapaComponent implements OnInit {
 
   get troopEntries(): [string, number][] {
     return Object.entries(this.troopCounts).filter(([_, count]) => count > 0);
-  }
+  }*/
 }

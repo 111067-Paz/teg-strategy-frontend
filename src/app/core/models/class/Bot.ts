@@ -1,6 +1,6 @@
-import {Jugador} from './Jugador';
+import {Jugador} from './JugadorDto';
 import {Color} from './Color';
-import {Pais} from './Pais';
+import {Pais} from '../interfaces/PaisDto';
 import {Tarjeta} from './Tarjeta';
 import {Objetivo} from './Objetivo';
 

@@ -18,7 +18,7 @@ import {CommonModule} from '@angular/common';
 })
 export class UsuarioRegistroComponent {
   usuario: UsuarioRegistrarDto = {
-    nickName: 'null',
+    nickName: '',
     contrasenia: '',
     email: ''
   };
@@ -44,6 +44,10 @@ export class UsuarioRegistroComponent {
     }
     if (this.contrasenia2 != this.usuario.contrasenia) {
       this.errorMessage = 'Las contraseñas deben coincidir';
+      return;
+    }
+    if (!this.usuario.nickName || this.usuario.nickName == '') {
+      this.errorMessage = 'El nickname no puede estar vacío';
       return;
     }
 

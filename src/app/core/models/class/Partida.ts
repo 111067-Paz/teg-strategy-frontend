@@ -1,6 +1,6 @@
 
 import {Estado, EstadoDto} from './Estado';
-import { Jugador } from './Jugador';
+import { Jugador } from './JugadorDto';
 import { Movimiento } from './Movimiento';
 import {JugadorResumenDto} from '../interfaces/partidaResponse.dto';
 import {UsuarioResponseDto} from './Usuario';

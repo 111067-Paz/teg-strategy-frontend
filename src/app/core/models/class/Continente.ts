@@ -1,5 +1,5 @@
-import { Pais } from './Pais';
-import { Jugador } from './Jugador';
+import { Pais } from '../interfaces/PaisDto';
+import { Jugador } from './JugadorDto';
 
 /**
 * La clase `Continente` representa al conjunto de paises que conforman un continente.

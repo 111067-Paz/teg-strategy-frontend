@@ -1,5 +1,5 @@
-import { Pais } from './Pais';
-import { Jugador } from './Jugador';
+import { Pais } from '../interfaces/PaisDto';
+import { Jugador } from './JugadorDto';
 
 /**
  * La clase `Mapa` representa al conjunto de paises y continentes que forman el mapa.
