@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Objetivo } from '../../../core/models/Objetivo';
+import {TarjetaObjetivoDto} from '../../../core/models/TarjetaObjetivoDto';
 
 @Component({
   selector: 'app-objetivo',
@@ -10,7 +10,7 @@ import { Objetivo } from '../../../core/models/Objetivo';
   styleUrls: ['./objetivo.component.css']
 })
 export class ObjetivoComponent {
-  @Input() objetivo!: Objetivo;
+  @Input() objetivo!: TarjetaObjetivoDto;
 }
 
 /*

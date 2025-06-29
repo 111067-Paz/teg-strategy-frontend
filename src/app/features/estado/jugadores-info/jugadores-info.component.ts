@@ -1,6 +1,6 @@
 import {Component, Input} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {Jugador} from '../../../core/models/JugadorDto';
+import {JugadorPartidaDto} from '../../../core/models/JugadorDto';
 
 @Component({
   selector: 'app-jugadores-info',
@@ -10,7 +10,7 @@ import {Jugador} from '../../../core/models/JugadorDto';
   styleUrls: ['./jugadores-info.component.css']
 })
 export class JugadoresInfoComponent {
-  @Input() jugadores!: Jugador[];
+  @Input() jugadores!: JugadorPartidaDto[];
 }
 
 /*

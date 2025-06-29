@@ -18,6 +18,7 @@ export interface LoginDto {
   email: string;
   contrasenia: string;
 }
+
 export interface UsuarioRegistrarDto {
   nickName: string;
   contrasenia: string;

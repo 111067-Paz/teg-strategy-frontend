@@ -1,5 +1,4 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {TarjetaObjetivoDto} from '../../../core/models/JugadorDto';
 import {JugadorService} from '../../../core/services/jugador.service';
 
 @Component({

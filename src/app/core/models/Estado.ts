@@ -3,6 +3,16 @@ export interface EstadoDto {
   descripcion: string;
 }
 
+export type EstadoPartida = "CREADA" |
+  "INICIADA" |
+  "PRIMERA_RONDA" |
+  "SEGUNDA_RONDA" |
+  "INICIO_HOSTILIDADES" |
+  "EN_CURSO" |
+  "PAUSADA" |
+  "FINALIZADA";
+
+/*
 export enum Estado {
 
   CREADA = 'CREADA',
@@ -14,3 +24,4 @@ export enum Estado {
   PAUSADA = 'PAUSADA',
   FINALIZADA = 'FINALIZADA',
 }
+*/

@@ -1,20 +1,22 @@
-import { PaisDto } from './PaisDto';
-import {JugadorDto} from './JugadorDto';
-import { TarjetaDto } from './TarjetaPaisDto';
-
-export interface Movimiento {
-
+export interface MovimientoResponseDto {
   id: number;
   tipoMovimiento: string;
-  paisJugador: PaisDto;
-  paisAtacado: PaisDto | null;
-  jugador: JugadorDto;
-
+  paisOrigen: string;
+  paisDestino:string
+  jugador:string;
   fechaHora: Date;
-
   tropasInvolucradas: number;
+  partida:string;
+  tarjetasPais: string[];
+}
 
-  tarjetas: TarjetaDto[];
-
-
+export interface MovimientoCreateDto{
+  tipoMovimientoId:number;
+  paisJugadorId:number;
+  paisAtacadoId:number;
+  jugadorId:number;
+  fechaHora:Date;
+  tropasInvolucradas:number;
+  partidaId:number;
+  tarjetaPaisIds:number[];
 }

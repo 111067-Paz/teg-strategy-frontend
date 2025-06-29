@@ -1,8 +1,7 @@
 import {UsuarioResponseDto} from './Usuario';
+import {JugadorPartidaDto} from './JugadorDto';
+import {EstadoPartida} from './Estado';
 
-export interface JugadorPartidaDto {
-
-}
 
 export interface PartidaResponseDto {
   id: number;
@@ -10,9 +9,10 @@ export interface PartidaResponseDto {
   token: string;
   estado: EstadoPartida;
   usuarioCreador: UsuarioResponseDto;
-  fechaCreada: number[];
-  jugadores: JugadorResumenDto[];
+  fechaCreada: number[];//todo revisar
+  jugadores: JugadorPartidaDto[];
 }
+
 
 export interface CrearPartidaDto {
   nombre: string;
@@ -23,13 +23,5 @@ export interface CrearPartidaDto {
 
 }
 
-export type EstadoPartida = "CREADA" |
-  "INICIADA" |
-  "PRIMERA_RONDA" |
-  "SEGUNDA_RONDA" |
-  "INICIO_HOSTILIDADES" |
-  "EN_CURSO" |
-  "PAUSADA" |
-  "FINALIZADA";
 
 

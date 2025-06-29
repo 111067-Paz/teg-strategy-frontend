@@ -1,14 +1,19 @@
 import {ColorDto} from './Color';
 import {PaisDto} from './PaisDto';
 import {TarjetaPaisDto} from './TarjetaPaisDto';
-import {TarjetaObjetivoDto} from './Objetivo';
+import {TarjetaObjetivoDto} from './TarjetaObjetivoDto';
+import {PaisJugadorDto} from './PaisJugadorDto';
 
-export interface JugadorDto {
+export interface JugadorPartidaDto {
   idJugador: number;
   nombre: string;
   color: ColorDto;
-  paises: PaisDto[];
+  paises: PaisJugadorDto[];
   tarjetas: TarjetaPaisDto[];
   objetivo: TarjetaObjetivoDto;
   activo: boolean;
+  esBot: boolean;
+  ejercitosAAgregar: number;
+  decision: boolean;
 }
+

@@ -4,8 +4,8 @@ import {Router, RouterLink} from '@angular/router';
 import { CommonModule }           from '@angular/common';
 import { DatePipe }               from '@angular/common';
 import { PartidaService }         from '../../../core/services/partida.service';
-import { PartidaResponseDto }     from '../../../core/models/PartidaResponseDto';
 import {of} from 'rxjs';
+import {PartidaDto} from '../../../core/models/Partida';
 
 @Component({
   selector: 'app-menu-principal',
@@ -16,7 +16,7 @@ import {of} from 'rxjs';
   styleUrls: ['./menu-principal.component.css']
 })
 export class MenuPrincipalComponent implements OnInit {
-  partidas: PartidaResponseDto[] = [];
+  partidas: PartidaDto[] = [];
 
   constructor(
     private router: Router,

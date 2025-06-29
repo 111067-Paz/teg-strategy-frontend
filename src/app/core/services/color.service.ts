@@ -1,7 +1,7 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
-import {ColorDto} from '../models/PartidaResponseDto';
+import {ColorDto} from '../models/Color';
 
 @Injectable({
   providedIn: "root"

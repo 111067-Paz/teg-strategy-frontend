@@ -1,6 +1,4 @@
-import { PaisDto } from './PaisDto';
-import { JugadorDto } from './JugadorDto';
-
+import {PaisDto} from './PaisDto';
 
 export interface ContinenteDto {
   id: number;
