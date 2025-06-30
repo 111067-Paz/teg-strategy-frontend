@@ -236,7 +236,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
   onTogglePause(): void {
     if (!this.paused) {
-      this.partidaService.pausarPartida(this.currentPlayerId!)
+      this.partidaService.pausarPartida(this.partidaId!)
         .subscribe({
           next: () => {
             this.paused = true;
