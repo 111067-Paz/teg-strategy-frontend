@@ -2,7 +2,7 @@ import {ColorDto} from './Color';
 import {PaisDto} from './PaisDto';
 import {TarjetaPaisDto} from './TarjetaPaisDto';
 import {TarjetaObjetivoDto} from './TarjetaObjetivoDto';
-import {PaisJugadorDto} from './PaisJugadorDto';
+import {PaisJugadorDto, PaisPartidaDto} from './PaisJugadorDto';
 
 export interface JugadorPartidaDto {
   idJugador: number;

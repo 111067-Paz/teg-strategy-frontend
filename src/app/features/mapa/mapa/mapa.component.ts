@@ -1,6 +1,12 @@
 import {Component, ElementRef, inject, OnInit, ViewChild} from '@angular/core';
 import {PaisDto} from '../../../core/models/PaisDto';
 import {PaisService} from '../../../core/services/pais.service';
+import {AuthService} from '../../../core/services/auth.service';
+import {PartidaDto} from '../../../core/models/Partida';
+import {PartidaService} from '../../../core/services/partida.service';
+import {PaisPartidaDto} from '../../../core/models/PaisJugadorDto';
+import {JugadorPartidaDto} from '../../../core/models/JugadorDto';
+import {Router, RouterLink, RouterModule} from '@angular/router';
 
 @Component({
   selector: 'app-mapa',
@@ -8,22 +14,39 @@ import {PaisService} from '../../../core/services/pais.service';
   styleUrls: ['./mapa.component.css']
 })
 export class MapaComponent implements OnInit {
-  paises: PaisDto[] = [];
-  paisSeleccionado: PaisDto | null = null;
+  jugadores: JugadorPartidaDto[] = [];
+  paisPartidaDto: PaisPartidaDto | null = null;
+  paises: PaisPartidaDto[] = [];
+  paisSeleccionado: PaisPartidaDto | null = null;
   paisSeleccionadoId: string | null = null;
-  paisService = inject(PaisService);
+  partidaService = inject(PartidaService);
   errorMessage: string | null = null;
+  authService = inject(AuthService);
+  partidaId: number | undefined;
+  usuarioId: number | null;
+  router: Router = inject(Router);
 
   @ViewChild('mapSvg', { static: true }) mapRef!: ElementRef<SVGSVGElement>;
 
+  constructor() {
+    this.partidaId = this.authService.getCurrentPartida()?.id;
+    this.usuarioId = this.authService.getUserId();
+  }
+
   ngOnInit(): void {
+    if (!this.partidaId || !this.usuarioId) {
+      this.router.navigate(['/menu_principal']);
+      alert("No hay partidas en curso");
+      return;
+    }
     this.listarPaises();
   }
 
   listarPaises(): void {
-    this.paisService.listarPaises().subscribe({
+    this.partidaService.obtenerPartidaPorId(this.partidaId!).subscribe({
       next: response => {
-        this.paises = response;
+        this.jugadores = response.jugadores;
+        this.obtenerPaises(this.jugadores);
         this.setupSvgClickListeners();
       },
       error: err => {
@@ -31,6 +54,19 @@ export class MapaComponent implements OnInit {
         this.errorMessage = "Ocurrio un error al obtener los paises";
       }
     })
+  }
+  obtenerPaises(jugadores: JugadorPartidaDto[]): void {
+    this.paises = [];
+
+    jugadores.forEach(jugador => {
+      jugador.paises.forEach(paisJugador => {
+        const paisPartida: PaisPartidaDto = {
+          pais: paisJugador,
+          idJugador: jugador.idJugador
+        };
+        this.paises.push(paisPartida);
+      });
+    });
   }
   // Metodo para adjuntar los listeners de clic a los elementos SVG de los países
   private setupSvgClickListeners(): void {
@@ -63,26 +99,18 @@ export class MapaComponent implements OnInit {
    * @param id El ID numérico del país.
    */
   seleccionarPais(id: number): void {
-    if (this.paisSeleccionado?.id === id) {
+    if (this.paisSeleccionado?.pais.id === id) {
       this.paisSeleccionado = null;
       this.paisSeleccionadoId = null; // Para actualizar el estilo del SVG
       console.log('País deseleccionado.');
       return;
     }
-
-    this.paisService.buscarPorId(id).subscribe({
-      next: response => {
-        this.paisSeleccionado = response;
-        this.paisSeleccionadoId = id.toString();
-        console.log('País seleccionado y datos cargados:', this.paisSeleccionado);
-      },
-      error: err => {
-        console.error(`Error al obtener información del país con ID ${id}:`, err);
-        this.errorMessage = "No se pudo cargar la información del país.";
-        this.paisSeleccionado = null;
-        this.paisSeleccionadoId = null;
-      }
-    });
+    const paisEncontrado = this.paises.find((pais) => pais.pais.id === id)!;
+    if (paisEncontrado) {
+      this.paisSeleccionado = paisEncontrado;
+      this.paisSeleccionadoId = id.toString();
+    }
+    console.log(paisEncontrado);
   }
 
   estaSeleccionado(paisId: string): boolean {

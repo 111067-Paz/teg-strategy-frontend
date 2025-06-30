@@ -6,3 +6,8 @@ export interface PaisJugadorDto {
   ejercitos: number;
   paisesLimitrofes: PaisResumenDto[];
 }
+
+export interface PaisPartidaDto {
+  pais: PaisJugadorDto;
+  idJugador: number;
+}

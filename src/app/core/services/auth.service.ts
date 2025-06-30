@@ -19,6 +19,19 @@ export class AuthService {
 
   }
 
+  setJugadorId(jugadorId: number) {
+    localStorage.setItem('jugadorId', jugadorId.toString());
+  }
+
+  getJugadorId() {
+    const jugadorId = localStorage.getItem('jugadorId');
+    if (jugadorId && !isNaN(Number(jugadorId))) {
+      return Number(jugadorId);
+    }
+    console.log("No se encontro el id del jugador",jugadorId)
+    return null;
+  }
+
   setUserId(userId: number) {
     localStorage.setItem('userId', userId.toString());
   }
@@ -58,5 +71,7 @@ export class AuthService {
   setCurrentPartida(partida:  PartidaDto ): void {
     localStorage.setItem('currentPartida', JSON.stringify(partida));
   }
+
+
 
 }
