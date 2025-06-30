@@ -69,14 +69,15 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     private jugadorService: JugadorService,
     private router: Router,
   ) {
-    this.partidaId = this.authService.getCurrentPartida()?.id,
-      this.currentPlayerId = this.authService.getJugadorId()
+    this.partidaId = this.authService.getCurrentPartida()?.id;
+    this.currentPlayerId = this.authService.getJugadorId()!;
   }
 
   ngOnInit(): void {
     const partida = this.authService.getCurrentPartida()!;
     this.partidaId = partida.id;
-    this.currentPlayerId = this.authService.getUserId()!;
+    this.currentPlayerId = this.authService.getJugadorId()!;
+
     // cargar el texto del objetivo y disparar el modal
     this.openObjetivo();
     //refrescar inmediatamente y luego cada 2seg
@@ -86,7 +87,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           if(this.manualMode){
             return EMPTY;
           }
-          return this.partidaService.getPartida(this.currentPlayerId!);
+          return this.partidaService.getPartida(this.partidaId!);
         }))
       .subscribe({
         next: (partida: PartidaDto) => {
@@ -101,7 +102,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           }
         },
         error: (err) => {
-          alert('Error obteniendo el estado de la partida.');
+          alert('Error obteniendo el estado de la partida.'+err);
         }
       });
   }
@@ -140,20 +141,23 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   openObjetivo() {
+    this.currentPlayerId =this.authService.getJugadorId();
     this.jugadorService.getObjetivoSecreto(this.currentPlayerId!)
       .subscribe({
         next: (dto: TarjetaObjetivoDto) => {
           this.objetivoTexto = dto.descripcion;
           this.showObjetivo = true;
         },
-        error: err => {
-          alert('No se pudo obtener el objetivo.');
+        error: (err) => {
+          alert('No se pudo obtener el objetivo.'+err);
         }
       });
   }
 
   onSecretClose(): void {
     this.showObjetivo = false;
+    this.phase = 'ACCIONES';
+    this.manualMode = false;
   }
 
   onTerritoryOk(): void {
@@ -192,7 +196,8 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   private loadPaisesDelJugador() {
-    this.partidaService.getPartida(this.currentPlayerId!)
+    console.log("sadasdqwasdcq",this.currentPlayerId);
+    this.partidaService.getPartida(this.partidaId!)
       .subscribe({
         next: (partida: PartidaDto) => {
           const me = partida.jugadores
