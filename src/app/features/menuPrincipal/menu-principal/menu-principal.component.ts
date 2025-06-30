@@ -6,6 +6,7 @@ import { DatePipe }               from '@angular/common';
 import { PartidaService }         from '../../../core/services/partida.service';
 import {of} from 'rxjs';
 import {PartidaDto} from '../../../core/models/Partida';
+import {AuthService} from '../../../core/services/auth.service';
 import {PartidaResponseDto} from '../../../core/models/PartidaDtos';
 
 @Component({
@@ -22,11 +23,17 @@ export class MenuPrincipalComponent implements OnInit {
   constructor(
     private router: Router,
     private partidaService: PartidaService,
-    private datePipe: DatePipe
+    private datePipe: DatePipe,
+    private authService: AuthService,
   ) {}
 
   ngOnInit(): void {
-    this.partidaService.obtenerPartidas().subscribe({
+    const idUser =this.authService.getUserId();
+    if(!idUser){
+      console.log("No se pudo obtener el user",idUser);
+      return;
+    }
+    this.partidaService. getAllPartidasForUser(idUser).subscribe({
       next: (datos) => {
         console.log('Partidas desde el servicio:', datos);
         this.partidas = datos;
