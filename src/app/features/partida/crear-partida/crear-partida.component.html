@@ -47,8 +47,8 @@
             class="menu-input"
           >
             <option>Novato</option>
-            <option>Intermedio</option>
-            <option>Avanzado</option>
+            <option disabled>Intermedio</option>
+            <option disabled>Avanzado</option>
 
           </select>
           @if (difi.invalid && (difi.dirty || difi.touched)) {
@@ -71,7 +71,7 @@
             <p class="text-red-500"> Ingrese una cantidad de bot</p>
           }
           @if (count.errors?.["min"]) {
-            <p class="text-red-500"> Ingrese una cantidad mayor a 1 </p>
+            <p class="text-red-500"> Debe ingresar al menos 1 </p>
           }
           @if (count.errors?.["max"]) {
             <p class="text-red-500"> Ingrese una cantidad menor a 5 </p>

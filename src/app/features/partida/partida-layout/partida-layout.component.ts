@@ -15,6 +15,8 @@ import {TarjetaPaisDto} from '../../../core/models/TarjetaPaisDto';
 import {VerTarjetaPaisComponent} from '../../help/ver-tarjeta-pais/ver-tarjeta-pais.component';
 import {PaisDto} from '../../../core/models/PaisDto';
 import {AttackData, AttackModalComponent} from '../attack-modal/attack-modal.component';
+import {GameManagmentService} from '../../../core/services/game-managment.service';
+import {ModoReagruparComponent, ReagruparData} from '../modo-reagrupar/modo-reagrupar.component';
 
 type Phase = 'OBJETIVO' | 'PAISES' | 'EJERCITOS' | 'ACCIONES';
 
@@ -27,6 +29,7 @@ type Phase = 'OBJETIVO' | 'PAISES' | 'EJERCITOS' | 'ACCIONES';
     VerObjetivoComponent,
     VerTarjetaPaisComponent,
     AttackModalComponent,
+    ModoReagruparComponent,
   ],
   templateUrl: './partida-layout.component.html',
   styleUrl: './partida-layout.component.css'
@@ -59,14 +62,15 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
   // Datos de quién juega
   //todo taer id y nombre del jugador actual y el id de la partida
-  currentPlayerId!: number| null;
+  currentPlayerId!: number | null;
   currentPlayer!: string;
-  partidaId: number| undefined;
+  partidaId: number | undefined;
 
   // Subscripciones
   private subscription: Subscription = new Subscription();
   private timerSub!: Subscription;
 
+  private gamer = inject(GameManagmentService);
   authService: AuthService = inject(AuthService);
   constructor(
     private partidaService: PartidaService,
@@ -75,7 +79,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   ) {
     this.partidaId = this.authService.getCurrentPartida()?.id;
     this.currentPlayerId = this.authService.getJugadorId()!;
-   this.openObjetivo();
+    this.openObjetivo();
   }
 
   ngOnInit(): void {
@@ -84,12 +88,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.currentPlayerId = this.authService.getJugadorId()!;
 
     // cargar el texto del objetivo y disparar el modal
-   // this.openObjetivo();
+    // this.openObjetivo();
     //refrescar inmediatamente y luego cada 2seg
     this.timerSub = interval(2000)
       .pipe(startWith(0),
         switchMap(() => {
-          if(this.manualMode){
+          if (this.manualMode) {
             return EMPTY;
           }
           return this.partidaService.getPartida(this.partidaId!);
@@ -179,14 +183,29 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   onFinishTurn() {
-    this.jugadorService.finalizarTurno(this.currentPlayerId!)
-      .subscribe({
-        next: () => {
-          this.phase = 'OBJETIVO';
-          // o navegar, recargar, etc.
-        },
-        error: () => alert('Error al finalizar turno.')
-      });
+    const jugadorId= this.currentPlayerId!;
+    const partidaId = this.partidaId!;
+
+    this.gamer.finalizarYJugarTurnos(jugadorId, partidaId).subscribe({
+      next: (partida) => {
+        console.log("PARTIDA"+partida);
+
+        // Manejar la respuesta, refrescar UI, etc.
+      },
+      error: (err) => {
+        // Manejar error
+        console.log("Error aca",err);
+      }
+    });
+
+    // this.jugadorService.finalizarTurno(this.currentPlayerId!)
+    //   .subscribe({
+    //     next: () => {
+    //       this.phase = 'OBJETIVO';
+    //       // o navegar, recargar, etc.
+    //     },
+    //     error: () => alert('Error al finalizar turno.')
+    //   });
   }
 
   handleCountryClick(pais: PaisJugadorDto) {
@@ -252,7 +271,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   private loadPaisesDelJugador() {
-    console.log("sadasdqwasdcq",this.currentPlayerId);
+    console.log("sadasdqwasdcq", this.currentPlayerId);
     this.partidaService.getPartida(this.partidaId!)
       .subscribe({
         next: (partida: PartidaDto) => {
@@ -269,7 +288,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
   onTogglePause(): void {
     if (!this.paused) {
-      this.partidaService.pausarPartida(this.currentPlayerId!)
+      this.partidaService.pausarPartida(this.partidaId!)
         .subscribe({
           next: () => {
             this.paused = true;
@@ -279,9 +298,10 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           }
         });
     } else {
-      this.partidaService.reanudarPartida(this.currentPlayerId!)
+      this.partidaService.reanudarPartida(this.partidaId!)
         .subscribe({
-          next: () => {
+          next: response => {
+            this.authService.setCurrentPartida(response);
             this.paused = false;
           },
           error: err => {
@@ -312,6 +332,26 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
   onReagrupar() {
     this.showRegroupModal = true;
+  }
+  cerrarReagruparModal() {
+    this.showRegroupModal = false;
+  }
+  onReagruparConfirmado(reagruparData: ReagruparData) {
+    this.jugadorService.reagrupar(
+      this.currentPlayerId!,
+      reagruparData.paisOrigen,
+      reagruparData.paisDestino,
+      reagruparData.ejercitos,
+    ).subscribe({
+      next: () => {
+        alert('Reagrupación realizada');
+        this.cerrarReagruparModal();
+      },
+      error: (error) => {
+        console.error('Error al reagrupar:', error);
+        alert('Error al realizar el reagrupamiento');
+      }
+    });
   }
   onAttackConfirmed(attackData: AttackData) {
     this.jugadorService.atacar(
