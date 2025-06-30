@@ -15,6 +15,7 @@ import {PartidaLayoutComponent} from './features/partida/partida-layout/partida-
 import {VerObjetivoComponent} from './features/help/ver-objetivo/ver-objetivo.component';
 import {LobbyComponent} from './features/menuPrincipal/lobby/lobby.component';
 import {UnirsePartidaComponent} from './features/partida/unirse-partida/unirse-partida.component';
+import {VerTarjetaPaisComponent} from './features/help/ver-tarjeta-pais/ver-tarjeta-pais.component';
 
 export const routes: Routes = [
   { path: '', component: IndexComponent },
@@ -29,6 +30,7 @@ export const routes: Routes = [
   { path: 'unirse_partida', component: UnirsePartidaComponent },
   { path: 'partida_sidebar', component: PartidaSidebarComponent },
   { path: 'ver_objetivo', component: VerObjetivoComponent},
-  { path: 'header', component: HeaderComponent }
+  { path: 'header', component: HeaderComponent },
+  { path: 'ver_tarjeta_pais', component: VerTarjetaPaisComponent},
   //{ path: '**',      component: NotFoundPage }  hacer Not found
 ];

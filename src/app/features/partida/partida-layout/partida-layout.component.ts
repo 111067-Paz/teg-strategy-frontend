@@ -11,6 +11,9 @@ import {TarjetaObjetivoDto} from '../../../core/models/TarjetaObjetivoDto';
 import {PaisJugadorDto} from '../../../core/models/PaisJugadorDto';
 import {PartidaDto} from '../../../core/models/Partida';
 import {AuthService} from '../../../core/services/auth.service';
+import {TarjetaPaisDto} from '../../../core/models/TarjetaPaisDto';
+import {VerTarjetaPaisComponent} from '../../help/ver-tarjeta-pais/ver-tarjeta-pais.component';
+import {PaisDto} from '../../../core/models/PaisDto';
 
 type Phase = 'OBJETIVO' | 'PAISES' | 'ACCIONES';
 
@@ -20,7 +23,8 @@ type Phase = 'OBJETIVO' | 'PAISES' | 'ACCIONES';
     PartidaSidebarComponent,
     MapaComponent,
     PartidaHeaderComponent,
-    VerObjetivoComponent
+    VerObjetivoComponent,
+    VerTarjetaPaisComponent,
   ],
   templateUrl: './partida-layout.component.html',
   styleUrl: './partida-layout.component.css'
@@ -41,6 +45,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   showRegroupModal = false;
   showDefensiveModal = false;
   showRequestCardModal = false;
+  tarjetaRecibida!: TarjetaPaisDto;
 
   // “Mis Países”
   private previousPhase: Phase | null = null;   // guarda la fase anterior para volver
@@ -238,7 +243,20 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   onSolicitarTarjeta() {
-    this.showRequestCardModal = true;
+    this.jugadorService.solicitarTarjeta(this.currentPlayerId!)
+      .subscribe({
+        next: (tarjeta: TarjetaPaisDto) => {
+          this.tarjetaRecibida = tarjeta;
+          this.showRequestCardModal = true;
+        },
+        error: err => {
+          alert('No fue posible solicitar la tarjeta.');
+        }
+      });
+  }
+
+  onTarjetaClose(): void {
+    this.showRequestCardModal = false;
   }
 
   private onPhaseChange(newPhase: Phase) {

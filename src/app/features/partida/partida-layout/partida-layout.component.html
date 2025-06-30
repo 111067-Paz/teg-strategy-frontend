@@ -1,21 +1,31 @@
 <div class="partida-bg">
   <!-- Header fijo -->
-  <app-partida-header [playerName]="currentPlayer"
-                      [phase]="phase"
-                      [paused]="paused"
-                      (objectiveRequested)="openObjetivo()"
-                      (misPaises)="onMisPaises()"
-                      (abandonarPartida)="onAbandonarPartida()"
-                      (togglePause)="onTogglePause()"
+  <app-partida-header
+    [playerName]="currentPlayer"
+    [phase]="phase"
+    [paused]="paused"
+    (objectiveRequested)="openObjetivo()"
+    (misPaises)="onMisPaises()"
+    (abandonarPartida)="onAbandonarPartida()"
+    (togglePause)="onTogglePause()"
   ></app-partida-header>
   <!--                      (objectiveRequested)="onSecretClose()"-->
 
   @if (phase === 'OBJETIVO') {
-    <app-ver-objetivo [visible]="showObjetivo"
-                      [objetivo]="objetivoTexto"
-                      [jugadorId]="currentPlayerId!"
-                      (closeModal)="onSecretClose()"
+    <app-ver-objetivo
+      [visible]="showObjetivo"
+      [objetivo]="objetivoTexto"
+      [jugadorId]="currentPlayerId!"
+      (closeModal)="onSecretClose()"
     ></app-ver-objetivo>
+  }
+
+  @if (showRequestCardModal) {
+    <app-ver-tarjeta-pais
+      [visible]="showRequestCardModal"
+      [tarjeta]="tarjetaRecibida"
+      (closeModal)="onTarjetaClose()"
+    ></app-ver-tarjeta-pais>
   }
 
   <!-- Contenedor sidebar + mapa -->

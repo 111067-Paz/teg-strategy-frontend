@@ -4,7 +4,7 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.4);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -12,7 +12,7 @@
 }
 
 .modal {
-  background: #fff;
+  background: linear-gradient(90deg, #f5f5f0, #e0f7cc);
   border-radius: 28px;
   padding: 2rem;
   width: 360px;
@@ -29,13 +29,13 @@
 
 .modal h2 {
   font-family: 'Times New Roman', Times, serif;
-  color: #19130a;
+  color: #3a120b;
   font-size: 1.8rem;
   margin-bottom: 1rem;
 }
 
 .modal p {
-  color: #19130a;
+  color: #3a120b;
   font-size: 1rem;
   margin: 0.25rem 0;
   width: 100%;
