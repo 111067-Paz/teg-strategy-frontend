@@ -23,11 +23,11 @@
   }
   @else if (phase === 'ACCIONES') {
     <div class="actions-group">
-    <button class="menu-btn cerrar">Incorporar Ejército</button>
-    <button class="menu-btn cerrar">Atacar</button>
-    <button class="menu-btn cerrar">Reagrupar</button>
-    <button class="menu-btn cerrar">Canje Defensivo</button>
-    <button class="menu-btn cerrar">Solicitar Tarjeta</button>
+    <button class="menu-btn cerrar" (click)="onIncorporate()">Incorporar Ejército</button>
+    <button class="menu-btn cerrar" (click)="onAttack()">Atacar</button>
+    <button class="menu-btn cerrar" (click)="onRegroup()">Reagrupar</button>
+    <button class="menu-btn cerrar" (click)="onDefensiveTrade()">Canje Defensivo</button>
+    <button class="menu-btn cerrar" (click)="onRequestCard()">Solicitar Tarjeta</button>
     </div>
     <div class="end-turn">
     <button class="menu-btn cerrar" (click)="onFinishTurn()">Finalizar mi turno</button>

@@ -29,31 +29,36 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
   // --- estado UI ---
   phase: Phase = 'ACCIONES';
-  private previousPhase: Phase | null = null;   // guarda la fase anterior para volver
   paisesList: PaisJugadorDto[] = [];
-
-  // bandera: true mientras el jugador esté navegando en “PAISES”
-  private manualMode = false;
   // bandera para controlar boton pausa y reanudar
   paused = false;
-
-
   // Para el modal de objetivo
   showObjetivo = false;
   objetivoTexto = '';
 
+  // Modals de acción
+  showAttackModal = false;
+  showRegroupModal = false;
+  showDefensiveModal = false;
+  showRequestCardModal = false;
+
+  // “Mis Países”
+  private previousPhase: Phase | null = null;   // guarda la fase anterior para volver
+  // bandera: true mientras el jugador esté navegando en “PAISES”
+  private manualMode = false;
+
+
   // Datos de quién juega
   //todo taer id y nombre del jugador actual y el id de la partida
-  currentPlayerId: number | null = 1;
-  currentPlayer = 'Pepe';
-  partidaId: number | undefined = 0;
-  authService: AuthService = inject(AuthService);
-
+  currentPlayerId!: number| null;
+  currentPlayer!: string;
+  partidaId: number| undefined;
 
   // Subscripciones
   private subscription: Subscription = new Subscription();
   private timerSub!: Subscription;
 
+  authService: AuthService = inject(AuthService);
   constructor(
     private partidaService: PartidaService,
     private jugadorService: JugadorService,
@@ -64,6 +69,9 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    const partida = this.authService.getCurrentPartida()!;
+    this.partidaId = partida.id;
+    this.currentPlayerId = this.authService.getUserId()!;
     // cargar el texto del objetivo y disparar el modal
     this.openObjetivo();
     //refrescar inmediatamente y luego cada 2seg
@@ -141,15 +149,29 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
   onTerritoryOk(): void {
     this.manualMode = false;
-    this.phase = 'ACCIONES';
+    this.phase = this.previousPhase ?? 'ACCIONES';
+    this.previousPhase = null;
+  }
+
+  private showIncorporateList() {
+    // reutiliza la misma fase de PAÍSES
+    this.onMisPaises();
   }
 
   onFinishTurn() {
-    // todo aquí va la lógica para terminar el turno
+    this.jugadorService.finalizarTurno(this.currentPlayerId!)
+      .subscribe({
+        next: () => {
+          this.phase = 'OBJETIVO';
+          // o navegar, recargar, etc.
+        },
+        error: () => alert('Error al finalizar turno.')
+      });
   }
 
-  handleCountryClick($event: PaisJugadorDto) {
-    // todo aquí va la lógica para "incorporar ejército" en ese país...
+  handleCountryClick(pais: PaisJugadorDto) {
+    // Abrir modal de “incorporar ejército”
+    this.showIncorporateList();
   }
 
   /** Al click “Mis Países” guardo la fase actual y paso a PAISES */
@@ -197,6 +219,26 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           }
         });
     }
+  }
+
+  onIncorporarEjercito() {
+    this.onMisPaises();
+  }
+
+  onAtacar() {
+    this.showAttackModal = true;
+  }
+
+  onReagrupar() {
+    this.showRegroupModal = true;
+  }
+
+  onCanjeDefensivo() {
+    this.showDefensiveModal = true;
+  }
+
+  onSolicitarTarjeta() {
+    this.showRequestCardModal = true;
   }
 
   private onPhaseChange(newPhase: Phase) {

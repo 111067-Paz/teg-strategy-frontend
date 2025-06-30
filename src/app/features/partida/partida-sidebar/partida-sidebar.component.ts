@@ -14,14 +14,19 @@ export class PartidaSidebarComponent {
 
   @Output() territoryOk = new EventEmitter<unknown>();
   @Output() finishTurn = new EventEmitter<unknown>();
-  @Output() takeObjective = new EventEmitter<unknown>();
   @Output() countrySelected = new EventEmitter<PaisJugadorDto>();
+  @Output() incorporateArmy   = new EventEmitter<void>();
+  @Output() attack            = new EventEmitter<void>();
+  @Output() regroup           = new EventEmitter<void>();
+  @Output() defensiveTrade    = new EventEmitter<void>();
+  @Output() requestCard       = new EventEmitter<void>();
 
   onTerritoryOk()  { this.territoryOk.emit(); }
   onFinishTurn()   { this.finishTurn.emit(); }
-  onTakeObjective(){ this.takeObjective.emit(); }
-
-  onCountryClick(pais: PaisJugadorDto) {
-    this.countrySelected.emit(pais);
-  }
+  onCountryClick(pais: PaisJugadorDto) {this.countrySelected.emit(pais);}
+  onIncorporate()    { this.incorporateArmy.emit(); }
+  onAttack()         { this.attack.emit(); }
+  onRegroup()        { this.regroup.emit(); }
+  onDefensiveTrade() { this.defensiveTrade.emit(); }
+  onRequestCard()    { this.requestCard.emit(); }
 }
