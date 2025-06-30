@@ -12,6 +12,14 @@
     <button class="menu-btn cerrar" (click)="onRequestObjective()">
       Ver Objetivo
     </button>
+    <button class="menu-btn cerrar" (click)="onMisPaisesClick()">
+      Mis Países
+    </button>
+    <button
+      class="menu-btn cerrar"
+      (click)="onTogglePauseClick()">
+      {{ paused ? 'Reanudar Partida' : 'Pausar Partida' }}
+    </button>
   </div>
 
   <div class="logo">

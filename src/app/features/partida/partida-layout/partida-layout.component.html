@@ -1,9 +1,12 @@
 <div class="partida-bg">
   <!-- Header fijo -->
   <app-partida-header [playerName]="currentPlayer"
+                      [phase]="phase"
+                      [paused]="paused"
                       (objectiveRequested)="openObjetivo()"
-
+                      (misPaises)="onMisPaises()"
                       (abandonarPartida)="onAbandonarPartida()"
+                      (togglePause)="onTogglePause()"
   ></app-partida-header>
   <!--                      (objectiveRequested)="onSecretClose()"-->
 
@@ -25,16 +28,7 @@
       (finishTurn)="onFinishTurn()"
     ></app-partida-sidebar>
 
-
-
     <app-mapa></app-mapa>
   </div>
-
-  <div class="debug-controls">
-    <button (click)="phase = 'OBJETIVO'">DEBUG: Objetivo</button>
-    <button (click)="phase = 'PAISES'">DEBUG: Países</button>
-    <button (click)="phase = 'ACCIONES'">DEBUG: Acciones</button>
-  </div>
-
 </div>
 

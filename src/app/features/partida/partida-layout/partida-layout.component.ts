@@ -2,7 +2,7 @@ import {Component, OnDestroy, OnInit} from '@angular/core';
 import {PartidaSidebarComponent} from '../partida-sidebar/partida-sidebar.component';
 import {MapaComponent} from '../../mapa/mapa/mapa.component';
 import {PartidaHeaderComponent} from '../partida-header/partida-header.component';
-import {interval, Subscription, switchMap} from 'rxjs';
+import {EMPTY, interval, startWith, Subscription, switchMap} from 'rxjs';
 import {PartidaService} from '../../../core/services/partida.service';
 import {Router} from '@angular/router';
 import {VerObjetivoComponent} from '../../help/ver-objetivo/ver-objetivo.component';
@@ -27,8 +27,14 @@ type Phase = 'OBJETIVO' | 'PAISES' | 'ACCIONES';
 export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
   // --- estado UI ---
-  phase: Phase = 'PAISES';
+  phase: Phase = 'ACCIONES';
+  private previousPhase: Phase | null = null;   // guarda la fase anterior para volver
   paisesList: PaisJugadorDto[] = [];
+
+  // bandera: true mientras el jugador esté navegando en “PAISES”
+  private manualMode = false;
+  // bandera para controlar boton pausa y reanudar
+  paused = false;
 
 
   // Para el modal de objetivo
@@ -56,23 +62,27 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.openObjetivo();
     //refrescar inmediatamente y luego cada 2seg
     this.timerSub = interval(2000)
-      .pipe(
-        switchMap(() =>
-          this.partidaService.getPartida(this.currentPlayerId))
-      )
+      .pipe(startWith(0),
+        switchMap(() => {
+          if(this.manualMode){
+            return EMPTY;
+          }
+          return this.partidaService.getPartida(this.currentPlayerId);
+        }))
       .subscribe({
         next: (partida: PartidaDto) => {
           // asignar la fase según la descripción que viene del back
           this.phase = this.mapEstadoToPhase(partida.estado);
           // si entramos en PAISES, pedimos la lista de países
-          if (this.phase === 'PAISES') {
+          if (this.phase === 'PAISES' && !this.manualMode) {
+            this.manualMode = true;
             const me = partida.jugadores
               .find(j => j.idJugador === this.currentPlayerId);
             this.paisesList = me?.paises ?? [];
           }
         },
         error: (err) => {
-          alert('No se pudo obtener el objetivo.');
+          alert('Error obteniendo el estado de la partida.');
         }
       });
   }
@@ -124,6 +134,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   onTerritoryOk(): void {
+    this.manualMode = false;
     this.phase = 'ACCIONES';
   }
 
@@ -133,6 +144,60 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
   handleCountryClick($event: PaisJugadorDto) {
     // todo aquí va la lógica para "incorporar ejército" en ese país...
+  }
+
+  /** Al click “Mis Países” guardo la fase actual y paso a PAISES */
+  onMisPaises(): void {
+    this.previousPhase = this.phase;
+    this.manualMode = true;
+    this.phase = 'PAISES';
+    this.loadPaisesDelJugador();  // recarga la lista real
+  }
+
+  private loadPaisesDelJugador() {
+    this.partidaService.getPartida(this.currentPlayerId)
+      .subscribe({
+        next: (partida: PartidaDto) => {
+          const me = partida.jugadores
+            .find(j => j.idJugador === this.currentPlayerId);
+          this.paisesList = me?.paises ?? [];
+        },
+        error: (err: any) => {
+          console.error('Error al cargar países del jugador:', err);
+          this.paisesList = [];
+        }
+      });
+  }
+
+  onTogglePause(): void {
+    if (!this.paused) {
+      this.partidaService.pausarPartida(this.currentPlayerId)
+        .subscribe({
+          next: () => {
+            this.paused = true;
+          },
+          error: err => {
+            alert('No se pudo pausar la partida.');
+          }
+        });
+    } else {
+      this.partidaService.reanudarPartida(this.currentPlayerId)
+        .subscribe({
+          next: () => {
+            this.paused = false;
+          },
+          error: err => {
+            alert('No se pudo reanudar la partida.');
+          }
+        });
+    }
+  }
+
+  private onPhaseChange(newPhase: Phase) {
+    this.phase = newPhase;
+    if (newPhase === 'PAISES') {
+      this.loadPaisesDelJugador();
+    }
   }
 
   ngOnDestroy(): void {

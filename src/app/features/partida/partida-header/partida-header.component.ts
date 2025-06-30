@@ -12,9 +12,12 @@ export class PartidaHeaderComponent {
   /** Nombre del jugador en turno, lo inyecta el padre */
   @Input() playerName: string = 'Jugador';
   /** Evento que dispara cuando se hace click en “Abandonar Partida” */
+  @Input() phase!: 'OBJETIVO'|'PAISES'|'ACCIONES';
+  @Input() paused = false;
   @Output() abandonarPartida = new EventEmitter<void>();
-
   @Output() objectiveRequested = new EventEmitter<void>();
+  @Output() misPaises          = new EventEmitter<void>();
+  @Output() togglePause       = new EventEmitter<void>();
 
   constructor(private router: Router) {}
 
@@ -36,4 +39,11 @@ export class PartidaHeaderComponent {
   onAbandonar(): void {
     this.abandonarPartida.emit();
   }
+
+  onMisPaisesClick() {
+    this.misPaises.emit();
+  }
+
+  onTogglePauseClick() {
+    this.togglePause.emit(); }
 }
