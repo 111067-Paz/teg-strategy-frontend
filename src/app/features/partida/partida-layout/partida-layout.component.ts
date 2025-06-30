@@ -2,7 +2,7 @@ import {Component, inject, OnDestroy, OnInit} from '@angular/core';
 import {PartidaSidebarComponent} from '../partida-sidebar/partida-sidebar.component';
 import {MapaComponent} from '../../mapa/mapa/mapa.component';
 import {PartidaHeaderComponent} from '../partida-header/partida-header.component';
-import {EMPTY, interval, startWith, Subscription, switchMap} from 'rxjs';
+import {EMPTY, forkJoin, interval, startWith, Subscription, switchMap} from 'rxjs';
 import {PartidaService} from '../../../core/services/partida.service';
 import {Router} from '@angular/router';
 import {VerObjetivoComponent} from '../../help/ver-objetivo/ver-objetivo.component';
@@ -178,11 +178,6 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.phase = 'ACCIONES';
   }
 
-  private showIncorporateList() {
-    // reutiliza la misma fase de PAÍSES
-    this.onMisPaises();
-  }
-
   onFinishTurn() {
     this.jugadorService.finalizarTurno(this.currentPlayerId!)
       .subscribe({
@@ -195,7 +190,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   handleCountryClick(pais: PaisJugadorDto) {
-    if (this.phase !== 'PAISES' || this.ejercitosRestantes <= 0) return;
+    if (this.phase !== 'EJERCITOS' || this.ejercitosRestantes <= 0) return;
 
     const prev = this.ejercitosAgregados.get(pais.id) ?? 0;
     this.ejercitosAgregados.set(pais.id, prev + 1);   // acumula
@@ -216,6 +211,44 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.manualMode = true;
     this.phase = 'PAISES';
     this.loadPaisesDelJugador();  // recarga la lista real
+  }
+
+  /** OK de “Mis Países” vuelve a ACCIONES */
+  onPaisOk(): void {
+    this.manualMode = false;
+    this.phase = 'ACCIONES';
+  }
+
+  /** OK de “Incorporar Ejército” guarda y vuelve a ACCIONES */
+  onEjercitoOk(): void {
+
+    const requests = Array.from(this.ejercitosAgregados.entries()).map(
+      ([idPais, cant]) =>
+        this.jugadorService.agregarEjercito(
+          this.currentPlayerId!,
+          idPais,
+          cant
+        )
+    );
+
+    if (requests.length === 0) {
+      this.manualMode = false;
+      this.phase = 'ACCIONES';
+      return;
+    }
+    // forkJoin para ejecutar en paralelo y esperar a todas
+    forkJoin(requests).subscribe({
+      next: (results: number[]) => {
+        console.log('Ejércitos agregados, respuestas del servidor:', results);
+        this.ejercitosAgregados.clear();
+        this.manualMode = false;
+        this.phase = 'ACCIONES';
+      },
+      error: err => {
+        alert('Ocurrió un error al guardar los ejércitos.');
+        this.phase = 'EJERCITOS';
+      }
+    });
   }
 
   private loadPaisesDelJugador() {

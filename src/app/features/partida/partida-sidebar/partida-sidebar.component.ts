@@ -11,6 +11,7 @@ export class PartidaSidebarComponent {
 
   @Input() phase!: "PAISES" | "ACCIONES" | 'EJERCITOS' | "OBJETIVO";
   @Input() paisesList: PaisJugadorDto[] = [];
+  @Input() ejercitosRestantes: number = 0;
 
   @Output() territoryOk = new EventEmitter<unknown>();
   @Output() finishTurn = new EventEmitter<unknown>();

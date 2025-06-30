@@ -148,3 +148,17 @@
   align-self: center;
   padding: 0.5rem 2rem;
 }
+
+.remaining-box {
+  background: #f4e4bc;
+  color: #6e0000;
+  font-size: 1.25rem;
+  font-weight: bold;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.75rem auto;
+}

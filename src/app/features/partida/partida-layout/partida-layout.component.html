@@ -41,8 +41,9 @@
     <app-partida-sidebar
       [phase]="phase"
       [paisesList]="paisesList"
+      [ejercitosRestantes]="ejercitosRestantes"
       (countrySelected)="handleCountryClick($event)"
-      (territoryOk)="onTerritoryOk()"
+      (territoryOk)="phase==='PAISES'? onPaisOk(): onEjercitoOk()"
       (incorporateArmy)="onIncorporarEjercito()"
       (attack)="onAtacar()"
       (regroup)="onReagrupar()"
