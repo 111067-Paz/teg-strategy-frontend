@@ -102,6 +102,8 @@ export class LobbyComponent implements OnInit, OnDestroy {
       next: (respuesta) => {
         console.log(respuesta);
         console.log(this.partida);
+        this.partida = respuesta;
+        this.authService.setCurrentPartida(this.partida);
         this.router.navigate(['/partida_layout']);
         console.log(this.partida);
       },
