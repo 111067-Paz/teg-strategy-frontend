@@ -14,6 +14,7 @@ import {AuthService} from '../../../core/services/auth.service';
 import {TarjetaPaisDto} from '../../../core/models/TarjetaPaisDto';
 import {VerTarjetaPaisComponent} from '../../help/ver-tarjeta-pais/ver-tarjeta-pais.component';
 import {PaisDto} from '../../../core/models/PaisDto';
+import {AttackData, AttackModalComponent} from '../attack-modal/attack-modal.component';
 
 type Phase = 'OBJETIVO' | 'PAISES' | 'ACCIONES';
 
@@ -25,6 +26,7 @@ type Phase = 'OBJETIVO' | 'PAISES' | 'ACCIONES';
     PartidaHeaderComponent,
     VerObjetivoComponent,
     VerTarjetaPaisComponent,
+    AttackModalComponent,
   ],
   templateUrl: './partida-layout.component.html',
   styleUrl: './partida-layout.component.css'
@@ -237,9 +239,30 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   onAtacar() {
     this.showAttackModal = true;
   }
+  closeAttackModal() {
+    this.showAttackModal = false;
+  }
 
   onReagrupar() {
     this.showRegroupModal = true;
+  }
+  onAttackConfirmed(attackData: AttackData) {
+    this.jugadorService.atacar(
+      this.currentPlayerId!,
+      attackData.paisOrigen,
+      attackData.paisDestino,
+      attackData.ejercitoAtaque,
+      attackData.jugadorDefensor
+    ).subscribe({
+      next: () => {
+        console.log('Ataque realizado exitosamente');
+        this.closeAttackModal();
+      },
+      error: (error) => {
+        console.error('Error al atacar:', error);
+        alert('Error al realizar el ataque');
+      }
+    });
   }
 
   onCanjeDefensivo() {
