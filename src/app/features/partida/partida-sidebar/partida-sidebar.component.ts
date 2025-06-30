@@ -21,7 +21,7 @@ export class PartidaSidebarComponent {
   @Output() defensiveTrade    = new EventEmitter<void>();
   @Output() requestCard       = new EventEmitter<void>();
 
-  onTerritoryOk()  { this.territoryOk.emit(); }
+  onTerritoryOk()  { this.territoryOk.emit();  this.phase;}
   onFinishTurn()   { this.finishTurn.emit(); }
   onCountryClick(pais: PaisJugadorDto) {this.countrySelected.emit(pais);}
   onIncorporate()    { this.incorporateArmy.emit(); }

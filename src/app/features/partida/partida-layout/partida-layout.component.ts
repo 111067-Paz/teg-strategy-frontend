@@ -73,6 +73,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   ) {
     this.partidaId = this.authService.getCurrentPartida()?.id;
     this.currentPlayerId = this.authService.getJugadorId()!;
+   this.openObjetivo();
   }
 
   ngOnInit(): void {
@@ -81,7 +82,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.currentPlayerId = this.authService.getJugadorId()!;
 
     // cargar el texto del objetivo y disparar el modal
-    this.openObjetivo();
+   // this.openObjetivo();
     //refrescar inmediatamente y luego cada 2seg
     this.timerSub = interval(2000)
       .pipe(startWith(0),
