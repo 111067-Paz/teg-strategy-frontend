@@ -36,6 +36,14 @@
     (attackConfirmed)="onAttackConfirmed($event)">
   </app-attack-modal>
 
+  <!-- Modal de Reagrupar -->
+  <app-modo-reagrupar
+    [visible]="showRegroupModal"
+    [paisesList]="paisesList"
+    (close)="cerrarReagruparModal()"
+    (confirmacion)="onReagruparConfirmado($event)">
+  </app-modo-reagrupar>
+
   <!-- Contenedor sidebar + mapa -->
   <div class="partida-container">
     <app-partida-sidebar

@@ -15,7 +15,12 @@ import {TarjetaPaisDto} from '../../../core/models/TarjetaPaisDto';
 import {VerTarjetaPaisComponent} from '../../help/ver-tarjeta-pais/ver-tarjeta-pais.component';
 import {PaisDto} from '../../../core/models/PaisDto';
 import {AttackData, AttackModalComponent} from '../attack-modal/attack-modal.component';
+<<<<<<< HEAD
 import {GameManagmentService} from '../../../core/services/game-managment.service';
+import { ReagruparData } from '../modo-reagrupar/modo-reagrupar.component';
+=======
+import {ModoReagruparComponent, ReagruparData} from '../modo-reagrupar/modo-reagrupar.component';
+>>>>>>> de155b9 (Modal reagrupar)
 
 type Phase = 'OBJETIVO' | 'PAISES' | 'EJERCITOS' | 'ACCIONES';
 
@@ -28,6 +33,7 @@ type Phase = 'OBJETIVO' | 'PAISES' | 'EJERCITOS' | 'ACCIONES';
     VerObjetivoComponent,
     VerTarjetaPaisComponent,
     AttackModalComponent,
+    ModoReagruparComponent,
   ],
   templateUrl: './partida-layout.component.html',
   styleUrl: './partida-layout.component.css'
@@ -263,9 +269,10 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           }
         });
     } else {
-      this.partidaService.reanudarPartida(this.currentPlayerId!)
+      this.partidaService.reanudarPartida(this.partidaId!)
         .subscribe({
-          next: () => {
+          next: response => {
+            this.authService.setCurrentPartida(response);
             this.paused = false;
           },
           error: err => {
@@ -296,6 +303,26 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
   onReagrupar() {
     this.showRegroupModal = true;
+  }
+  cerrarReagruparModal() {
+    this.showRegroupModal = false;
+  }
+  onReagruparConfirmado(reagruparData: ReagruparData) {
+    this.jugadorService.reagrupar(
+      this.currentPlayerId!,
+      reagruparData.paisOrigen,
+      reagruparData.paisDestino,
+      reagruparData.ejercitos,
+    ).subscribe({
+      next: () => {
+        alert('Reagrupación realizada');
+        this.cerrarReagruparModal();
+      },
+      error: (error) => {
+        console.error('Error al reagrupar:', error);
+        alert('Error al realizar el reagrupamiento');
+      }
+    });
   }
   onAttackConfirmed(attackData: AttackData) {
     this.jugadorService.atacar(
