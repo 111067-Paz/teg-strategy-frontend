@@ -54,7 +54,6 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
 
   // Datos de quién juega
-  //todo taer id y nombre del jugador actual y el id de la partida
   currentPlayerId!: number| null;
   currentPlayer!: string;
   partidaId: number| undefined;
@@ -124,6 +123,10 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   onAbandonarPartida(): void {
+    const confirmado = confirm('¿Confirma que desea abandonar la partida?');
+    if (!confirmado) {
+      return; // el jugador canceló, no hacemos nada
+    }
     this.jugadorService.abandonarPartida(this.currentPlayerId!, this.partidaId!)
       .subscribe({
         next: () => {
