@@ -32,8 +32,10 @@
   <app-attack-modal
     [visible]="showAttackModal"
     [paisesList]="paisesList"
+    [paisesAdyacentesYEnemigos]="paisesDestino"
     (close)="closeAttackModal()"
     (attackConfirmed)="onAttackConfirmed($event)">
+    (paisOrigenSeleccionado)="onPaisOrigenSeleccionado($event)">
   </app-attack-modal>
 
   <!-- Modal de Reagrupar -->

@@ -17,6 +17,8 @@ import {PaisDto} from '../../../core/models/PaisDto';
 import {AttackData, AttackModalComponent} from '../attack-modal/attack-modal.component';
 import {GameManagmentService} from '../../../core/services/game-managment.service';
 import {ModoReagruparComponent, ReagruparData} from '../modo-reagrupar/modo-reagrupar.component';
+import {PaisService} from '../../../core/services/pais.service';
+import {PaisResumenDto} from '../../../core/models/PaisResumenDto';
 
 type Phase = 'OBJETIVO' | 'PAISES' | 'EJERCITOS' | 'ACCIONES';
 
@@ -72,6 +74,8 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
   private gamer = inject(GameManagmentService);
   authService: AuthService = inject(AuthService);
+  paisesDestino: PaisResumenDto[] = [];
+  private paisService = inject(PaisService)
   constructor(
     private partidaService: PartidaService,
     private jugadorService: JugadorService,
@@ -80,6 +84,18 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.partidaId = this.authService.getCurrentPartida()?.id;
     this.currentPlayerId = this.authService.getJugadorId()!;
     this.openObjetivo();
+  }
+
+  onPaisOrigenSeleccionado(idPaisOrigen: number) {
+    // Obtengo los países limítrofes al país origen
+    const limitrofes = this.paisService.buscarLimitrofesById(idPaisOrigen);
+
+    // Filtrar solo los países que no pertenecen al jugador actual (enemigos)
+    this.paisService.buscarLimitrofesById(idPaisOrigen).pipe(
+      map(limitrofes => limitrofes.filter(pais => pais.id !== this.currentPlayerId))
+    ).subscribe(filteredLimitrofes => {
+      this.paisesDestino = filteredLimitrofes;
+    });
   }
 
   ngOnInit(): void {
