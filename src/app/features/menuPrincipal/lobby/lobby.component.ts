@@ -4,7 +4,6 @@ import {PartidaService} from '../../../core/services/partida.service';
 import {Router} from '@angular/router';
 import {AuthService} from '../../../core/services/auth.service';
 import {PartidaDto} from '../../../core/models/Partida';
-import {PartidaResponseDto} from '../../../core/models/PartidaDtos';
 
 interface PlayerDto {
   id: number;
@@ -18,7 +17,7 @@ interface PlayerDto {
   styleUrl: './lobby.component.css'
 })
 export class LobbyComponent implements OnInit, OnDestroy {
-  partida: PartidaResponseDto | null = null;
+  partida: PartidaDto | null = null;
   players: PlayerDto[] = [];
   token: string = '';
   copyMsg = '';
@@ -53,13 +52,13 @@ export class LobbyComponent implements OnInit, OnDestroy {
 
     console.log(partidaGuardada);
     this.partidaService.obtenerPartidaPorId(partidaGuardada.id).subscribe({
-      next: (data: PartidaResponseDto) => {
+      next: (data: PartidaDto) => {
         this.partida = data;
         this.token = data.token;
 
         console.log(data);
        //TODO: VERIFICAR EN EL BACK PORQUE REGRESA PRIMERA RONDA DEBERIA SER INICIADA
-        if(data.estado==='PRIMERA_RONDA'){
+        if(data.estado==='INICIADA'){
           console.log(data);
           this.router.navigate(['/partida_layout']);
           if(this.intervalId) clearInterval((this.intervalId));
@@ -106,7 +105,9 @@ export class LobbyComponent implements OnInit, OnDestroy {
         this.router.navigate(['/partida_layout']);
         console.log(this.partida);
       },
-      error: () => alert('No se pudo iniciar la partida')
+      error: (err) => {
+        alert('No se pudo iniciar la partida'+err);
+      }
     });
   }
 }
