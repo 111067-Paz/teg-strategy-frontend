@@ -44,9 +44,9 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
   // Datos de quién juega
   //todo taer id y nombre del jugador actual y el id de la partida
-  currentPlayerId: number | null = null;
+  currentPlayerId: number | null = 1;
   currentPlayer = 'Pepe';
-  partidaId: number | null = 0;
+  partidaId: number | undefined = 0;
   authService: AuthService = inject(AuthService);
 
 
@@ -58,9 +58,10 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     private partidaService: PartidaService,
     private jugadorService: JugadorService,
     private router: Router,
-    partidaId = this.authService.getCurrentPartida()?.id,
-    currentPlayerId = this.authService.getJugadorId()
-  ) {}
+  ) {
+    this.partidaId = this.authService.getCurrentPartida()?.id,
+      this.currentPlayerId = this.authService.getJugadorId()
+  }
 
   ngOnInit(): void {
     // cargar el texto del objetivo y disparar el modal

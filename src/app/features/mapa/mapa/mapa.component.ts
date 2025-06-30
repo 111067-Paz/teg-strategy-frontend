@@ -15,7 +15,6 @@ import {Router, RouterLink, RouterModule} from '@angular/router';
 })
 export class MapaComponent implements OnInit {
   jugadores: JugadorPartidaDto[] = [];
-  paisPartidaDto: PaisPartidaDto | null = null;
   paises: PaisPartidaDto[] = [];
   paisSeleccionado: PaisPartidaDto | null = null;
   paisSeleccionadoId: string | null = null;

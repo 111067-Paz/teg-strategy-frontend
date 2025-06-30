@@ -13,7 +13,7 @@
   @if (phase === 'OBJETIVO') {
     <app-ver-objetivo [visible]="showObjetivo"
                       [objetivo]="objetivoTexto"
-                      [jugadorId]="currentPlayerId"
+                      [jugadorId]="currentPlayerId!"
                       (closeModal)="onSecretClose()"
     ></app-ver-objetivo>
   }
