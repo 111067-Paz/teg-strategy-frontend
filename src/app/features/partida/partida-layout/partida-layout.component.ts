@@ -2,7 +2,7 @@ import {Component, inject, OnDestroy, OnInit} from '@angular/core';
 import {PartidaSidebarComponent} from '../partida-sidebar/partida-sidebar.component';
 import {MapaComponent} from '../../mapa/mapa/mapa.component';
 import {PartidaHeaderComponent} from '../partida-header/partida-header.component';
-import {EMPTY, forkJoin, interval, startWith, Subscription, switchMap} from 'rxjs';
+import {EMPTY, forkJoin, interval, map, startWith, Subscription, switchMap} from 'rxjs';
 import {PartidaService} from '../../../core/services/partida.service';
 import {Router} from '@angular/router';
 import {VerObjetivoComponent} from '../../help/ver-objetivo/ver-objetivo.component';
