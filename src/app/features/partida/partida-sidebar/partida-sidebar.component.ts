@@ -9,7 +9,7 @@ import {PaisJugadorDto} from '../../../core/models/PaisJugadorDto';
 })
 export class PartidaSidebarComponent {
 
-  @Input() phase!: "PAISES" | "ACCIONES" | "OBJETIVO";
+  @Input() phase!: "PAISES" | "ACCIONES" | 'EJERCITOS' | "OBJETIVO";
   @Input() paisesList: PaisJugadorDto[] = [];
 
   @Output() territoryOk = new EventEmitter<unknown>();
