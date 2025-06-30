@@ -1,0 +1,47 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 28px;
+  padding: 2rem;
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  p {
+    margin: 0.5rem 0;
+    text-align: center;
+  }
+}
+
+.modal h2 {
+  font-family: 'Times New Roman', Times, serif;
+  color: #19130a;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.modal p {
+  color: #19130a;
+  font-size: 1rem;
+  margin: 0.25rem 0;
+  width: 100%;
+}
+
+.modal .menu-btn.cerrar {
+  margin-top: 1.5rem;
+  width: 120px;
+}

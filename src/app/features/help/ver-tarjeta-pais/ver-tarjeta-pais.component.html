@@ -1,0 +1,12 @@
+@if (visible) {
+  <div class="overlay">
+    <div class="modal">
+      <h2>Tarjeta Obtenida</h2>
+
+      <p><strong>País:</strong> {{ tarjeta.pais?.nombre }}</p>
+      <p><strong>Figura:</strong> {{ tarjeta.figura }}</p>
+
+      <button class="menu-btn cerrar" (click)="onClose()">OK</button>
+    </div>
+  </div>
+}
