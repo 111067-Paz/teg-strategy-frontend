@@ -28,6 +28,14 @@
     ></app-ver-tarjeta-pais>
   }
 
+  <!-- Modal de Ataque -->
+  <app-attack-modal
+    [visible]="showAttackModal"
+    [paisesList]="paisesList"
+    (close)="closeAttackModal()"
+    (attackConfirmed)="onAttackConfirmed($event)">
+  </app-attack-modal>
+
   <!-- Contenedor sidebar + mapa -->
   <div class="partida-container">
     <app-partida-sidebar

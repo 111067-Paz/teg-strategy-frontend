@@ -8,27 +8,20 @@
 }
 
 .partida-container {
-  display: flex; /* Habilitamos Flexbox para organizar los elementos */
-  /*overflow: hidden; /* Para evitar barras de desplazamiento si el contenido excede el tamaño */
+  display: flex;
 }
 
 app-partida-sidebar {
-  /* Definimos el tamaño del sidebar */
-  flex: 0 0 320px; /* Esto significa: no crecer, no encoger, y tener un ancho base de 280px */
-  /* Podrías usar flex: 0 0 25%; si quisieras que fuera un porcentaje del ancho total */
+  flex: 0 0 320px;
   padding: 10px;
-  box-sizing: border-box; /* Para que el padding no aumente el ancho total */
-  overflow-y: auto; /* Por si el contenido del sidebar es largo y necesita scroll */
-  /*border-right: 1px solid #2c3e50; /* Separador visual */
+  box-sizing: border-box;
+  overflow-y: auto;
 }
 
 app-mapa {
-  /* El mapa ocupará el espacio restante */
-  flex: 1; /* Esto hace que el componente 'app-mapa' crezca y ocupe el espacio disponible */
-  display: flex; /* Hacemos que 'app-mapa' también sea un contenedor flex para su propio contenido */
-  justify-content: center; /* Centramos el contenido del mapa (tu .map-container) horizontalmente */
-  align-items: center; /* Centramos el contenido del mapa (tu .map-container) verticalmente */
-  padding: 10px; /* Un poco de espacio alrededor del mapa dentro de su área */
-  /*box-sizing: border-box;*/
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   padding-left: 0px;
 }

@@ -21,7 +21,7 @@
       </button>
     </div>
   }
-  @else if (phase === 'ACCIONES') {
+  @if (phase !== 'PAISES') {
     <div class="actions-group">
     <button class="menu-btn cerrar" (click)="onIncorporate()">Incorporar Ejército</button>
     <button class="menu-btn cerrar" (click)="onAttack()">Atacar</button>

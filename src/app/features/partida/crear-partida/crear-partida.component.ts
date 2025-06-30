@@ -62,6 +62,7 @@ export class CrearPartidaComponent implements OnInit {
       next: (partida: PartidaDto) => {
         this.authService.setCurrentPartida(partida);
         this.authService.setToken(partida.token);
+        this.authService.setJugadorId(partida.jugadores.at(0)!.idJugador)
         this.goLobby();
       },
       error: err => {

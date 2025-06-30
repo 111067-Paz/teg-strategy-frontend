@@ -14,6 +14,7 @@ import {AuthService} from '../../../core/services/auth.service';
 import {TarjetaPaisDto} from '../../../core/models/TarjetaPaisDto';
 import {VerTarjetaPaisComponent} from '../../help/ver-tarjeta-pais/ver-tarjeta-pais.component';
 import {PaisDto} from '../../../core/models/PaisDto';
+import {AttackData, AttackModalComponent} from '../attack-modal/attack-modal.component';
 
 type Phase = 'OBJETIVO' | 'PAISES' | 'EJERCITOS' | 'ACCIONES';
 
@@ -25,6 +26,7 @@ type Phase = 'OBJETIVO' | 'PAISES' | 'EJERCITOS' | 'ACCIONES';
     PartidaHeaderComponent,
     VerObjetivoComponent,
     VerTarjetaPaisComponent,
+    AttackModalComponent,
   ],
   templateUrl: './partida-layout.component.html',
   styleUrl: './partida-layout.component.css'
@@ -71,16 +73,18 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     private jugadorService: JugadorService,
     private router: Router,
   ) {
-    this.partidaId = this.authService.getCurrentPartida()?.id,
-      this.currentPlayerId = this.authService.getJugadorId()
+    this.partidaId = this.authService.getCurrentPartida()?.id;
+    this.currentPlayerId = this.authService.getJugadorId()!;
+   this.openObjetivo();
   }
 
   ngOnInit(): void {
     const partida = this.authService.getCurrentPartida()!;
     this.partidaId = partida.id;
-    this.currentPlayerId = this.authService.getUserId()!;
+    this.currentPlayerId = this.authService.getJugadorId()!;
+
     // cargar el texto del objetivo y disparar el modal
-    this.openObjetivo();
+   // this.openObjetivo();
     //refrescar inmediatamente y luego cada 2seg
     this.timerSub = interval(2000)
       .pipe(startWith(0),
@@ -88,7 +92,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           if(this.manualMode){
             return EMPTY;
           }
-          return this.partidaService.getPartida(this.currentPlayerId!);
+          return this.partidaService.getPartida(this.partidaId!);
         }))
       .subscribe({
         next: (partida: PartidaDto) => {
@@ -103,7 +107,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           }
         },
         error: (err) => {
-          alert('Error obteniendo el estado de la partida.');
+          alert('Error obteniendo el estado de la partida.'+err);
         }
       });
   }
@@ -126,10 +130,14 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   onAbandonarPartida(): void {
+    const confirmado = confirm('¿Confirma que desea abandonar la partida?');
+    if (!confirmado) {
+      return; // el jugador canceló, no hacemos nada
+    }
     this.jugadorService.abandonarPartida(this.currentPlayerId!, this.partidaId!)
       .subscribe({
-        next: () => {
-          this.router.navigate(['/MenuPrincipal']);
+        next: response => {
+          this.router.navigate(['/menu_principal']);
         },
         error: err => {
           alert('Error al abandonar la partida');
@@ -138,14 +146,15 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   openObjetivo() {
+    this.currentPlayerId =this.authService.getJugadorId();
     this.jugadorService.getObjetivoSecreto(this.currentPlayerId!)
       .subscribe({
         next: (dto: TarjetaObjetivoDto) => {
           this.objetivoTexto = dto.descripcion;
           this.showObjetivo = true;
         },
-        error: err => {
-          alert('No se pudo obtener el objetivo.');
+        error: (err) => {
+          alert('No se pudo obtener el objetivo.'+err);
         }
       });
   }
@@ -210,7 +219,8 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   private loadPaisesDelJugador() {
-    this.partidaService.getPartida(this.currentPlayerId!)
+    console.log("sadasdqwasdcq",this.currentPlayerId);
+    this.partidaService.getPartida(this.partidaId!)
       .subscribe({
         next: (partida: PartidaDto) => {
           const me = partida.jugadores
@@ -263,9 +273,30 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   onAtacar() {
     this.showAttackModal = true;
   }
+  closeAttackModal() {
+    this.showAttackModal = false;
+  }
 
   onReagrupar() {
     this.showRegroupModal = true;
+  }
+  onAttackConfirmed(attackData: AttackData) {
+    this.jugadorService.atacar(
+      this.currentPlayerId!,
+      attackData.paisOrigen,
+      attackData.paisDestino,
+      attackData.ejercitoAtaque,
+      attackData.jugadorDefensor
+    ).subscribe({
+      next: () => {
+        console.log('Ataque realizado exitosamente');
+        this.closeAttackModal();
+      },
+      error: (error) => {
+        console.error('Error al atacar:', error);
+        alert('Error al realizar el ataque');
+      }
+    });
   }
 
   onCanjeDefensivo() {
