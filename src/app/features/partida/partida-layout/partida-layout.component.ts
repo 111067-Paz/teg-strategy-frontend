@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, inject, OnDestroy, OnInit} from '@angular/core';
 import {PartidaSidebarComponent} from '../partida-sidebar/partida-sidebar.component';
 import {MapaComponent} from '../../mapa/mapa/mapa.component';
 import {PartidaHeaderComponent} from '../partida-header/partida-header.component';
@@ -10,6 +10,7 @@ import {JugadorService} from '../../../core/services/jugador.service';
 import {TarjetaObjetivoDto} from '../../../core/models/TarjetaObjetivoDto';
 import {PaisJugadorDto} from '../../../core/models/PaisJugadorDto';
 import {PartidaDto} from '../../../core/models/Partida';
+import {AuthService} from '../../../core/services/auth.service';
 
 type Phase = 'OBJETIVO' | 'PAISES' | 'ACCIONES';
 
@@ -43,9 +44,11 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
   // Datos de quién juega
   //todo taer id y nombre del jugador actual y el id de la partida
-  currentPlayerId = 1;
+  currentPlayerId: number | null = null;
   currentPlayer = 'Pepe';
-  partidaId = 1;
+  partidaId: number | null = 0;
+  authService: AuthService = inject(AuthService);
+
 
   // Subscripciones
   private subscription: Subscription = new Subscription();
@@ -54,7 +57,9 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   constructor(
     private partidaService: PartidaService,
     private jugadorService: JugadorService,
-    private router: Router
+    private router: Router,
+    partidaId = this.authService.getCurrentPartida()?.id,
+    currentPlayerId = this.authService.getJugadorId()
   ) {}
 
   ngOnInit(): void {
@@ -67,7 +72,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           if(this.manualMode){
             return EMPTY;
           }
-          return this.partidaService.getPartida(this.currentPlayerId);
+          return this.partidaService.getPartida(this.currentPlayerId!);
         }))
       .subscribe({
         next: (partida: PartidaDto) => {
@@ -105,7 +110,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   onAbandonarPartida(): void {
-    this.jugadorService.abandonarPartida(this.currentPlayerId, this.partidaId)
+    this.jugadorService.abandonarPartida(this.currentPlayerId!, this.partidaId!)
       .subscribe({
         next: () => {
           this.router.navigate(['/MenuPrincipal']);
@@ -117,7 +122,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   openObjetivo() {
-    this.jugadorService.getObjetivoSecreto(this.currentPlayerId)
+    this.jugadorService.getObjetivoSecreto(this.currentPlayerId!)
       .subscribe({
         next: (dto: TarjetaObjetivoDto) => {
           this.objetivoTexto = dto.descripcion;
@@ -155,7 +160,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   private loadPaisesDelJugador() {
-    this.partidaService.getPartida(this.currentPlayerId)
+    this.partidaService.getPartida(this.currentPlayerId!)
       .subscribe({
         next: (partida: PartidaDto) => {
           const me = partida.jugadores
@@ -171,7 +176,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
   onTogglePause(): void {
     if (!this.paused) {
-      this.partidaService.pausarPartida(this.currentPlayerId)
+      this.partidaService.pausarPartida(this.currentPlayerId!)
         .subscribe({
           next: () => {
             this.paused = true;
@@ -181,7 +186,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           }
         });
     } else {
-      this.partidaService.reanudarPartida(this.currentPlayerId)
+      this.partidaService.reanudarPartida(this.currentPlayerId!)
         .subscribe({
           next: () => {
             this.paused = false;

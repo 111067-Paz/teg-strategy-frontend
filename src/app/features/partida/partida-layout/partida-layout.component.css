@@ -24,7 +24,7 @@ app-partida-sidebar {
 
 app-mapa {
   /* El mapa ocupará el espacio restante */
-  flex: 1; /* Esto hace que el componente 'app-mapa' crezca y ocupe todo el espacio disponible */
+  flex: 1; /* Esto hace que el componente 'app-mapa' crezca y ocupe el espacio disponible */
   display: flex; /* Hacemos que 'app-mapa' también sea un contenedor flex para su propio contenido */
   justify-content: center; /* Centramos el contenido del mapa (tu .map-container) horizontalmente */
   align-items: center; /* Centramos el contenido del mapa (tu .map-container) verticalmente */
