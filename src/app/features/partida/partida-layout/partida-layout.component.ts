@@ -134,8 +134,8 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     }
     this.jugadorService.abandonarPartida(this.currentPlayerId!, this.partidaId!)
       .subscribe({
-        next: () => {
-          this.router.navigate(['/MenuPrincipal']);
+        next: response => {
+          this.router.navigate(['/menu_principal']);
         },
         error: err => {
           alert('Error al abandonar la partida');
