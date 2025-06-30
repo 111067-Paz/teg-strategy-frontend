@@ -3,7 +3,7 @@ import {inject, Injectable} from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
 import {BehaviorSubject, Observable} from 'rxjs';
 import {PartidaDto} from '../models/Partida';
-import {CrearPartidaDto} from '../models/PartidaDtos';
+import {CrearPartidaDto, PartidaResponseDto} from '../models/PartidaDtos';
 import {EstadoDto} from '../models/Estado';
 
 @Injectable({
@@ -16,11 +16,11 @@ export class PartidaService {
 
   currentPlayer$ = new BehaviorSubject<string>('Jugador 1');
 
-  getPartida(id: number): Observable<PartidaDto> {
-    return this.http.get<PartidaDto>(`${this.apiUrl}/${id}`);
+  getPartida(id: number): Observable<PartidaResponseDto> {
+    return this.http.get<PartidaResponseDto>(`${this.apiUrl}/${id}`);
   }
-  obtenerPartidas() : Observable<PartidaDto[]> {
-    return this.http.get<PartidaDto[]>(this.apiUrl+"/partidasDto");
+  obtenerPartidas() : Observable<PartidaResponseDto[]> {
+    return this.http.get<PartidaResponseDto[]>(this.apiUrl+"/partidasDto");
   }
   unirseAPartida(token: string, userId: number): Observable<PartidaDto> {
     const url    = this.apiUrl + '/' + token + '/unirse';
@@ -28,17 +28,43 @@ export class PartidaService {
     return this.http.post<PartidaDto>(url, null, { params });
   }
 
-  crearPartida(crearPartida:CrearPartidaDto){//espera
+  crearPartida(crearPartida:CrearPartidaDto): Observable<PartidaDto>{//espera
     return this.http.post<PartidaDto>(this.apiUrl+"/crear",crearPartida)//regresa
   }
-  iniciarPartida(id: number): Observable<PartidaDto> {
-    return this.http.post<PartidaDto>(`${this.apiUrl}/${id}/iniciar`, null);
+  iniciarPartida(id: number): Observable<PartidaResponseDto> {
+    return this.http.post<PartidaResponseDto>(`${this.apiUrl}/${id}/iniciar`, null);
   }
-  obtenerPartidaPorId(idPartida: number) {
-    return this.http.get<PartidaDto>(`${this.apiUrl}/${idPartida}`);
+  obtenerPartidaPorId(idPartida: number): Observable<PartidaResponseDto> {
+    return this.http.get<PartidaResponseDto>(`${this.apiUrl}/${idPartida}`);
   }
 
-  getEstadoPartida(idPartida: number){
+  getEstadoPartida(idPartida: number): Observable<EstadoDto>{
     return this.http.get<EstadoDto>(`${this.apiUrl}/${idPartida}/estado`);
+  }
+
+  pausarPartida(id: number): Observable<PartidaDto> {
+    return this.http.post<PartidaDto>(`${this.apiUrl}/${id}/pausar`, null);
+  }
+
+  reanudarPartida(id: number): Observable<PartidaDto> {
+    return this.http.post<PartidaDto>(`${this.apiUrl}/${id}/reanudar`, null);
+  }
+
+  guardarPartida(id: number): Observable<void> {
+    return this.http.post<void>(`${this.apiUrl}/${id}/guardar`, null);
+  }
+
+  cambiarTurno(id: number): Observable<PartidaDto> {
+    return this.http.post<PartidaDto>(`${this.apiUrl}/${id}/cambiar-turno`, null);
+  }
+
+  finalizarPartida(id: number, idUser: number): Observable<PartidaDto> {
+    const params = new HttpParams()
+      .set('idUser', idUser.toString());
+    return this.http.post<PartidaDto>(`${this.apiUrl}/${id}/finalizar`, null, { params });
+  }
+
+  getAllPartidasForUser(id: number): Observable<PartidaResponseDto[]> {
+    return this.http.get<PartidaResponseDto[]>(`${this.apiUrl}/usuarios/${id}/partidas`);
   }
 }
