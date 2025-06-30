@@ -28,7 +28,6 @@ export class UnirsePartidaComponent {
       alert("Ingrese el token de la partida para continuar.");
       return;
     }
-
     const userId = this.authService.getUserId();
     if (!userId) {
       this.errorMsg = 'No estás logueado.';
@@ -38,6 +37,7 @@ export class UnirsePartidaComponent {
     this.partidaService.unirseAPartida(this.token.trim(), userId).subscribe({
       next: (partida: PartidaDto) => {
         this.authService.setCurrentPartida(partida);
+        this.authService.setJugadorId(partida.jugadores.at(partida.jugadores.length -1)!.idJugador)
         this.router.navigate(['/lobby']);
       },
       error: () => {
