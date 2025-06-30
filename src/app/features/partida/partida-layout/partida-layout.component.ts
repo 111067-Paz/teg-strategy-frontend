@@ -15,7 +15,7 @@ import {TarjetaPaisDto} from '../../../core/models/TarjetaPaisDto';
 import {VerTarjetaPaisComponent} from '../../help/ver-tarjeta-pais/ver-tarjeta-pais.component';
 import {PaisDto} from '../../../core/models/PaisDto';
 
-type Phase = 'OBJETIVO' | 'PAISES' | 'ACCIONES';
+type Phase = 'OBJETIVO' | 'PAISES' | 'EJERCITOS' | 'ACCIONES';
 
 @Component({
   selector: 'app-partida-layout',
@@ -39,6 +39,8 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   // Para el modal de objetivo
   showObjetivo = false;
   objetivoTexto = '';
+  ejercitosRestantes = 0;
+  private ejercitosAgregados = new Map<number,number>();
 
   // Modals de acción
   showAttackModal = false;
@@ -150,12 +152,21 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
   onSecretClose(): void {
     this.showObjetivo = false;
+    this.phase = 'ACCIONES';
+    this.manualMode = false;
   }
 
   onTerritoryOk(): void {
+    // Reenvía cada par (idPais,cant) al servicio
+    for (const [idPais, cant] of this.ejercitosAgregados) {
+      this.jugadorService.agregarEjercito(
+        this.currentPlayerId!,
+        idPais,
+        cant
+      ).subscribe();
+    }
     this.manualMode = false;
-    this.phase = this.previousPhase ?? 'ACCIONES';
-    this.previousPhase = null;
+    this.phase = 'ACCIONES';
   }
 
   private showIncorporateList() {
@@ -175,8 +186,19 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   handleCountryClick(pais: PaisJugadorDto) {
-    // Abrir modal de “incorporar ejército”
-    this.showIncorporateList();
+    if (this.phase !== 'PAISES' || this.ejercitosRestantes <= 0) return;
+
+    const prev = this.ejercitosAgregados.get(pais.id) ?? 0;
+    this.ejercitosAgregados.set(pais.id, prev + 1);   // acumula
+
+    // Actualiza la UI sumando el ejército en la lista
+    this.paisesList = this.paisesList.map(p =>
+      p.id === pais.id
+        ? { ...p, ejercitos: p.ejercitos + 1 }
+        : p
+    );
+
+    this.ejercitosRestantes--;
   }
 
   /** Al click “Mis Países” guardo la fase actual y paso a PAISES */
@@ -227,7 +249,15 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   onIncorporarEjercito() {
-    this.onMisPaises();
+    this.manualMode = true;
+    this.phase = 'EJERCITOS';
+    this.partidaService.getPartida(this.currentPlayerId!).subscribe(p => {
+      const me = p.jugadores.find(j =>
+        j.idJugador === this.currentPlayerId)!;
+      this.paisesList = me.paises;
+      this.ejercitosRestantes = me.ejercitosAAgregar;
+      this.ejercitosAgregados.clear();
+    });
   }
 
   onAtacar() {

@@ -12,7 +12,7 @@ export class PartidaHeaderComponent {
   /** Nombre del jugador en turno, lo inyecta el padre */
   @Input() playerName: string = 'Jugador';
   /** Evento que dispara cuando se hace click en “Abandonar Partida” */
-  @Input() phase!: 'OBJETIVO'|'PAISES'|'ACCIONES';
+  @Input() phase!: 'OBJETIVO'|'PAISES'| 'EJERCITOS' |'ACCIONES';
   @Input() paused = false;
   @Output() abandonarPartida = new EventEmitter<void>();
   @Output() objectiveRequested = new EventEmitter<void>();
