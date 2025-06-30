@@ -1,27 +1,39 @@
 
-<!--<div class="sidebar">-->
-
-<!--</div>-->
-
 <aside class="sidebar-overlay">
   @if (phase === 'PAISES') {
-    <h3>Tus {{ paisesList.length }} países son:</h3>
-    <ul class="territory-list">
-      @for (pais of paisesList; track pais) {
-        <li>{{ pais }}</li>
-      }
-    </ul>
-    <button class="menu-btn cerrar" (click)="onTerritoryOk()">OK</button>
+    <div class="territory-panel">
+      <div class="territory-header">
+        Tus {{ paisesList.length }} países son:
+      </div>
+      <ul class="territory-list">
+        @for (pais of paisesList; track pais) {
+          <li class="territory-item" (click)="onCountryClick(pais)">
+            <span class="territory-name">{{ pais.nombre }}</span>
+            <span class="territory-count">{{ pais.ejercitos }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+    <div class="ok-container">
+      <button class="menu-btn cerrar ok-btn"
+              (click)="onTerritoryOk()">
+        OK
+      </button>
+    </div>
   }
   @else if (phase === 'ACCIONES') {
-    <button class="menu-btn crear">Incorporar Ejército</button>
-    <button class="menu-btn crear">Atacar</button>
-    <button class="menu-btn crear">Reagrupar</button>
-    <button class="menu-btn crear">Canje Defensivo</button>
-    <button class="menu-btn crear">Solicitar Tarjeta</button>
+    <div class="actions-group">
+    <button class="menu-btn cerrar">Incorporar Ejército</button>
+    <button class="menu-btn cerrar">Atacar</button>
+    <button class="menu-btn cerrar">Reagrupar</button>
+    <button class="menu-btn cerrar">Canje Defensivo</button>
+    <button class="menu-btn cerrar">Solicitar Tarjeta</button>
+    </div>
+    <div class="end-turn">
     <button class="menu-btn cerrar" (click)="onFinishTurn()">Finalizar mi turno</button>
+    </div>
   }
   @else {
-    <!-- todo algo mas? -->
+    <!-- todo aqui se puede agregar otro sidebar si hace falta -->
   }
 </aside>

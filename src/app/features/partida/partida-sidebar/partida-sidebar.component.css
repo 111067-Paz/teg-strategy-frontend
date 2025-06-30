@@ -24,11 +24,127 @@
 .sidebar-overlay {
   background: #bf8c53;
   border-radius: 28px;
-  border: 0px solid rgba(248, 235, 210, 0.92);
-  box-shadow: 0 8px 38px 0 rgb(255, 142, 0);
-  padding: 1.5rem 2.5rem 2rem 2.5rem;
+  padding: 1rem;
   width: 280px;
-  height: 100%;
   display: flex;
   flex-direction: column;
+}
+
+.sidebar-title {
+  color: #19130a;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.actions-group {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.end-turn {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  padding-top: 2rem;
+}
+
+.territory-panel {
+  background: #6e0000;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0.75rem;
+}
+
+.territory-header {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+/* Hacemos que la lista crezca y tenga scroll */
+.territory-list-container {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.territory-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* cada fila */
+.territory-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  &:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .territory-item:last-child {
+    border-bottom: none;
+  }
+
+  /* deshabilitar clics: */
+  &.disabled {
+    cursor: default;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+
+/* nombre del país */
+.territory-name {
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+/* recuadro con la cantidad */
+.territory-count {
+  background: #f4e4bc;
+  color: #6e0000;
+  font-weight: bold;
+  border-radius: 4px;
+  width: 1.4rem;
+  height: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.ok-container {
+  margin-top: 0.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.ok-btn {
+  margin-top: auto;
+  align-self: center;
+  padding: 0.5rem 2rem;
 }

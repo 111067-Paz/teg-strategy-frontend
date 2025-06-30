@@ -11,7 +11,7 @@
     <app-ver-objetivo [visible]="showObjetivo"
                       [objetivo]="objetivoTexto"
                       [jugadorId]="currentPlayerId"
-                      (closeModal)="showObjetivo = false"
+                      (closeModal)="onSecretClose()"
     ></app-ver-objetivo>
   }
 
@@ -20,13 +20,21 @@
     <app-partida-sidebar
       [phase]="phase"
       [paisesList]="paisesList"
+      (countrySelected)="handleCountryClick($event)"
       (territoryOk)="onTerritoryOk()"
       (finishTurn)="onFinishTurn()"
-      (takeObjective)="onSecretClose()"
     ></app-partida-sidebar>
+
 
 
     <app-mapa></app-mapa>
   </div>
+
+  <div class="debug-controls">
+    <button (click)="phase = 'OBJETIVO'">DEBUG: Objetivo</button>
+    <button (click)="phase = 'PAISES'">DEBUG: Países</button>
+    <button (click)="phase = 'ACCIONES'">DEBUG: Acciones</button>
+  </div>
+
 </div>
 
