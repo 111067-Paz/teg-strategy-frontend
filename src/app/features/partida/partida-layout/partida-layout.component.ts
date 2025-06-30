@@ -84,6 +84,8 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.partidaId = this.authService.getCurrentPartida()?.id;
     this.currentPlayerId = this.authService.getJugadorId()!;
     this.openObjetivo();
+    const partida = this.authService.getCurrentPartida()!;
+    partida.estado = "INICIADA";
   }
 
   onPaisOrigenSeleccionado(idPaisOrigen: number) {
@@ -102,7 +104,6 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     const partida = this.authService.getCurrentPartida()!;
     this.partidaId = partida.id;
     this.currentPlayerId = this.authService.getJugadorId()!;
-
     // cargar el texto del objetivo y disparar el modal
     // this.openObjetivo();
     //refrescar inmediatamente y luego cada 2seg
