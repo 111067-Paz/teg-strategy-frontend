@@ -15,12 +15,8 @@ import {TarjetaPaisDto} from '../../../core/models/TarjetaPaisDto';
 import {VerTarjetaPaisComponent} from '../../help/ver-tarjeta-pais/ver-tarjeta-pais.component';
 import {PaisDto} from '../../../core/models/PaisDto';
 import {AttackData, AttackModalComponent} from '../attack-modal/attack-modal.component';
-<<<<<<< HEAD
 import {GameManagmentService} from '../../../core/services/game-managment.service';
-import { ReagruparData } from '../modo-reagrupar/modo-reagrupar.component';
-=======
 import {ModoReagruparComponent, ReagruparData} from '../modo-reagrupar/modo-reagrupar.component';
->>>>>>> de155b9 (Modal reagrupar)
 
 type Phase = 'OBJETIVO' | 'PAISES' | 'EJERCITOS' | 'ACCIONES';
 
