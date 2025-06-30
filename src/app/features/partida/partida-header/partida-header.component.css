@@ -1,0 +1,28 @@
+.partida-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 1rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  background-color: #b57a50;
+  z-index: 1000;
+
+  > .logo:first-child {
+    margin-right: 0.5rem;
+  }
+
+  .player-name {
+    margin-right: 0.5rem;
+  }
+
+  .actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  > .logo:last-of-type {
+    margin-left: auto;
+    margin-right: 0.5rem;
+  }
+
+}

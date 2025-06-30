@@ -1,0 +1,68 @@
+<div class="partida-bg">
+  <!-- Header fijo -->
+  <app-partida-header
+    [playerName]="currentPlayer"
+    [phase]="phase"
+    [paused]="paused"
+    (objectiveRequested)="openObjetivo()"
+    (misPaises)="onMisPaises()"
+    (abandonarPartida)="onAbandonarPartida()"
+    (togglePause)="onTogglePause()"
+  ></app-partida-header>
+  <!--                      (objectiveRequested)="onSecretClose()"-->
+
+  @if (phase === 'OBJETIVO') {
+    <app-ver-objetivo
+      [visible]="showObjetivo"
+      [objetivo]="objetivoTexto"
+      [jugadorId]="currentPlayerId!"
+      (closeModal)="onSecretClose()"
+    ></app-ver-objetivo>
+  }
+
+  @if (showRequestCardModal) {
+    <app-ver-tarjeta-pais
+      [visible]="showRequestCardModal"
+      [tarjeta]="tarjetaRecibida"
+      (closeModal)="onTarjetaClose()"
+    ></app-ver-tarjeta-pais>
+  }
+
+  <!-- Modal de Ataque -->
+  <app-attack-modal
+    [visible]="showAttackModal"
+    [paisesList]="paisesList"
+    [paisesAdyacentesYEnemigos]="paisesDestino"
+    (close)="closeAttackModal()"
+    (attackConfirmed)="onAttackConfirmed($event)">
+    (paisOrigenSeleccionado)="onPaisOrigenSeleccionado($event)">
+  </app-attack-modal>
+
+  <!-- Modal de Reagrupar -->
+  <app-modo-reagrupar
+    [visible]="showRegroupModal"
+    [paisesList]="paisesList"
+    (close)="cerrarReagruparModal()"
+    (confirmacion)="onReagruparConfirmado($event)">
+  </app-modo-reagrupar>
+
+  <!-- Contenedor sidebar + mapa -->
+  <div class="partida-container">
+    <app-partida-sidebar
+      [phase]="phase"
+      [paisesList]="paisesList"
+      [ejercitosRestantes]="ejercitosRestantes"
+      (countrySelected)="handleCountryClick($event)"
+      (territoryOk)="phase==='PAISES'? onPaisOk(): onEjercitoOk()"
+      (incorporateArmy)="onIncorporarEjercito()"
+      (attack)="onAtacar()"
+      (regroup)="onReagrupar()"
+      (defensiveTrade)="onCanjeDefensivo()"
+      (requestCard)="onSolicitarTarjeta()"
+      (finishTurn)="onFinishTurn()"
+    ></app-partida-sidebar>
+
+    <app-mapa></app-mapa>
+  </div>
+</div>
+

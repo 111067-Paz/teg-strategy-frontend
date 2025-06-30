@@ -1,0 +1,33 @@
+<div class="menu-overlay">
+  <div class="menu-header">
+    <img src="/assets/images/teg_logo_final.png" class="logo"/>
+  </div>
+  <div class="menu-sep">
+  </div>
+  <div class="menu-content">
+    <form (ngSubmit)="login()">
+    <div class="menu-inputs">
+      <input type="email" class="menu-input" placeholder="Email"
+      [(ngModel)]="loginDto.email" name="email" required #asda="ngModel" email><!--Todo vewr-->
+      <input type="password" class="menu-input" placeholder="Contraseña"
+      [(ngModel)]="loginDto.contrasenia" name="password" required>
+    </div>
+    <div class="menu-actions">
+      <button class="menu-btn cerrar" (click)="login()">
+        INICIAR SESIÓN
+      </button>
+    </div>
+    </form>
+    <div class="register-prompt">
+      <a routerLink="/registro" class="register-link">
+        En realidad, debo registrarme!
+      </a>
+      <br>
+      <br>
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,424 @@
+import {Component, inject, OnDestroy, OnInit} from '@angular/core';
+import {PartidaSidebarComponent} from '../partida-sidebar/partida-sidebar.component';
+import {MapaComponent} from '../../mapa/mapa/mapa.component';
+import {PartidaHeaderComponent} from '../partida-header/partida-header.component';
+import {EMPTY, forkJoin, interval, map, startWith, Subscription, switchMap} from 'rxjs';
+import {PartidaService} from '../../../core/services/partida.service';
+import {Router} from '@angular/router';
+import {VerObjetivoComponent} from '../../help/ver-objetivo/ver-objetivo.component';
+import {JugadorService} from '../../../core/services/jugador.service';
+import {TarjetaObjetivoDto} from '../../../core/models/TarjetaObjetivoDto';
+import {PaisJugadorDto} from '../../../core/models/PaisJugadorDto';
+import {PartidaDto} from '../../../core/models/Partida';
+import {AuthService} from '../../../core/services/auth.service';
+import {TarjetaPaisDto} from '../../../core/models/TarjetaPaisDto';
+import {VerTarjetaPaisComponent} from '../../help/ver-tarjeta-pais/ver-tarjeta-pais.component';
+import {PaisDto} from '../../../core/models/PaisDto';
+import {AttackData, AttackModalComponent} from '../attack-modal/attack-modal.component';
+import {GameManagmentService} from '../../../core/services/game-managment.service';
+import {ModoReagruparComponent, ReagruparData} from '../modo-reagrupar/modo-reagrupar.component';
+import {PaisService} from '../../../core/services/pais.service';
+import {PaisResumenDto} from '../../../core/models/PaisResumenDto';
+
+type Phase = 'OBJETIVO' | 'PAISES' | 'EJERCITOS' | 'ACCIONES';
+
+@Component({
+  selector: 'app-partida-layout',
+  imports: [
+    PartidaSidebarComponent,
+    MapaComponent,
+    PartidaHeaderComponent,
+    VerObjetivoComponent,
+    VerTarjetaPaisComponent,
+    AttackModalComponent,
+    ModoReagruparComponent,
+  ],
+  templateUrl: './partida-layout.component.html',
+  styleUrl: './partida-layout.component.css'
+})
+export class PartidaLayoutComponent implements OnInit, OnDestroy {
+
+  // --- estado UI ---
+  phase: Phase = 'ACCIONES';
+  paisesList: PaisJugadorDto[] = [];
+  // bandera para controlar boton pausa y reanudar
+  paused = false;
+  // Para el modal de objetivo
+  showObjetivo = false;
+  objetivoTexto = '';
+  ejercitosRestantes = 0;
+  private ejercitosAgregados = new Map<number,number>();
+
+  // Modals de acción
+  showAttackModal = false;
+  showRegroupModal = false;
+  showDefensiveModal = false;
+  showRequestCardModal = false;
+  tarjetaRecibida!: TarjetaPaisDto;
+
+  // “Mis Países”
+  private previousPhase: Phase | null = null;   // guarda la fase anterior para volver
+  // bandera: true mientras el jugador esté navegando en “PAISES”
+  private manualMode = false;
+
+
+  // Datos de quién juega
+  //todo taer id y nombre del jugador actual y el id de la partida
+  currentPlayerId!: number | null;
+  currentPlayer!: string;
+  partidaId: number | undefined;
+
+  // Subscripciones
+  private subscription: Subscription = new Subscription();
+  private timerSub!: Subscription;
+
+  private gamer = inject(GameManagmentService);
+  authService: AuthService = inject(AuthService);
+  paisesDestino: PaisResumenDto[] = [];
+  private paisService = inject(PaisService)
+  constructor(
+    private partidaService: PartidaService,
+    private jugadorService: JugadorService,
+    private router: Router,
+  ) {
+    this.partidaId = this.authService.getCurrentPartida()?.id;
+    this.currentPlayerId = this.authService.getJugadorId()!;
+    this.openObjetivo();
+    const partida = this.authService.getCurrentPartida()!;
+    partida.estado = "INICIADA";
+  }
+
+  onPaisOrigenSeleccionado(idPaisOrigen: number) {
+    // Obtengo los países limítrofes al país origen
+    const limitrofes = this.paisService.buscarLimitrofesById(idPaisOrigen);
+
+    // Filtrar solo los países que no pertenecen al jugador actual (enemigos)
+    this.paisService.buscarLimitrofesById(idPaisOrigen).pipe(
+      map(limitrofes => limitrofes.filter(pais => pais.id !== this.currentPlayerId))
+    ).subscribe(filteredLimitrofes => {
+      this.paisesDestino = filteredLimitrofes;
+    });
+  }
+
+  ngOnInit(): void {
+    const partida = this.authService.getCurrentPartida()!;
+    this.partidaId = partida.id;
+    this.currentPlayerId = this.authService.getJugadorId()!;
+    // cargar el texto del objetivo y disparar el modal
+    // this.openObjetivo();
+    //refrescar inmediatamente y luego cada 2seg
+    this.timerSub = interval(2000)
+      .pipe(startWith(0),
+        switchMap(() => {
+          if (this.manualMode) {
+            return EMPTY;
+          }
+          return this.partidaService.getPartida(this.partidaId!);
+        }))
+      .subscribe({
+        next: (partida: PartidaDto) => {
+          // asignar la fase según la descripción que viene del back
+          this.phase = this.mapEstadoToPhase(partida.estado);
+          // si entramos en PAISES, pedimos la lista de países
+          if (this.phase === 'PAISES' && !this.manualMode) {
+            this.manualMode = true;
+            const me = partida.jugadores
+              .find(j => j.idJugador === this.currentPlayerId);
+            this.paisesList = me?.paises ?? [];
+          }
+        },
+        error: (err) => {
+          alert('Error obteniendo el estado de la partida.'+err);
+        }
+      });
+  }
+
+  private mapEstadoToPhase(estado: string): Phase {
+    switch (estado) {
+      case 'CREADA':
+      case 'INICIADA':
+        return 'OBJETIVO';
+      case 'PRIMERA_RONDA':
+      case 'SEGUNDA_RONDA':
+      case 'INICIO_HOSTILIDADES':
+        return 'PAISES';
+      case 'EN_CURSO':
+      case 'PAUSADA':
+        return 'ACCIONES';
+      default:
+        return 'ACCIONES';
+    }
+  }
+
+  onAbandonarPartida(): void {
+    const confirmado = confirm('¿Confirma que desea abandonar la partida?');
+    if (!confirmado) {
+      return; // el jugador canceló, no hacemos nada
+    }
+    this.jugadorService.abandonarPartida(this.currentPlayerId!, this.partidaId!)
+      .subscribe({
+        next: response => {
+          this.router.navigate(['/menu_principal']);
+        },
+        error: err => {
+          alert('Error al abandonar la partida');
+        }
+      });
+  }
+
+  openObjetivo() {
+    this.currentPlayerId =this.authService.getJugadorId();
+    this.jugadorService.getObjetivoSecreto(this.currentPlayerId!)
+      .subscribe({
+        next: (dto: TarjetaObjetivoDto) => {
+          this.objetivoTexto = dto.descripcion;
+          this.showObjetivo = true;
+        },
+        error: (err) => {
+          alert('No se pudo obtener el objetivo.'+err);
+        }
+      });
+  }
+
+  onSecretClose(): void {
+    this.showObjetivo = false;
+    this.phase = 'ACCIONES';
+    this.manualMode = false;
+  }
+
+  onTerritoryOk(): void {
+    // Reenvía cada par (idPais,cant) al servicio
+    for (const [idPais, cant] of this.ejercitosAgregados) {
+      this.jugadorService.agregarEjercito(
+        this.currentPlayerId!,
+        idPais,
+        cant
+      ).subscribe();
+    }
+    this.manualMode = false;
+    this.phase = 'ACCIONES';
+  }
+
+  onFinishTurn() {
+    const jugadorId= this.currentPlayerId!;
+    const partidaId = this.partidaId!;
+
+    this.gamer.finalizarYJugarTurnos(jugadorId, partidaId).subscribe({
+      next: (partida) => {
+        console.log("PARTIDA"+partida);
+
+        // Manejar la respuesta, refrescar UI, etc.
+      },
+      error: (err) => {
+        // Manejar error
+        console.log("Error aca",err);
+      }
+    });
+
+    // this.jugadorService.finalizarTurno(this.currentPlayerId!)
+    //   .subscribe({
+    //     next: () => {
+    //       this.phase = 'OBJETIVO';
+    //       // o navegar, recargar, etc.
+    //     },
+    //     error: () => alert('Error al finalizar turno.')
+    //   });
+  }
+
+  handleCountryClick(pais: PaisJugadorDto) {
+    if (this.phase !== 'EJERCITOS' || this.ejercitosRestantes <= 0) return;
+
+    const prev = this.ejercitosAgregados.get(pais.id) ?? 0;
+    this.ejercitosAgregados.set(pais.id, prev + 1);   // acumula
+
+    // Actualiza la UI sumando el ejército en la lista
+    this.paisesList = this.paisesList.map(p =>
+      p.id === pais.id
+        ? { ...p, ejercitos: p.ejercitos + 1 }
+        : p
+    );
+
+    this.ejercitosRestantes--;
+  }
+
+  /** Al click “Mis Países” guardo la fase actual y paso a PAISES */
+  onMisPaises(): void {
+    this.previousPhase = this.phase;
+    this.manualMode = true;
+    this.phase = 'PAISES';
+    this.loadPaisesDelJugador();  // recarga la lista real
+  }
+
+  /** OK de “Mis Países” vuelve a ACCIONES */
+  onPaisOk(): void {
+    this.manualMode = false;
+    this.phase = 'ACCIONES';
+  }
+
+  /** OK de “Incorporar Ejército” guarda y vuelve a ACCIONES */
+  onEjercitoOk(): void {
+
+    const requests = Array.from(this.ejercitosAgregados.entries()).map(
+      ([idPais, cant]) =>
+        this.jugadorService.agregarEjercito(
+          this.currentPlayerId!,
+          idPais,
+          cant
+        )
+    );
+
+    if (requests.length === 0) {
+      this.manualMode = false;
+      this.phase = 'ACCIONES';
+      return;
+    }
+    // forkJoin para ejecutar en paralelo y esperar a todas
+    forkJoin(requests).subscribe({
+      next: (results: number[]) => {
+        console.log('Ejércitos agregados, respuestas del servidor:', results);
+        this.ejercitosAgregados.clear();
+        this.manualMode = false;
+        this.phase = 'ACCIONES';
+      },
+      error: err => {
+        alert('Ocurrió un error al guardar los ejércitos.');
+        this.phase = 'EJERCITOS';
+      }
+    });
+  }
+
+  private loadPaisesDelJugador() {
+    console.log("sadasdqwasdcq", this.currentPlayerId);
+    this.partidaService.getPartida(this.partidaId!)
+      .subscribe({
+        next: (partida: PartidaDto) => {
+          const me = partida.jugadores
+            .find(j => j.idJugador === this.currentPlayerId);
+          this.paisesList = me?.paises ?? [];
+        },
+        error: (err: any) => {
+          console.error('Error al cargar países del jugador:', err);
+          this.paisesList = [];
+        }
+      });
+  }
+
+  onTogglePause(): void {
+    if (!this.paused) {
+      this.partidaService.pausarPartida(this.partidaId!)
+        .subscribe({
+          next: () => {
+            this.paused = true;
+          },
+          error: err => {
+            alert('No se pudo pausar la partida.');
+          }
+        });
+    } else {
+      this.partidaService.reanudarPartida(this.partidaId!)
+        .subscribe({
+          next: response => {
+            this.authService.setCurrentPartida(response);
+            this.paused = false;
+          },
+          error: err => {
+            alert('No se pudo reanudar la partida.');
+          }
+        });
+    }
+  }
+
+  onIncorporarEjercito() {
+    this.manualMode = true;
+    this.phase = 'EJERCITOS';
+    this.partidaService.getPartida(this.currentPlayerId!).subscribe(p => {
+      const me = p.jugadores.find(j =>
+        j.idJugador === this.currentPlayerId)!;
+      this.paisesList = me.paises;
+      this.ejercitosRestantes = me.ejercitosAAgregar;
+      this.ejercitosAgregados.clear();
+    });
+  }
+
+  onAtacar() {
+    this.showAttackModal = true;
+  }
+  closeAttackModal() {
+    this.showAttackModal = false;
+  }
+
+  onReagrupar() {
+    this.showRegroupModal = true;
+  }
+  cerrarReagruparModal() {
+    this.showRegroupModal = false;
+  }
+  onReagruparConfirmado(reagruparData: ReagruparData) {
+    this.jugadorService.reagrupar(
+      this.currentPlayerId!,
+      reagruparData.paisOrigen,
+      reagruparData.paisDestino,
+      reagruparData.ejercitos,
+    ).subscribe({
+      next: () => {
+        alert('Reagrupación realizada');
+        this.cerrarReagruparModal();
+      },
+      error: (error) => {
+        console.error('Error al reagrupar:', error);
+        alert('Error al realizar el reagrupamiento');
+      }
+    });
+  }
+  onAttackConfirmed(attackData: AttackData) {
+    this.jugadorService.atacar(
+      this.currentPlayerId!,
+      attackData.paisOrigen,
+      attackData.paisDestino,
+      attackData.ejercitoAtaque,
+      attackData.jugadorDefensor
+    ).subscribe({
+      next: () => {
+        console.log('Ataque realizado exitosamente');
+        this.closeAttackModal();
+      },
+      error: (error) => {
+        console.error('Error al atacar:', error);
+        alert('Error al realizar el ataque');
+      }
+    });
+  }
+
+  onCanjeDefensivo() {
+    this.showDefensiveModal = true;
+  }
+
+  onSolicitarTarjeta() {
+    this.jugadorService.solicitarTarjeta(this.currentPlayerId!)
+      .subscribe({
+        next: (tarjeta: TarjetaPaisDto) => {
+          this.tarjetaRecibida = tarjeta;
+          this.showRequestCardModal = true;
+        },
+        error: err => {
+          alert('No fue posible solicitar la tarjeta.');
+        }
+      });
+  }
+
+  onTarjetaClose(): void {
+    this.showRequestCardModal = false;
+  }
+
+  private onPhaseChange(newPhase: Phase) {
+    this.phase = newPhase;
+    if (newPhase === 'PAISES') {
+      this.loadPaisesDelJugador();
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+    this.timerSub.unsubscribe();
+  }
+}

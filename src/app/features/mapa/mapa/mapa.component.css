@@ -1,10 +1,34 @@
+.map-container {
+  /*border: 6px solid #6e0000;*/
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 8px 38px 0 rgb(110, 0, 0);
+  background-color: rgba(248, 235, 210, 0.92);
+  position: relative;
+  max-height: 600px;
+  width: 100%;
+}
+
+.map-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 100px rgba(139, 69, 19, 0.1);
+  z-index: 1;
+}
+
 .teg-map-wrapper {
   position: relative;
-  width: 100%;
+  padding-bottom: 56.25%;
+  /*width: 100%;*/
   height: 0;
-  padding-bottom: 66.67%;
   overflow: hidden;
-  background: #f4e4bc;
+  background: rgba(248, 235, 210, 0.92);
+  align-self: center;
 }
 
 .teg-map {
@@ -133,3 +157,4 @@
 #continent_oceania .continent-bg {
   fill: #f06292;
 }
+

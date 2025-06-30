@@ -1,7 +1,8 @@
+<div class="map-container">
 <div class="teg-map-wrapper">
   <svg
     #mapSvg
-    viewBox="0 50 1200 700"
+    viewBox="20 35 1200 700"
     xmlns="http://www.w3.org/2000/svg"
     class="teg-map"
   >
@@ -12,94 +13,207 @@
 
       /* North American Countries */
       /* CANADA */
-      <g id="canada"
+      <g id="1"
       data-country="canada"
-      transform="translate(169, 77) scale(1.5)">
+      transform="translate(169, 77) scale(1.5)" class="country" [class.selected]="estaSeleccionado('1')">
       <path d="M27 99.5L20 100.5L19 97L15 96V91.5L12.5 88.5V81L1 65.5L3 51.5L4 42L1 35.5H4L11 24.5L7.5 22L11 12.5C29.4539 3.96941 39.3558 2.31196 60 1L62.5 5H68L69 10.5L80.5 16L78.5 22L75.5 21L71.5 29L75.5 32V37L69 39L66.5 43L70 49.5L65 55L57 52.5L55.5 60.5L47 70L36.5 71L35.5 81L29 88.5L27 99.5Z" fill="#FEB580" stroke="black" />
       <text x="30" y="50" class="country-label">Canadá</text>
       </g>
 
     /* YUKON */
-    <g id="yukon"
+    <g id="2"
     data-country="yukon"
-    transform="translate(111, 124) scale(1.5)">
+    transform="translate(111, 124) scale(1.5)" class="country" [class.selected]="estaSeleccionado('2')">
     <path d="M5 73.5L15 81L20.5 76.5L31.5 74H40L49.5 69.5L57.5 68L52.5 61.5L49.5 56.5V49L39 32.5L41.5 11.5L38.5 4.5L31.5 1L17 4.5V16.5L11 19.5L5 27.5H11L8.5 33.5L11 39.5L8.5 44.5L1 46.5V55L5 61.5V73.5Z" fill="#FEB580" stroke="black"/>
     <text x="25" y="50" class="country-label">Yukón</text>
     </g>
 
     /* ALASKA */
-    <g id="alaska"
+    <g id="3"
     data-country="alaska"
-    transform="translate(68, 171) scale(1.5)">
+    transform="translate(68, 171) scale(1.5)" class="country" [class.selected]="estaSeleccionado('3')">
     <path d="M9 73V81.5L15 79.5L22.5 73L25 65.5L32.5 63L42 50L41 47.5L32.5 42V30L27.5 22.5H21.5V10L26.5 8.5V3.5L21.5 7L19 1L13.5 3.5L9 10L2.5 29L1 31.5V67.5L9 73Z" fill="#FEB580" stroke="black"/>
     <text x="15" y="35" class="country-label" transform="rotate(-90 15 35)">Alaska</text>
     </g>
 
     /* GROENLANDIA */
-    <g id="groenlandia"
+    <g id="4"
     data-country="groenlandia"
-    transform="translate(310, 80) scale(1.5)">
+    transform="translate(310, 80) scale(1.5)" class="country" [class.selected]="estaSeleccionado('4')">
     <path d="M69 23L77.5 24C56.9663 11.1998 44.6127 5.72941 20 1H10L5.5 4L7.5 8.5L4 13.5L1 21L4 25L12 24L16.5 27.5L18 31L21 27.5L25.5 31V35L31.5 37.5L30 57.5L33 61.5L30 65.5L35 66.5L39.5 69.5V73L43 71V73L49.5 84.5L53 88L59 84.5L57.5 79.5L60 75.5V69.5L65.5 66.5L69 61.5L66.5 58.5V51.5L71 45.5L67.5 41.5L71 36L69 31V23Z" fill="#FEB580" stroke="black"/>
     <text x="40" y="30" class="country-label" transform="rotate(30 40 30)">Groenlandia</text>
     </g>
 
     /* OREGON */
-    <g id="oregon"
+    <g id="5"
     data-country="oregon"
-    transform="translate(85, 225) scale(1.5)">
+    transform="translate(85, 225) scale(1.5)" class="country" [class.selected]="estaSeleccionado('5')">
     <path d="M93.5 14.5L96 20.5L82.5 29L78 27.5L65 32.5L61 44.5L58 55L53 59L52 63L49.5 67L46 71.5H37H28.5L20 68V59L15 57L11.5 62L7 60.5L5.5 52L1 47L13 37V32.5L16.5 29L22 27.5L28.5 17.5L37 9.5L46 8L56.5 7L65 2L73 1H80L88.5 14.5H93.5Z" fill="#FEB580" stroke="black"/>
     <text x="40" y="30" class="country-label" transform="rotate(-30 40 30)">Oregón</text>
     </g>
 
     /* CALIFORNIA */
-    <g id="california"
+    <g id="6"
     data-country="california"
-    transform="translate(156, 255) scale(1.5)">
+    transform="translate(156, 255) scale(1.5)" class="country" [class.selected]="estaSeleccionado('6')">
     <path d="M60.5 66.5L68.5 68.5L63.5 59L52.5 56.5L50.5 52L44.5 49L36.5 46L34 40.5L40 39L41 35.5L44.5 32H50.5L57 23.5L59.5 25L76.5 23.5L81 20L86.5 16.5V12.5L83 10.5L68.5 8.5L65 7L61.5 3.5L59.5 6H57L53.5 3.5L48 1L44.5 3.5L36.5 8.5L25.5 9.5L17 14L14.5 23.5L11 31L8 38L4 40.5V44L1 47L2 50L17 51L18 53H22L31.5 54L37.5 60.5L45.5 63L44.5 66.5H60.5Z" fill="#FEB580" stroke="black"/>
     <text x="35" y="20" class="country-label" transform="rotate(-30 35 20)">California</text>
     </g>
 
     /* MEXICO */
-    <g id="mexico"
+    <g id="7"
     data-country="mexico"
-    transform="translate(215, 290) scale(1.5)">
+    transform="translate(215, 290) scale(1.5)" class="country" [class.selected]="estaSeleccionado('7')">
     <path d="M63 48.5L70 54L74.5 48.5L73.5 46L72 43.5H69.5V38L67.5 36.5V33L66.5 32L64.5 30.5L63.5 28.5L62 27.5L59.5 26L58 24.5L57 19.5L54.5 16.5L50.5 15.5L47 11.5H43L39.5 6.5L38 0.5H33L31.5 1.5H27.5L24.5 2.5L20.5 2H17.5L11 9.5L7 10.5L6.5 9.5L3.5 10.5L2 13.5L1 17L9.5 24H15.5L18.5 25.5L22 27.5H26.5L30 28.5L33 30.5L32 33L34 36.5L58 45L59.5 47.5L63 46.5V48.5Z" fill="#FEB580" stroke="black" />
     <text x="35" y="25" class="country-label" transform="rotate(50 35 25)">México</text>
     </g>
 
     /* NUEVA_YORK */
-    <g id="nueva_york"
+    <g id="8"
     data-country="nueva_york"
-    transform="translate(204, 180) scale(1.5)">
+    transform="translate(204, 180) scale(1.5)" class="country" [class.selected]="estaSeleccionado('8')">
     <path d="M80 56.5L81 68.5L87.5 67L88.5 58.5L87 54L88.5 48L85.5 45L87.5 40.5L84.5 38L76.5 41.5L71.5 43H66L58.5 41.5L50 36H42L28 28L30 16L22 8L20.5 1L10.5 2L9.5 11.5L4 17.5L3 25.5L1 27L2 31.5L8.5 43L14.5 45L17.5 50.5L26 55.5L30 53.5L36 57.5L51.5 59.5L56 62L65 56.5H80Z" fill="#FEB580" stroke="black"/>
     <text x="25" y="35" class="country-label" transform="rotate(40 25 35)">Nueva York</text>
     </g>
 
     /* TERRANOVA */
-    <g id="terranova"
+    <g id="9"
     data-country="terranova"
-    transform="translate(235, 165) scale(1.5)">
+    transform="translate(235, 165) scale(1.5)" class="country" [class.selected]="estaSeleccionado('9')">
     <path d="M1 10L8.5 2V3.5V8L19 13L25 11L24 14.5L30 18L35.5 16.5V23.5L40 27.5L47 26L51.5 29L56.5 27.5L60 30H69L64.5 36.5V46L49 53.5L44.5 51H38.5L30 46L19 44.5L8.5 38.5V26L1 16.5V10Z" fill="#FEB580" stroke="black"/>
     <text x="20" y="35" class="country-label" transform="rotate(40 25 35)">Terranova</text>
     </g>
 
     /* LABRADOR */
-    <g id="labrador"
+    <g id="10"
     data-country="labrador"
-    transform="translate(285, 152) scale(1.4)">
+    transform="translate(285, 152) scale(1.4)" class="country" [class.selected]="estaSeleccionado('10')">
     <path d="M2.5 34.5V28.5L1 27V18.5L4 16.5V8L5 5H10.5L15.5 1L19.5 2H25.5L29.5 8L33.5 12L32.5 16.5L38.5 15V23L42.5 28.5L41.5 36.5L37 40L29.5 41.5L26.5 39L19.5 40L15.5 37.5L8.5 39L2.5 34.5Z" fill="#FEB580" stroke="black"/>
     <text x="20" y="30" class="country-label">Labrador</text>
     </g>
     </g>
-    <!--KARI-->
 
+    <!--KARI-->
+    <g id="continent_south_america" class="continent">
+      <path class="continent-bg" fill="#BAD6A2" stroke="black" />
+      <text x="170" y="480" class="continent-label">MAR DEL ZUR</text>
+
+      <!-- South American Countries -->
+      <!-- ARGENTINA -->
+      <g
+        id="11"
+        data-country="argentina"
+        transform="translate(340, 450) scale(1.5)" class="country" [class.selected]="estaSeleccionado('11')"
+      >
+        <!-- X=235, Y=520 del texto original -->
+        <path
+          d="M12.3028 6.96827V14.5135L11.2376 20.2834L10.2612 21.2598V29.6928L11.2376 33.3322L5.73401 38.6583L6.97676 42.1202V47.3575H5.73401V54.7252L4.66881 55.8792V69.3719L1.1181 71.6798L2.18331 78.3374L4.66881 81.7993L3.33729 85.5276L4.66881 87.5692L7.68691 91.8301H14.9659L19.6705 93.7829V90.6761L15.4097 87.5692V83.4859L12.6579 81.7993L9.19597 83.4859L10.8826 78.87L20.5582 71.6798V68.1291H25.2629V66.7088L30.0564 64.5784L30.7665 60.14H33.0745L36.4476 55.8792L43.4603 53.1274L47.6323 48.8666L45.2356 45.3158L40.7972 42.7416L41.7737 39.4572L39.8208 36.1728V32.1782L40.7972 30.5804L39.8208 26.7634V23.3015L40.7972 18.508V15.7562H46.1233L47.6323 14.5135V10.519L46.1233 8.29977L43.4603 6.96827L35.5599 6.16935L32.7194 4.83784L29.0799 3.77263H22.2448V2.44112H18.6053L18.0727 1.19837H15.676L14.8771 2.44112H13.6344V6.96827H12.3028Z"
+          fill="#BAD6A2"
+          stroke="black"
+        />
+        <text x="25" y="35" transform="rotate(-80 25 35)" class="country-label"
+        >Argentina</text
+        >
+      </g>
+
+      <!-- BRASIL -->
+      <g
+        id="12"
+        data-country="brasil"
+        transform="translate(375, 352) scale(1.5)" class="country" [class.selected]="estaSeleccionado('12')"
+      >
+        <!-- X=305, Y=450 del texto original -->
+        <path
+          d="M14.6721 59.9589V72.1952L21.0993 73.0604H24.9308L28.268 70.9592L30.3692 68.7344L32.2232 66.7568L35.066 67.7456L37.5379 68.7344H52.2462L53.853 70.9592L57.0666 73.0604L57.6846 76.892L66.4601 77.8807L67.4489 74.6672H71.5277L74.8648 73.0604L73.3816 70.3412V65.8916H76.2244V63.1725L79.3144 58.7229L80.7976 55.0149L82.4044 49.7002H87.1011L88.4607 47.2282L87.1011 44.0146H89.9439L88.4607 39.8123L84.7528 35.2391V31.7783L81.6628 30.0479V24.6096L79.3144 23.3736L70.9097 25.5984L68.8085 22.1376L63.8645 19.2948L57.6846 17.9352L52.9878 16.3284L50.145 17.9352L47.5495 14.4745L45.2011 12.2497H39.3919L36.302 10.7665V5.20454L34.9424 3.10336H27.5264L25.178 0.631378L17.8857 2.36176L14.6721 5.20454L13.3125 13.4857L11.0878 16.3284L6.8854 19.2948L5.27861 25.5984L0.829041 27.6996V31.0367L4.2898 35.2391V46.2394H7.75058L13.3125 54.2733L14.6721 59.9589Z"
+          fill="#BAD6A2"
+          stroke="black"
+        />
+        <text x="35" y="35" class="country-label">Brasil</text>
+      </g>
+
+      <!-- PERU -->
+      <g id="13" data-country="peru" transform="translate(312, 397) scale(1.5)" class="country" [class.selected]="estaSeleccionado('13')">
+        <!-- X=220, Y=450 del texto original -->
+        <path
+          d="M21.5403 36.7594H17.116L14.6153 38.2983L13.1726 41.0875L10.3834 38.2983L9.13305 35.8938L6.53617 32.6236L5.86292 28.6803L3.26606 25.6987L4.32404 21.2744L1.72718 17.7157L1.24628 13.0029L1.72718 10.3099L4.32404 8.77099L6.53617 7.80919L9.90247 6.46267L14.6153 5.50087L17.116 2.13457H21.5403L22.5982 3.00019H29.2347L30.2926 2.13457H35.7749L41.9304 1.07658L46.5471 5.50087L45.0082 6.46267L45.5853 15.5036H48.4707L49.6248 17.7157L52.895 21.2744L54.2415 23.4865L55.1071 30.123L56.1651 38.2983V41.5684L53.472 40.5104L47.9898 38.2983L40.8725 36.7594L37.3138 35.8938H33.5628L31.3506 38.2983H21.5403V36.7594Z"
+          fill="#BAD6A2"
+          stroke="black"
+        />
+        <text x="20" y="20" class="country-label">Perú</text>
+      </g>
+
+      <!-- COLOMBIA -->
+      <g
+        id="14"
+        data-country="colombia"
+        transform="translate(302, 342) scale(1.5)" class="country" [class.selected]="estaSeleccionado('14')"
+      >
+        <!-- X=255, Y=385 del texto original -->
+        <path
+          d="M9.03076 44.5933L9.68707 46.8247L17.3002 43.8057L22.9445 42.4931L25.1759 38.8178L31.0827 39.8679H38.6959L42.3712 37.7677H50.1157L51.1658 34.3549L51.8221 32.1234L55.6287 30.9421V25.8229L57.5976 23.5914L61.1416 21.6225L61.9292 19.9161V12.1716L62.9793 7.31496L56.9413 6.52739H48.0155L45.1277 1.40819H41.0586L39.6147 3.90216H31.6078L33.1829 7.31496H25.8323L20.5818 12.9592L15.4626 16.7658L10.4746 17.8159L3.38651 23.5914V25.8229L1.28632 29.2357V34.3549L6.27426 38.8178V43.8057L9.03076 44.5933Z"
+          fill="#BAD6A2"
+          stroke="black"
+        />
+        <text x="25" y="30" class="country-label">Colombia</text>
+      </g>
+
+      <!-- CHILE -->
+      <g id="15" data-country="chile" transform="translate(328, 452) scale(1.5)" class="country" [class.selected]="estaSeleccionado('15')">
+        <!-- X=180, Y=520 del texto original -->
+        <path
+          d="M10.1786 76.6845V80.3836L5.84973 81.3281L4.1969 79.3605L3.09502 75.6613V72.6704V69.9157L0.576416 68.0268L1.28477 65.5082L3.56724 63.4618L2.62278 59.8414L3.56724 55.3551L3.09502 45.5956L1.6783 43.3131L3.09502 37.0166V29.4608L5.06266 27.6506L1.6783 24.9746L2.62278 22.9282L4.43302 21.7476V7.50182L2.62278 5.21934L3.09502 3.48781L5.53491 0.811798L10.4147 1.91369H21.8271V4.27487L20.3317 5.21934V12.1455L19.1511 13.2474L17.9705 20.2522L19.1511 28.4376V31.7433L13.5629 37.0166V40.6371V46.3039L12.2249 54.0958V68.0268L8.84057 69.9157V75.3465L10.1786 76.6845Z"
+          fill="#BAD6A2"
+          stroke="black"
+        />
+        <text x="12" y="30" transform="rotate(-80 12 30)" class="country-label"
+        >Chile</text
+        >
+      </g>
+
+      <!-- URUGUAY -->
+      <g
+        id="16"
+        data-country="uruguay"
+        transform="translate(398, 452) scale(1.5)" class="country" [class.selected]="estaSeleccionado('16')"
+      >
+        <!-- X=305, Y=510 del texto original -->
+        <path
+          d="M10.1715 44.1405L13.4777 45.1846L14.7828 43.5315L11.4766 41.5304L12.4337 40.3123L16.3489 40.7473L17.48 39.3552L19.3071 38.4852L20.4382 36.7451L23.2223 35.875L24.7884 33.6129L26.0935 32.3948L28.2687 31.4377H35.4901V29.9586L38.7963 26.7394L42.7116 25.3473L42.2765 22.0411L44.7127 19.866V15.2547L44.0167 11.7745L43.2336 9.33833L42.2765 7.68523L38.7963 6.11914L37.9263 4.20501L36.4472 2.89993H22.6133L21.9173 2.11688L19.3071 0.811798H16.0009L14.7828 2.89993L13.0427 5.16207L10.1715 6.11914L7.99639 7.68523L10.6936 9.94738L9.21446 15.2547H3.82012L2.60205 17.5169L1.38397 22.0411V25.3473L3.29809 26.7394L2.60205 29.9586V35.092L5.56024 38.4852L7.99639 40.7473L10.1715 44.1405Z"
+          fill="#BAD6A2"
+          stroke="black"
+        />
+        <!-- Aquí el texto de Uruguay debería estar en 0,0 o cerca para que se centre dentro de su forma -->
+        <text x="20" y="25" class="country-label">Uruguay</text>
+      </g>
+    </g>
+
+    <g id="continent_europe" class="continent">
+      <path class="continent-bg" fill="#d0d0ff" />
+      <text x="575" y="90" class="continent-label"></text>
+
+      <!-- European Countries -->
+      <!-- GRAN_BRETANA -->
+      <g
+        id="17"
+        data-country="gran_bretana"
+        transform="translate(540, 90) scale(1.6)" class="country" [class.selected]="estaSeleccionado('17')"
+      >
+        <path
+          d="M103.5 68L102.5 67H101L100 68V70.5L98.5 72L97 74L95 73.5L93.5 74L92 75V77.5L93 79.5L92 81H89L87 82.5L86 84.5L85.5 86.5L86.5 87.5V89.5L85.5 90.5L84 89.5L82.5 89L82 90.5V92.5L81 94.5L80 95L79.5 96.5V98L78.5 99.5L77 100.5V102.5L75 103L74 105L73 106L72 107L71.5 108.5L70 108L68.5 107.5L68 109V112.5L67 113L66 114.5L65 115V117.5L70.5 117L72 116.5L73 118.5L75.5 119L77.5 118.5L79 120L80 121H82L83.5 122L85.5 121.5L88 121H91L92 120L92.5 118.5L94 116.5L95.5 117.5H97L99 117L100 116H102L103.5 115L104.5 114V109.5L104 108V106.5L106 105.5L107.5 104.5L108 103V99.5L107.5 97.5L106 96.5V94L105 92.5L104 91.5L103 90V87L104 85.5L104.5 84L104 82.5L103 81.5V79L104.5 77.5V75L104 73.5L104.5 72.5V69L103.5 68Z"
+          fill="#e3c3ec"
+          stroke="black"
+        />
+        <text x="95" y="95" class="country-label" transform="rotate(-60 95 95)"
+        >Gran Bretaña</text
+        >
+      </g>
 
     <!--LUCAS-->
     <!-- ISLANDIA -->
     <g
-      id="islandia"
+      id="18"
       data-country="islandia"
-      transform="translate(500, 95) scale(1.6)"
+      transform="translate(500, 95) scale(1.6)" class="country" [class.selected]="estaSeleccionado('18')"
     >
       <!-- X=495, Y=130 del texto original -->
       <path
@@ -114,9 +228,9 @@
 
     <!-- ESPANA -->
     <g
-      id="espana"
+      id="19"
       data-country="espana"
-      transform="translate(638, 322) scale(1.6)"
+      transform="translate(638, 322) scale(1.6)" class="country" [class.selected]="estaSeleccionado('19')"
     >
       <!-- X=495, Y=240 del texto original -->
       <path
@@ -129,9 +243,9 @@
 
     <!-- FRANCIA -->
     <g
-      id="francia"
+      id="20"
       data-country="francia"
-      transform="translate(696, 255) scale(1.6)"
+      transform="translate(696, 255) scale(1.6)" class="country" [class.selected]="estaSeleccionado('20')"
     >
       <!-- X=555, Y=210 del texto original -->
       <path
@@ -144,9 +258,9 @@
 
     <!-- ALEMANIA -->
     <g
-      id="alemania"
+      id="21"
       data-country="alemania"
-      transform="translate(765, 233) scale(1.6)"
+      transform="translate(765, 233) scale(1.6)" class="country" [class.selected]="estaSeleccionado('21')"
     >
       <!-- X=575, Y=160 del texto original -->
       <path
@@ -161,9 +275,9 @@
 
     <!-- ITALIA -->
     <g
-      id="italia"
+      id="22"
       data-country="italia"
-      transform="translate(767, 317) scale(1.6)"
+      transform="translate(767, 317) scale(1.6)" class="country" [class.selected]="estaSeleccionado('22')"
     >
       <!-- X=615, Y=210 del texto original -->
       <path
@@ -178,9 +292,9 @@
 
     <!-- POLONIA -->
     <g
-      id="polonia"
+      id="23"
       data-country="polonia"
-      transform="translate(792, 225) scale(1.6)"
+      transform="translate(792, 225) scale(1.6)" class="country" [class.selected]="estaSeleccionado('23')"
     >
       <!-- X=635, Y=160 del texto original -->
       <path
@@ -192,7 +306,7 @@
     </g>
 
     <!-- RUSIA -->
-    <g id="rusia" data-country="rusia" transform="translate(795, 92) scale(1.6)">
+    <g id="24" data-country="rusia" transform="translate(795, 92) scale(1.6)" class="country" [class.selected]="estaSeleccionado('24')">
       <!-- X=670, Y=250 del texto original -->
       <path
         d="M30.6094 0.5L31.6094 2L32.6094 1.5L34.1094 1H35.6094L36.1094 2L37.6094 2.5L38.6094 3L39.1094 6.5L38.6094 9.5L37.1094 11L36.6094 12.5L35.6094 14.5L35.1094 16.5V17.5L35.6094 18.5H40.1094L41.1094 19L41.6094 20.5L42.6094 21.5L43.1094 22.5H47.6094V24H50.6094L51.1094 25.5V28.5L52.1094 29.5V35.5L51.1094 36.5L53.1094 39.5L57.1094 41.5L60.6094 45H65.6094L66.6094 48.5L67.6094 50.5L67.1094 51.5L66.6094 53L65.6094 54.5L65.1094 55.5L64.1094 57V58H67.6094L68.1094 59.5V60.5L67.1094 62V66L69.1094 67.5L70.1094 69V75.5L69.1094 76.5V79L70.1094 80V81L71.6094 82H73.6094L74.1094 86L76.1094 88L77.1094 89.5L77.6094 90.5V92L78.6094 92.5V94L80.1094 94.5L81.1094 96L82.1094 97L84.1094 98.5L84.6094 99.5L85.6094 101V105.5L86.6094 106.5V107.5H88.6094L89.1094 108.5H90.6094V110H83.6094L83.1094 111.5H80.6094L79.1094 111L77.1094 110.5V113.5L76.1094 114.5H74.1094L73.1094 116.5L72.6094 119L71.1094 120L70.1094 121H68.1094L67.1094 122.5L64.6094 123.5L63.6094 124.5L62.6094 125H61.1094L60.5 124.5L60 122.5L59 121.46V120L60.5 118.46L60 113.96L57.5 113.46L56 112.96L55 110.96L53 108.96V104.46L52 102.96L51 101.96V100.46L49 99.96L47 96.96L46 95.96L44 95.46L42.5 93.96L41 94.96H32V92.96L31.5 91.96L30 90.46L29 89.96L27 90.46L26 89.96V87.96H22L21 88.96H20L18 87.96L16 85.96L15 85.46L13.5 84.46L12.5 83.46L11 82.96H5.60938V80.5L6.10938 78.5V75.5L6.60938 74.5L7.60938 73L8.60938 72L9.10938 69.5V66.5L6.60938 64V62.5L5.60938 62V58.5L6.60938 58V56.5L2.60938 52.5V50.5L3.10938 49L3.60938 48.5L2.60938 47.5L1.10938 45.5L0.609375 43.5L0 42.96L1.10938 41.96L2 40.96L3.10938 39.96L3.60938 38.96V37.46L3.10938 35.96L4.5 34.96V32.96L3.60938 30.46L3.10938 29.46L2 27.96L2.60938 25.96L2 18.5L3.10938 17.5V16.5L4.5 15.7549V13.96L5.60938 12.96L6.60938 11.96L7.60938 11L8.60938 12.5H10.6094L12.1094 11L13.6094 10L15.6094 9.5L17.6094 6.5L19.6094 6L21.6094 5L22.6094 4L23.1094 3H24.6094L25.6094 2L27.1094 1L29.1094 0L30.6094 0.5Z"
@@ -204,9 +318,9 @@
 
     <!-- SUECIA -->
     <g
-      id="suecia"
+      id="25"
       data-country="suecia"
-      transform="translate(725,102) scale(1.6)"
+      transform="translate(725,102) scale(1.6)" class="country" [class.selected]="estaSeleccionado('25')"
     >
       <!-- X=555, Y=125 del texto original -->
       <path
@@ -216,6 +330,7 @@
       />
       <text x="25" y="30" class="country-label">Suecia</text>
     </g>
+    </g>
     <!--JOSÉ-->
     <g id="continent_asia" class="continent">
       <path class="continent-bg" fill="#E3E9B0" stroke="black" />
@@ -224,9 +339,9 @@
       <!-- Asian Countries -->
       <!-- ARABIA -->
       <g
-        id="arabia"
+        id="26"
         data-country="arabia"
-        transform="translate(910, 325) scale(1.6)"
+        transform="translate(910, 325) scale(1.6)" class="country" [class.selected]="estaSeleccionado('26')"
       >
         <!-- X=745, Y=380 del texto original -->
         <path
@@ -238,7 +353,7 @@
       </g>
 
       <!-- ARAL -->
-      <g id="aral" data-country="aral" transform="translate(862, 72) scale(1.6)">
+      <g id="27" data-country="aral" transform="translate(862, 72) scale(1.6)" class="country" [class.selected]="estaSeleccionado('27')">
         <!-- X=805, Y=210 del texto original -->
         <path
           stroke="black"
@@ -249,7 +364,7 @@
       </g>
 
       <!-- CHINA -->
-      <g id="china" data-country="china" transform="translate(992, 120) scale(1.6)">
+      <g id="28" data-country="china" transform="translate(992, 120) scale(1.6)" class="country" [class.selected]="estaSeleccionado('28')">
         <path
           stroke="black"
           d="M2.5 99L1.5 102.5L2.5 106L4.5 107.5L6 109L7 109.5L8 111L9 112L11 111.5L12.5 111L13.5 110.5L14.5 111.5H15.5V109.5L16.5 109L17 108.5L18.5 109.5V110.5H22L23 109.5H26.5V108.5H30L30.5 109.5H32V111.5H34L35.5 112.5H38.5L39.5 110.5H43L44 109.5V108.5H45.5V107.5H49.5V104.5H54.5V103.5H55.5V102.5H58L61.5 102L64 100L65.5 99L66.5 101.5L70 99L74.5 96.5V94.5L78 92.5L81 88.5L85.5 87.5H89L92.5 85V80L91.5 78L93.5 75.5V74L95.5 71.5V68L93.5 66V63.5C92.6667 62.8333 90.9 61.5 90.5 61.5C90.1 61.5 89.3333 59.8333 89 59L86.5 57H82.5L80.5 56H78.5L74 55L72 51.5L69 49.5L67.5 50.5V53L65 55L61.5 54V51.5L59.5 49.5L56.5 49L53.5 46.5V37.5L49.5 38.5L52.5 33L47.5 29L46.5 27.5L45.5 26.5V21L47.5 22.5V24.5L48.5 26.5H49.5L50.5 24.5L52 22.5L50.5 21V14.5L49.5 12.5L47.5 10.5L45.5 10V7L43 4.5L41 4L39.5 2L37.5 1L35.5 2L34.5 3.5L33 4H24.5L21.5 4.5V5.5V7.5H22.5V10L19.5 12.5H18.5L16.5 14.5H13.5L10.5 16.5V19L11.5 20V23L12.5 24.5V28.5L13.5 29V35L14 36.5V38.5L15.5 43L24.5 51.5V53H23.5L23 59L26.5 61.5V68.5L24.5 72H23V75L12 86V87.5L13.5 88.5L10.5 92.5V95.5L9.5 96.5H6L2.5 99Z"
@@ -260,9 +375,9 @@
 
       <!-- INDIA -->
       <g
-        id="india"
+        id="29"
         data-country="india"
-        transform="translate(1004, 290) scale(1.6)"
+        transform="translate(1004, 290) scale(1.6)" class="country" [class.selected]="estaSeleccionado('29')"
       >
         <path
           stroke="black"
@@ -273,7 +388,7 @@
       </g>
 
       <!-- IRAN -->
-      <g id="iran" data-country="iran" transform="translate(897, 163) scale(1.6)">
+      <g id="30" data-country="iran" transform="translate(897, 163) scale(1.6)" class="country" [class.selected]="estaSeleccionado('30')">
         <!-- X=805, Y=310 del texto original -->
         <path
           stroke="black"
@@ -287,9 +402,9 @@
 
       <!-- TARTARIA -->
       <g
-        id="tartaria"
+        id="31"
         data-country="tartaria"
-        transform="translate(891, 45) scale(1.6)"
+        transform="translate(891, 45) scale(1.6)" class="country" [class.selected]="estaSeleccionado('31')"
       >
         <path
           stroke="black"
@@ -303,9 +418,9 @@
 
       <!-- TAYMYR -->
       <g
-        id="taymyr"
+        id="32"
         data-country="taymyr"
-        transform="translate(937, 57) scale(1.6)"
+        transform="translate(937, 57) scale(1.6)" class="country" [class.selected]="estaSeleccionado('32')"
       >
         <!-- X=865, Y=150 del texto original -->
         <path
@@ -320,9 +435,9 @@
 
       <!-- JAPON -->
       <g
-        id="japon"
+        id="33"
         data-country="japon"
-        transform="translate(1080, 100) scale(1.6)"
+        transform="translate(1080, 100) scale(1.6)" class="country" [class.selected]="estaSeleccionado('33')"
       >
         <path
           stroke="black"
@@ -335,7 +450,279 @@
       </g>
     <!--LUCHO-->
 
+      <!-- KAMCHATKA -->
+      <g
+        id="34"
+        data-country="kamchatka"
+        transform="translate(1000, 66) scale(1.6)" class="country" [class.selected]="estaSeleccionado('34')"
+      >
+        <!-- X=995, Y=160 del texto original -->
+        <path
+          stroke="black"
+          d="M13.5 38.5H15.5V37.5L18.5 37H23.5V35H24.5V33.5H28.5V32.5H29.5V31.5H30.5V28.5H33.5V25.5H35.5V23.5H36.5V22.5H39.5V21.5H40.5V16.5H39.5V15.5H37V14H38V13H40V11H37V12H34V11H33V10H31V9H28V8H26V7H24V6H23V5H22V4H21V3H20V2H18.5V0.5H15.5V1.5H14.5V3.5H10.5V5.5H9.5V6.5H7.5V8.5C7.5 8.9 6.83333 8.66667 6.5 8.5V9.5H5.5V10.5H4.5V12.5H5.5V16.5H4.5V18.5H3.5V20.5H2.5V24.5H1.5V27.5H0.5V30.5H1.5V31.5H2.5V32.5H3.5V33.5H4.5L5.5 34.5H6.5V33.5H7.5V32.5H10.5V35.5H11.5V36.5H12.5V37.5H13.5V38.5Z"
+          fill="#E3E9B0"
+        />
+        <text x="25" y="15" class="country-label" transform="rotate(-40 25 15)"
+        >Kamchatka</text
+        >
+      </g>
+
+      <!-- SIBERIA -->
+      <g
+        id="35"
+        data-country="siberia"
+        transform="translate(915, 80) scale(1.6)" class="country" [class.selected]="estaSeleccionado('35')"
+      >
+        <!-- X=930, Y=150 del texto original -->
+        <path
+          d="M54.5 3H58.5L59.5 7L56.5 12V17.5L54.5 18.5V22V23.5H56.5L57.5 24.5H60.5L61 23.5H64V25.5L66.5 28V29.5H69V31.5H70L70.5 34L65.5 38.5L61 38L60.5 40.5C59.3333 40.6667 56.9 40.9 56.5 40.5C56.1 40.1 50 45 47 47.5L46 48V48.5L44.5 48V49.5H41V50.5H37.5V51.5H36V50.5H31.5V49.5H20V48H13.5V49.5H10V48H6V49.5H4.5V46.5H3V44.5H2V42.5H1V38.5H2V34H6V32.5H8V31H13.5H16L18 28H23.5H28V27H29.5V25.5H34.5V23.5H36V22L37.5 21V20.5L39 19.5L41.5 18.5H44.5V16H46.5V14H49V9.5L47.5 8V4V1L50 2.5L54.5 3Z"
+          fill="#E3E9B0"
+          stroke="black"
+        />
+        <text x="30" y="40" class="country-label">Siberia</text>
+      </g>
+
+      <!-- MONGOLIA -->
+      <g
+        id="36"
+        data-country="mongolia"
+        transform="translate(917, 143) scale(1.6)" class="country" [class.selected]="estaSeleccionado('36')"
+      >
+        <!-- X=925, Y=210 del texto original -->
+        <path
+          d="M54.5 1H56.5V4.5V5.5L57.5 7L58.5 10.5V13.5L59.5 19.5L60.5 22V27.5V29.5H57.5L58.5 33.5L54.5 39H53.5L51.5 38V40H47.5L48 41.5L42.5 42L41 43.5L39.5 44L40 47.5L38 48.5L36 48L35.5 49.5H32.5V51.5V52.5L31 53.5L29 52.5L28 49.5L27 48.5H25.5L24.5 47.5V43.5H20.5L19 42V40H16.5V29.5H15V26.5L11 22.5L8 22V18H6.5C6.33333 17.3333 5.6 16 4 16C2.4 16 3.33333 15 4 14.5L2.5 13.5L1 13L2.5 10.5H4V9L8 9.5L9 10.5H11.5L12 9L19 9.5H29V11H38V9.5H42.5L46.5 7L47.5 5.5H49.5V4.5H51.5V2.5H53.5L54.5 1Z"
+          fill="#E3E9B0"
+          stroke="black"
+        />
+        <text x="37" y="30" class="country-label">Mongolia</text>
+      </g>
+
+      <!-- GOBI -->
+      <g id="37" data-country="gobi" transform="translate(965, 185) scale(1.6)" class="country" [class.selected]="estaSeleccionado('37')">
+        <!-- X=865, Y=270 del texto original -->
+        <path
+          stroke="black"
+          d="M40.5 10.5L31.5 2V4.5H28.5V8.5H27.5V9.5H26.5V11.5H25.5V12.5H22.5V13.5H18.5V14.5H14.5V15.5H13.5V16.5H11.5V17.5H10.5V18.5H9.5V22.5H6.5V23.5H3.5V24.5H2.5V26.5H0.5V33.5L7.5 41.5V45L8.5 46.5V47.5L9.5 48V49.5L10.5 50.5H12.5L13.5 51.5V52.5H14.5V55.5H15.5V58.5H16.5V61.5H17.5L18.5 58L22 55.5H25.5L26.5 54.5V51.5L29.5 47.5L28 46.5V45L39 34V31H40.5L42.5 27.5V20.5L39 18L39.5 12H40.5V10.5Z"
+          fill="#E3E9B0"
+        />
+        <text x="25" y="30" class="country-label">Gobi</text>
+      </g>
+
+      <!-- MALASIA -->
+      <g
+        id="38"
+        data-country="malasia"
+        transform="translate(1070, 260) scale(1.6)" class="country" [class.selected]="estaSeleccionado('38')"
+      >
+        <!-- X=915, Y=430 del texto original -->
+        <path
+          stroke="black"
+          d="M41 1H36V2H34.5L33 1.5V2.5L32 3.5H31L30 5L29 6L25.5 9.5V11.5H23V13H20L20.5 14L17 14.5V13H15.5V14H14L14.5 14.5L13 15V16H7V17H6V18H1V22H2V23H3V24H4L3.5 28L5 28.5V31H6.5L6 32V33H14V37H15V38H16V39H17L17.5 41L16 42L15.5 44.5L17.5 44V46H19L19.5 49L22 49.5L23 50V51L24 51.5V55.5H25H27V54.5H28V50L29 50.5V49.5H32V48.5V44H34V42.5H37.5H40.5V40.5H42V28H40V23H43V15H44L45 13.5V11.5L45.5 10.5L45 9L44.5 8.5L44 4L43 3.5V1H41Z"
+          fill="#E3E9B0"
+        />
+        <text x="22" y="25" class="country-label">Malasia</text>
+      </g>
+
+      <!-- TURQUIA -->
+      <g
+        id="39"
+        data-country="turquia"
+        transform="translate(855, 267) scale(1.6)" class="country" [class.selected]="estaSeleccionado('39')"
+      >
+        <!-- X=745, Y=310 del texto original -->
+        <path
+          stroke="black"
+          d="M68.5 38.5001L68 38.0001H67.5L67 37H66.5V36H65.5C65.1 35.6 64.6667 35.5 64.5 35.5L64 34H61.5H59.5C59.3333 33.8333 59 33.4 59 33C59 32.6 58 32.1667 57.5 32L54.5 31.5V33C53.8333 33.1667 52.2 33.5 51 33.5C50.5 33.5 49.5 32.5 49.2051 32C48.9691 31.6 48.6367 30.8333 48.5 30.5C48 30.3333 46.9 30 46.5 30C46.1 30 45 30.6667 44.5 31.0001L42 30.5H40.5C39.6667 30.8333 37.8 31.6 37 32C36.2 32.4 36.3333 32.5 36.5 32.5C36 33 34.9 34 34.5 34C34.1 34 33.3333 34.6667 33 35C33 35.1667 32.5 36 30.5 38.0001C29.5 39.0001 30 39 30 39.5001C30 40.0001 29.5 40.0001 29 40.5001L28.5 41.0001H27H26C25.6667 41.1667 24.9 41.6 24.5 42C24 42.4999 23.5 42.5 23 42.5C22.5 42.5 22.5 43 21.5 43.5C20.5 44 21 43.5 20.5 44L19.5 45C19.1667 45.1667 18.3 45.7 17.5 46.5C16.5 47.5 17 47 17 47.5C17 47.9 16 48.3333 15.5 48.5V47.5C15.5 47 15 47 14.5 45C14 44 14 44.5 13.5 44C13 43.5 12 43 11 42.5C10.2 42.1 10.3333 42.6667 10.5 43C9.71903 42.5 8.06601 41.4001 7.70164 41.0001C7.33728 40.6001 6.4154 39.8334 6 39.5001L4 38.5001L2 38.0001L1 37.5C1.16667 37.3333 1.5 36.9 1.5 36.5C1.5 36.1 2.16667 35.6667 2.5 35.5L3.5 34.5L4.5 33.5L6.5 31.0001L9.5 28.0001L12.5 27.5001L14 25.5L15.5 24.5C16 24 17.1 22.8001 17.5 22.0001C18 21.0001 18.5 20.5 18.5 20V18L20.5 17H25L27.5 15.5C27.8333 15 28.5 13.9 28.5 13.5C28.5 13 31 13 31.5 12.5C32 12 33 12 33.5 12C34 12 35 11 35.5 10.5C36 10 36 9 36 8C36 7 36 6.5 36.5 6C36.9 5.6 37 5.16667 37 5C37.6667 4.83333 39.2 4.3 40 3.5C40.4 3.1 40.1667 1.66667 40 1C40.3333 1.16667 41.1 1.5 41.5 1.5C41.9 1.5 42.6667 2.16667 43 2.5H44.5C45 2.33333 46.2 1.9 47 1.5C47.8 1.1 48.3333 1 48.5 1H51.5H55.5L57 3L59 5L60.5 6.5L61.5 7.5V9L62.5 10.5C62.6667 10.6667 63.1 11 63.5 11C63.9 11 64 11.3333 64 11.5H65L66.5 12L67.5 12.5C67.3333 12.6667 67 13.2 67 14C67 15 67.5 14.5 68.5 15C69.5 15.5 69 16 69.5 16C70 16 69.5 17 70 17.5C70.5 18 70.5 18.5 71 19.5C71.5 20.5 72 20 74.5 21.0001C75 20.5001 75.5 21.0001 76 21.0001C76.4 21.0001 77.1667 21.6667 77.5 22.0001C77.8333 22.1667 78.5 22.6001 78.5 23.0001C78.5 23.5001 78.5 23.5001 79 24.0001C79.5 24.5001 79.5 25.5001 79.5 26.0001C79.5 26.5001 80 26.5001 80.5 27.0001C81 27.5001 81 27.5001 81.5 27.5001C82 27.5001 82.5 27.5001 83 28.0001C83.5 28.5001 83.5 28.5001 84.5 29.0001C85.3 29.4001 85.8333 29.8334 86 30.0001L86.5 31.0001C86.6667 31.1667 87 31.6001 87 32.0001V33.5001C87 34.0001 86 34.0001 85.5 35.0001C85 36.0001 84.5 35.50001 84 36.0001L83 37.0001C82.5 37.5001 82.5 37.5001 82.5 39.0001C82.5 40.5001 82.5 40.0001 83 40.5001C83.4 40.9001 82.8333 41.3334 82.5 41.5001L82 42.0001L80.5 41.5001C80.1667 41.5001 79.3 41.4001 78.5 41.0001C77.5 40.5001 77.5 41.5001 77 41.5001C76.6 41.5001 75.8333 41.1667 75.5 41.0001L73.5 40.5001L72 40.0001L71 39.5001C70.8333 39.3334 70.5 38.9001 70.5 38.5001C70.5 38.1001 69.8333 38.3334 69.5 38.5001H68.5Z"
+          fill="#E3E9B0"
+        />
+        <text x="45" y="25" class="country-label">Turquía</text>
+      </g>
+
+      <!-- ISRAEL -->
+      <g
+        id="40"
+        data-country="israel"
+        transform="translate(874, 312) scale(1.6)" class="country" [class.selected]="estaSeleccionado('40')"
+      >
+        <!-- X=745, Y=260 del texto original -->
+        <path
+          stroke="black"
+          d="M53.5 6V9.5L52 9V12.5H51L49 15L48 16.5H46V18H44.5H43.5L39 23H37V24.5H35V23H33.5V26.5H32L31.5 29.5H30V31.5L28.5 33.5L26 36L22.5 40.5L19.5 39C19 39.1667 18 39.7 18 40.5C18 41.5 14.5 39.5 13.5 39C12.5 38.5 15 36.5 16 36C16.8 35.6 14.6667 34.8333 13.5 34.5L7 35.5L2.5 30L1 30.5V27L2 26L1 24.5V22.5V19.5L2 18L5 15H7V14H8V12.5H10.5H16V11H18.5V7.5L22 5V3L26 3.5V2H32V1H33.5V3H35.5V4H37V5H39V4H40.5L41.5 3L44 3.5V5H49.5V7.5L50 8L52 6H53.5Z"
+          fill="#E3E9B0"
+        />
+        <text x="25" y="25" class="country-label" transform="rotate(-60 25 25)"
+        >Israel</text
+        >
+      </g>
+    </g>
     <!--MARI-->
+
+    <g id="continent_africa" class="continent">
+      <path class="continent-bg" fill="#ffe0e0" />
+      <text x="750" y="310" class="continent-label"></text>
+
+      <!-- African Countries -->
+      <!-- SAHARA -->
+      <g
+        id="41"
+        data-country="sahara"
+        transform="translate(706, 406) scale(1.6)" class="country" [class.selected]="estaSeleccionado('41')"
+      >
+        <!-- X=495, Y=400 del texto original -->
+        <path
+          d="M37 55C36.6 55.8 36 56.5001 36 56L35.2512 56.7209C35.0846 56.7209 34.499 57.1 34.499 57.5C34.499 57.9 34 57.7209 34 57.7209C34.499 58.2209 34.4 58.8209 34 59.2209C33.5 59.7209 34 59.5 34 60C34 60.4 34.1667 61 34 61C34 61.1667 34.499 62 33.5 62C33.1668 62 32.5794 61.344 32.4886 61.221C31.8182 61.2255 30.4876 61.6187 28.499 61.2209C27.002 60.722 27 60.721 26.0061 60.224L26 60.2209C25 59.7209 24.999 60.2209 24.5 59.2209C24.001 58.2209 23.499 59.2209 23 58.2209C22.501 57.2209 23 57.221 21.5 56.2209C20 55.2209 20 55.7209 18.9993 55.2209C17.9986 54.721 18.4993 54.7209 17 52.7209L16.5 51.7209H16C15.6667 51.5542 16.4 50.2209 16 50.2209C15.5 50.2209 14.5 49.7209 14.5 48.2209C14.5 46.721 14.5 47.2209 13 45.2209C12.5 44.7209 12 45.2209 12 44.7209C12 44.2208 10.5 44.7209 10 44.7209C9.5 44.7209 8 44.2209 8 43.7209C8 43.3209 7.66667 42.2209 7.5 41.7209L6.5 39.7209L6 38.7209L4.5 37.7209L3.5 36.7209L2.0403 32.6338C1.86402 32.9965 1.72006 32.3611 1 29.7209L2.0403 32.6338C2.23124 32.2408 2.46008 30.6768 3.5 29.2209C4.5 28.2208 3.5 28.2209 3.5 27.7209C3.5 27.221 3.5 26.7209 6.5 20.7209L7 20.2209C7.33333 20.3875 8.2 20.5209 9 19.7209C9 19.221 10.5 19.2209 11 12.2209C11 10.7209 11 11.2209 12 8.22086C12.4 7.42086 12.1667 7.22086 12 7.22086H14.5C15.3 7.22086 15.1667 7.88753 15 8.22086L16 9.22086C16.1667 9.55422 16.6 10.2209 17 10.2209H18.1332C17.902 9.83996 18.6773 7.97483 18.9993 5.72095C19.4993 5.22103 19.4993 4.72086 20.9993 3.72086L21.4993 3.22086L23.2266 2.35708C23.1439 2.27312 23.2039 2.22086 23.499 2.22086L23.2266 2.35708C23.424 2.55761 24.4351 2.93895 24.999 3.22086C25.999 3.72077 25.499 3.22086 28.499 2.22086C29.499 1.22086 29.499 1.72086 29.999 1.22086C30.399 0.820861 30.499 1.05419 30.499 1.22086L30.999 2.22086L31.999 3.22086C32.399 3.62086 32.8323 3.38753 32.999 3.22086V3.72086L33.999 4.22086C34.3323 4.38753 35.699 4.72086 38.499 4.72086C38.999 4.72086 39.999 3.72086 42.499 3.72086H42.999L44.499 4.72086L47.499 6.22086C49.499 7.22086 47.999 6.22086 49.999 6.22086H52.499H53.999C54.399 6.22086 54.1656 6.88753 53.999 7.22086C54.3186 7.38068 55.6874 8.29357 56.5047 8.72102C56.6163 8.72716 56.9415 8.90316 56.9694 8.93383C57.3205 9.07882 57.7379 9.22086 57.999 9.22086C58.499 9.22086 58.999 9.72086 59.499 10.7209C59.999 11.7209 59.499 11.7209 59.499 12.2209V13.7209C59.3323 14.2209 58.999 15.3209 58.999 15.7209C58.999 16.2209 58.999 16.7209 60.999 17.7209H62.499C62.999 17.7209 63.999 18.7209 67.499 20.2209C67.999 20.7209 68.499 20.2209 70.499 20.2209C72.099 20.2209 71.6667 21.0543 71 21.2209L70.499 21.7209C70.3323 22.0542 69.699 23.0209 68.499 24.2209C67.999 24.7209 67.499 24.2209 64.999 24.7209C64.499 25.2209 63.999 26.2209 63.999 26.7209C63.999 27.2209 63.999 27.7209 63.499 28.2209C63.099 28.6209 62.3323 29.0542 61.999 29.2209H60.999C60.8323 29.3875 60.199 29.9209 58.999 30.7209C57.499 31.7209 58.499 32.2209 57.499 33.7209C56.999 34.2209 57.499 34.7209 57.499 35.2209C57.499 35.7209 56.999 35.7209 56.499 36.7209C55.999 37.7209 55.999 37.7209 52.499 40.7209C51.999 41.7209 51.5 42.5 49.5 44C49 44.5 48.7583 43.2209 46.7583 44.7209C46.0788 45.2305 46.5916 45.2237 46.7583 44.8903C47.2593 44.8903 46.9 45.7 46.5 46.5C46.1864 47.1271 45.3253 48 44.8189 48.348C45.7368 47.916 44.3659 48.6341 44 49C43.5 49.5 43 49.5 42.5 50C42.1 50.4 41.1667 51.6667 41 52H40.5C39.6667 52 39.8 51.1 39 51.5C38 52 38 52 37.5 52.5C37.5 52.8333 37.4 54.2 37 55Z"
+          fill="#FB6D17"
+          stroke="black"
+        />
+        <text x="30" y="30" class="country-label">Sahara</text>
+      </g>
+
+      <!-- ETIOPIA -->
+      <g
+        id="42"
+        data-country="etiopia"
+        transform="translate(798, 435) scale(1.6)" class="country" [class.selected]="estaSeleccionado('42')"
+      >
+        <!-- X=555, Y=450 del texto original -->
+        <path
+          d="M65 36.9999H64.5L64 37L63.5 36.5H62L60.5 36.5L58.5 36.5001C58.1 36.5001 57.3333 36.8334 57 37L54.5 37.5L53.5 37H52.5H51.5H50H47.5H46L45 37.5H44.5L44 37L43 36.5H41.5V36L40 35.5H39.5L39 36H38H37.5L37 35.5L36.5 35L35.5 34.5L31 32.5L30 32C29.5 31.6667 28.4 31 28 31H27L26 30L25 29.5L23 29H22L20.5 28.5L20 28L19 26L18.5 25L17 24.5L16.5 24L14.5 22.5V22L14 20.5L13 19.5V18L11.5 17.5L10.5 18C10 18.1667 8.9 18.5 8.5 18.5H7.5H7L6 18L4.5 17.5H3.5H2.5H2H1.5L1 17L1.5 16.5V15L2 14.5V14L2.5 13L3 12.5L3.5 12L4 11.5H4.5L5.5 11L6.5 10.5L7 10L7.5 9.5V8.5V8L8 7.5L8.5 7H9C9.5 7 9 7 9.5 6.5C9.9 6.1 10 6.33333 10 6.5H11L11.5 6H12C12.1667 5.83333 12.5 5.4 12.5 5C12.5 4.6 12.8333 4.83333 13 5V4.5H13.5L14 4L14.5 3.5C14.5 3.33333 14.6 3 15 3C15.4 3 15.1667 2.66667 15 2.5L16 2L17.5 1H18C18 1.16667 18.3 1.5 19.5 1.5H21C21.8 1.5 21.6667 1.83333 21.5 2C21.8333 2.16667 22.5 2.6 22.5 3C22.5 3.5 23.5 3 24 3C24.5 3 25 3.5 25.5 3.5C26 3.5 26 3.5 27 4C27.8 4.4 27.6667 4.16667 27.5 4C27.6667 4.16667 28.1 4.5 28.5 4.5C29 4.5 29.5 5 30 5C30.5 5 30 5.5 30.5 5.5H31C31.5 5.5 31.5 5.5 32 5C32.5 4.5 32 5 32.5 5C33 5 32.5 4.5 33 4.5H34H34.5H35H36H36.5L37 5C37.1667 5.16667 37.6 5.5 38 5.5C38.4 5.5 38.1667 5.83333 38 6C38.1667 6.16667 38.8 6.6 40 7C41.5 7.5 41 7.5 42.5 8C44 8.5 43 8.5 47.5 9.5C50.5 10 48.5 10 50 10.5C51.2 10.9 51.1667 11.3333 51 11.5C51.3333 11.8333 52.1 12.7 52.5 13.5C52.9 14.3 53.3333 14.5 53.5 14.5L56.5 15.5C58 16 57.5 15.5 59.5 16C61.5 16.5 60.5 16.5 61 16.5C61.4 16.5 62.5 17.1667 63 17.5L64 18.5C64.5 19 64.5 19.5 65 20C65.4 20.4 66.1667 20.8333 66.5 21C65.5 20.5 67.9 21.2 69.5 22C70 22.5 70.5 22.5 71 23L72 24C72.5 24.5 72 25 72 25.5V27V29.5C72 30.5 71.5 30.5 71.5 31.5C71.5 32.3 71.1667 32.5 71 32.5C70.8333 32.8333 70.4 33.6 70 34C69.5 34.5 69.5 35 69.5 35.5C69.5 36 69.5 36 69 36.5C68.5 37 69 36.9999 66 36.9999C65.6 36.5999 65.5 36.8332 65.5 36.9999H65Z"
+          fill="#FB6D17"
+          stroke="black"
+        />
+        <text x="36" y="25" class="country-label">Etiopía</text>
+      </g>
+
+      <!-- EGIPTO -->
+      <g
+        id="43"
+        data-country="egipto"
+        transform="translate(800, 400) scale(1.6)" class="country" [class.selected]="estaSeleccionado('43')"
+      >
+        <!-- X=575, Y=395 del texto original -->
+        <path
+          d="M72.5 45.5001H70L69 45L66.5 43.5001L64.5 42.0001L62 40L60 39.0001L56 37.0001L53.5 36.5L51.5 35.5L50 33.5L48.5 32.0001L46 31.5L43.5 30.5C42.5 30 40.4 29 40 29C39.6 29 39.1667 28.6667 39 28.5001C38.5 28.3334 37.4 27.9 37 27.5C36.6 27.1 35.8333 26.6667 35.5 26.5H34H31.5H29.5L28.5 27L26 26.0001L24 25H23H21V24L19 23.5H17.5L16 23C15.6667 23 14.9 23.1 14.5 23.5C14.1 23.9 13.3333 23.6667 13 23.5H12L10 23L8.5 22.5L7 22.0001L6 22L5.5 21H4L3 20.5L2 20L1 19.5L1.5 18V15V14H3.5C4 14.1667 5.1 14.5 5.5 14.5H7C7.4 14.5 8.16667 13.5 8.5 13L10 11L11.5 10.5H13.5L16 12H17.5L18.5 10L20 9H22L22.5 10.5C22.8333 10.5 23.6 10.4 24 10C24.5 9.5 25 10 26 10H27L28.5 11L29 10.5L31 9L32 8H35.5H37.5C38.3 8 39.8333 7.33333 40.5 7H42L43.5 4.5C43.1667 3.83333 42.5 2.3 42.5 1.5C42.5 0.7 43.1667 1.16667 43.5 1.5H47H49.5C49.8333 1.33333 51.2 1 54 1H56L58 2.5L60 5.5L61 8C61.5 8.16667 62.7 8.5 63.5 8.5H67.5C68.3 8.5 68.1667 9.5 68 10C68.6667 10.5 70 11.7 70 12.5C70 13.5 71 14 72 14.5C72.8 14.9 72.3333 15 72 15C72 15.3333 71.8 16.2 71 17C70.2 17.8 70.6667 18 71 18C71.3333 18.1667 72.1 18.6 72.5 19C73 19.5 73.5 20 73.5 20.5C73.5 21 74.5 21.5001 75.5 22.5C76.3 23.3 76.5 23.1666 76.5 23H78L79.5 21.5001C80 21.0001 82 21.5001 83 21.5001C83.8 21.5001 84 21.8334 84 22.0001H86C86.4 22.0001 86.8333 23.0001 87 23.5001C87.5 24.1667 88.5 25.6001 88.5 26.0001C88.5 26.4001 87.5 27.8334 87 28.5001C86.6667 28.6667 85.9 29.0001 85.5 29.0001C85 29.0001 84 31.5001 84 32.0001C84 32.5001 83 34.0001 83 34.5001C83 34.9001 82 36.3334 81.5 37.0001L79.5 39.0001L76.5 42.0001C75.7 42.8001 75.5 42.3334 75.5 42.0001L73.5 40.5001L74.5 42.0001V43.5001L72.5 45.5001Z"
+          fill="#FB6D17"
+          stroke="black"
+        />
+        <text x="45" y="20" class="country-label">Egipto</text>
+      </g>
+
+      <!-- MADAGASCAR -->
+      <g
+        id="44"
+        data-country="madagascar"
+        transform="translate(930, 470) scale(1.6)" class="country" [class.selected]="estaSeleccionado('44')"
+      >
+        <path
+          d="M22.5003 41.9999L23.5003 40.9999L27 41H28C28.5 41 28 40.5 28 40V38.5V37V36.5V36V35.5V35V34.5V34C28 33.8333 27.9 33.4 27.5 33C27 32.5 27.5 33 28 33C28.4 33 28.1667 32.6667 28 32.5H28.5L29 32V31.5V30.5V29.5C29 29 28.5 29.5 28.5 29C28.5 28.6 28.1667 29.1667 28 29.5L27 29H26.5C26.1 29 26.3333 28.6667 26.5 28.5V27V26.4999L27.5 26V25.5C27.8333 25.5 28.6 25.4 29 25L29.5 24.4999L30.5 23.5V21V18.9999V17V15V13.4999H31C31 13.4999 32 13.4999 32 13V12V10.5V9.5C32 9.1 32.3333 9 32.5 9C32.6667 8.66667 33.5 7.6 35.5 6C35.5 5.5 36 5.5 36 4.5V2.5C36 2.1 35.3333 2 35 2H34H32H31L29.5 1C29.3333 0.833333 28.8 0.5 28 0.5C27.6 0.5 27.5 0.833333 27.5 1C27.5 1.16667 27.4 1.5 27 1.5C26.5 1.5 27 2 26.5 2C26 2 26 2.5 25.5 2.5C25.1 2.5 25 2.83333 25 3L24 3.5H23.5003H22H20C20.1667 3.66667 20.2 4 19 4C17.5 4 18.5 4.5 17.5 4.5C16.5 4.5 17 5 16.5 5.5L15.5 6.5L14.5 7.5C14 8 14 8 14 8.5C14 8.9 13.6667 9 13.5 9C13.3333 9.16667 13 9.6 13 10C13 10.5 12.5 10.5 12.5 11.5C12.5 12.5 12 12 11.5 12.5C11.1 12.9 11.3333 12.3333 11.5 12C11.3333 12.1667 10.9 12.7 10.5 13.4999C10 13.9999 10.5 14 8.5 14.5C7.5 14.5 7.5 14.5 7.5 14C7.5 13.5 7 13.4999 6.5 12.9999C6.1 12.5999 6 12.8332 6 12.9999L5.5 13.4999C5.33333 13.8332 4.8 14.6999 4 15.4999C3.49968 15.4999 3.5 15.9999 3.00032 16.4999C2.60057 16.8999 2.83354 17.3332 3 17.4999V18.9999V20.4999V21.9999V22.9999C3 22.9999 3.00032 23.9999 2.5 24.4999C2.09975 24.8999 2.33323 24.9999 2.5 24.9999L2.50032 26.4999C2.50032 26.8999 2.83365 26.9999 3.00032 26.9999L3.5 27.4999L4.50032 28.4999L5 28.9999L6 29.4999V30.4999V30.9999V31.9999C6.0001 32.3332 5.70032 33.2999 4.50032 34.4999C4.10057 34.8999 4.00021 35.3332 4 35.4999C4 35.8332 3.9 36.5999 3.5 36.9999C3 37.4999 3.5 37.9999 3.00032 39.4999C3.00032 40.4999 3.00032 40.4999 2.50032 41.9999C2.10032 43.1999 2.33365 43.1666 2.50032 42.9999V43.9999C2.50032 44.3332 2.30032 45.1999 1.50032 45.9999C0.700315 46.7999 1.16698 46.9999 1.50032 46.9999V49.4999V50.4999C1.66698 50.8332 2.10032 51.5999 2.50032 51.9999C2.90032 52.3999 3.00032 52.8332 3.00032 52.9999C3.33365 52.9999 4.10032 53.0999 4.50032 53.4999C4.90032 53.8999 5.66698 54.3332 6.00032 54.4999H6.50032C7.00032 54.8332 8.00032 55.5999 8.00032 55.9999V56.9999L9.00032 57.9999L9.50031 58.4999L10.0003 57.9999L13.0003 58.4999L14.0003 56.9999C14.167 56.9999 14.6003 56.7999 15.0003 55.9999V55.4999V54.4999L16.0003 53.9999L16.5003 54.4999C16.667 54.6666 17.1003 54.9999 17.5003 54.9999H18.0003L19.0003 54.4999V52.9999L19.5003 51.9999C19.8336 51.6666 20.5003 50.8999 20.5003 50.4999C20.5003 50.0999 20.167 49.6666 20.0003 49.4999C19.8336 49.1666 19.5003 48.3999 19.5003 47.9999V46.9999L20.5003 45.9999L21.5003 44.9999L22.0003 43.9999V42.9999L22.5003 41.9999Z"
+          fill="#FB6D17"
+        />
+        <path
+          d="M27.5003 40.9999L27 41M27 41L23.5003 40.9999L22.5003 41.9999L22.0003 42.9999V43.9999L21.5003 44.9999L20.5003 45.9999L19.5003 46.9999C19.5003 47.1666 19.5003 47.5999 19.5003 47.9999C19.5003 48.3999 19.8336 49.1666 20.0003 49.4999C20.167 49.6666 20.5003 50.0999 20.5003 50.4999C20.5003 50.8999 19.8336 51.6666 19.5003 51.9999L19.0003 52.9999V54.4999L18.0003 54.9999C18.0003 54.9999 17.9003 54.9999 17.5003 54.9999C17.1003 54.9999 16.667 54.6666 16.5003 54.4999L16.0003 53.9999L15.0003 54.4999V55.4999C15.0003 55.4999 15.0003 55.5999 15.0003 55.9999C14.6003 56.7999 14.167 56.9999 14.0003 56.9999L13.0003 58.4999L10.0003 57.9999L9.50031 58.4999L9.00032 57.9999L8.00032 56.9999C8.00032 56.8332 8.00032 56.3999 8.00032 55.9999C8.00032 55.5999 7.00032 54.8332 6.50032 54.4999H6.00032C5.66698 54.3332 4.90032 53.8999 4.50032 53.4999C4.10032 53.0999 3.33365 52.9999 3.00032 52.9999C3.00032 52.8332 2.90032 52.3999 2.50032 51.9999C2.10032 51.5999 1.66698 50.8332 1.50032 50.4999C1.50032 50.6666 1.50032 50.6999 1.50032 49.4999C1.50032 48.2999 1.50032 47.3332 1.50032 46.9999C1.16698 46.9999 0.700315 46.7999 1.50032 45.9999C2.30032 45.1999 2.50032 44.3332 2.50032 43.9999V42.9999C2.33365 43.1666 2.10032 43.1999 2.50032 41.9999C3.00032 40.4999 3.00032 40.4999 3.00032 39.4999C3.5 37.9999 3 37.4999 3.5 36.9999C3.9 36.5999 4 35.8332 4 35.4999C4.00021 35.3332 4.10057 34.8999 4.50032 34.4999C5.70032 33.2999 6.00011 32.3332 6 31.9999V30.9999V30.4999V29.4999L5 28.9999L4.50032 28.4999L3.5 27.4999L3.00032 26.9999C2.83365 26.9999 2.50032 26.8999 2.50032 26.4999C2.50032 26.0999 2.50011 25.3332 2.5 24.9999C2.33323 24.9999 2.09975 24.8999 2.5 24.4999C3.00032 23.9999 3 22.9999 3 22.9999C3 22.8332 3 22.3999 3 21.9999C3 21.4999 3 20.9999 3 20.4999C3 19.9999 3 19.9999 3 18.9999C3 18.1999 3 17.6666 3 17.4999C2.83354 17.3332 2.60057 16.8999 3.00032 16.4999C3.5 15.9999 3.49968 15.4999 4 15.4999C4.8 14.6999 5.33333 13.8332 5.5 13.4999L6 12.9999C6 12.8332 6.1 12.5999 6.5 12.9999C7 13.4999 7.5 13.5 7.5 14C7.5 14.5 7.5 14.5 8.5 14.5C10.5 14 10 13.9999 10.5 13.4999C10.9 12.7 11.3333 12.1667 11.5 12C11.3333 12.3333 11.1 12.9 11.5 12.5C12 12 12.5 12.5 12.5 11.5C12.5 10.5 13 10.5 13 10C13 9.6 13.3333 9.16667 13.5 9C13.6667 9 14 8.9 14 8.5C14 8 14 8 14.5 7.5C15 7 15 7 15.5 6.5C16 6 16 6 16.5 5.5C17 5 16.5 4.5 17.5 4.5C18.5 4.5 17.5 4 19 4C20.2 4 20.1667 3.66667 20 3.5H22H23.5003H24L25 3C25 2.83333 25.1 2.5 25.5 2.5C26 2.5 26 2 26.5 2C27 2 26.5 1.5 27 1.5C27.4 1.5 27.5 1.16667 27.5 1C27.5 0.833333 27.6 0.5 28 0.5C28.8 0.5 29.3333 0.833333 29.5 1L31 2C31.5 2 31 2 32 2C33 2 33.5 2 34 2C34.4 2 34.8333 2 35 2C35.3333 2 36 2.1 36 2.5C36 3.5 36 4 36 4.5C36 5.5 35.5 5.5 35.5 6C33.5 7.6 32.6667 8.66667 32.5 9C32.3333 9 32 9.1 32 9.5C32 10 32 10 32 10.5C32 11 32 11.5 32 12C32 12.5 32 12.5001 32 13C32 13.4999 31 13.4999 31 13.4999H30.5C30.5 13.8333 30.5 14.6001 30.5 15C30.5 16.5 30.5 16.5001 30.5 17C30.5 18 30.5 17.9998 30.5 18.9999C30.5 20 30.5 20.0001 30.5 21C30.5 21.7999 30.5 23 30.5 23.5L29.5 24.4999C29.5 24.4999 29.4 24.6 29 25C28.6 25.4 27.8333 25.5 27.5 25.5V26L26.5 26.4999V27V28.5C26.3333 28.6667 26.1 29 26.5 29C26.9 29 27 29 27 29L28 29.5C28.1667 29.1667 28.5 28.6 28.5 29C28.5 29.5 29 29 29 29.5C29 30 29 30 29 30.5C29 30.9 29 31.3333 29 31.5V32L28.5 32.5H28C28.1667 32.6667 28.4 33 28 33C27.5 33 27 32.5 27.5 33C27.9 33.4 28 33.8333 28 34V34.5V35V35.5V36V36.5C28 36.9 28 37 28 37V38.5V40C28 40.5 28.5 41 28 41C27.6 41 27.1667 41 27 41Z"
+          fill="#FB6D17"
+          stroke="black"
+        />
+        <text x="20" y="30" class="country-label" transform="rotate(-70 20 30)"
+        >Madagascar</text
+        >
+      </g>
+
+      <!-- ZAIRE -->
+      <g id="45" data-country="zaire" transform="translate(760, 462) scale(1.6)" class="country" [class.selected]="estaSeleccionado('45')">
+        <!-- X=525, Y=500 del texto original -->
+        <path
+          stroke="black"
+          d="M38.5012 44L38.8954 43.8029C39.1645 43.5924 39.1509 43.2876 38 43C37 42 37.0012 42.5 36.5012 41.5C36.0012 40.5 35.5 41.5 34.5 40C34 39.5 32 39.5 31.001 38.5C30.0021 37.5 30 38.5 29.001 37.5C28.0021 36.5 28 37.5 27.001 36.5C26.0021 35.5 26.5 36 26 35.5C25.5 35 25 35.5 25 34.5V33.5V30C24.5 29.5 24.5 29.5 24 29.5C23.5 29.5 23.001 28.5 21.5 28C19.999 27.5 20.5 28.5 20 29.5C19.5 30.5 19 30.5 19 31.5C19 32.3 18.3333 32.1667 18 32C17.6667 32 16.6 31.7 15 30.5C14.5 30 14 30.5 13 30C12 29.5 12.5 29.5 12 29.5C11.5 29.5 11 29 10 28C9.00003 27 9.5 27.5 8.99997 27.5C8.49993 27.5 8 27 7.5 27H6C5.50003 27 3.99997 26.5 3.99997 27C3.99997 27.4 3.33332 27.1667 3 27C2.66667 27 1.8 26.3 1 23.5C1 23.1857 1.20583 22.2332 1.37487 21.5162C1.36134 21.4676 1.39618 21.3114 1.49997 21C1.46427 21.1428 1.42094 21.3207 1.37487 21.5162C1.42651 21.7014 2.183 20.317 2.49997 20C2.89997 19.6 3.3333 19.5 3.49997 19.5C3.66663 19.6667 3.99997 19.9 3.99997 19.5V19C3.99997 18.6667 4.19997 17.6 4.99997 16C5.49997 15 5.99997 16 6.49997 16H6.99997L8.99997 14C9.49997 13.5 9.99997 13.5 11 12.5C11.5 11.5 12 11.5 13 10.5C14 9.5 13 9 13.5 8.5L14 8H15.5H16C16.2785 7.72147 16.8596 7.2102 17.2765 7.04962C16.5731 7.12438 14.9294 7.15149 18 6C18.5 5.5 18 5 18.5 4.5C19 4 19 4 20 3.5C20.6517 3.17417 21.7904 2.16269 22.5508 1.43845C22.0537 1.47075 22.0531 1.37907 23.001 1C22.8773 1.12362 22.7239 1.27359 22.5508 1.43845C23.3649 1.38555 25.5108 1 27.001 1H29.001C30.001 1 30.001 2 31.001 2C32.001 2 32.001 2.5 33.501 2L35.7274 1.25794C35.7482 1.09523 35.9599 1 36.5012 1L35.7274 1.25794C35.6713 1.69638 37.0012 2.62479 37.0012 3.5V5C37.3345 5.33333 38.1012 6 38.5012 6C39.0012 6 39.5012 6.5 39.5012 7C39.5012 7.5 40.5012 7.5 41.0012 8C41.4012 8.4 41.8345 8.5 42.0012 8.5V9C42.3345 9.16667 43.0012 9.7 43.0012 10.5C43.0012 11.5 43.5012 11 44.0012 11.5C44.5012 12 44.0012 12 45.0012 12.5C46.0012 13 45.5012 12.5 47.5012 12.5C49.5012 12.5 48.0012 12.5 49.0012 13.5C49.4012 14.3 49.5012 14.1667 49.5012 14C49.8345 14.1667 51.0012 14.6 53.0012 15C53.8012 15.4 53.6679 15.1667 53.5012 15L55.5 16C53.0012 15 57.0012 17.1 59.0012 17.5C59.5012 18 59.5012 18 58.0012 21L57.0012 22C56.5012 22.5 56.5012 23 54.0012 27C54.0012 27.5 52.5012 29 52.0012 29.5C51.5012 30 51.0012 30 46.5012 32C45.5012 32 45.5012 32.5 44.0012 33.5C43.5012 34 43.5012 34 42.0013 36.4999L42.0012 36.5V37.5L41.0802 39.3421C40.9135 39.6754 40.5012 41.3 40.5012 42.5V43L38.8954 43.8029C38.7902 43.8852 38.6418 43.9532 38.5012 44Z"
+          fill="#FB6D17"
+        />
+        <text x="25" y="20" class="country-label">Zaire</text>
+      </g>
+
+      <!-- SUDAFRICA -->
+      <g
+        id="46"
+        data-country="sudafrica"
+        transform="translate(826, 492) scale(1.6)" class="country" [class.selected]="estaSeleccionado('46')"
+      >
+        <!-- X=585, Y=510 del texto original -->
+        <path
+          stroke="black"
+          d="M47.9999 2.5L44.4999 4L42.9999 6V8L41.9999 9H40.9999L40.4999 9.5L39.4999 10.5C38.9999 11 38.9999 11.5 38.9999 12C38.9999 12.4 39.3332 12.8333 39.4999 13L39.9999 14C39.9999 14.5 39.4999 15.5 39.4999 16C38.4999 18.5 37.9999 17 38.4999 19.5C38.8999 21.5 39.3332 22.6667 39.4999 23L40.9999 26C41.3332 26.5 41.9999 27.6 41.9999 28C41.9999 28.4 42.6665 29.8333 42.9999 30.5V32.5L42.5 34L41.9999 35H41.5V36.5C41.5 36.9 41.1666 39 40.9999 40L39.4999 41L37 41.5L35.5 43L34 44L33 45.5V47V49.3333L35.5 49.5H33V49.3333L28 49L27 47.5L26 46L24.5 44.5H23H22C21.5 44.5 21 44 20.5 43.5C20 43 20 42.5 19.5 42.5C19.1 42.5 18.3333 41.8333 18 41.5C17.8333 41.3333 17.3 41 16.5 41H13.5C12.7 41 11.8333 40.6667 11.5 40.5V40C11.5 39.8333 11.3 39.5 10.5 39.5H8.5V39C8.5 38.5 9.5 37.5 8.5 37C7.7 36.6 7.16667 36.1667 7 36C7.16667 35.6667 7.4 35 7 35C6.5 35 7 34 6 34C5 34 5 34 4.5 33.5C3.5 32 3.5 32.5 3 31.5C2.5 30.5 2.5 30 2 29.5C1.5 29 2 28.5 1.5 28C1 27.5 1.5 28.5 1 27C0.5 25.5 0 26 0 25V23.5C0 23.1 1 22.5 1 23V21.5C1 21 1.5 20.5 1.5 20C1.5 19.5 1 19.5 1.5 19C2 18.5 1.5 18.5 2 17.5C2.4 16.7 2.83333 16.1667 3 16C2.83333 15.8333 2.7 15.4 3.5 15C4.5 14.5 4.5 14 5.5 14C6.5 14 6 13 7.5 13C9 13 9 13 9.5 12.5C10 12 10.5 12 11 11.5L12 10.5L12.5 10L14 8.5L15 7L15.5 6C15.5 5.83333 15.6 5.4 16 5L17 4L17.5 3.5C17.3333 3.5 17.1 3.4 17.5 3C18 2.5 18.5 2.5 18.5 2C18.5 1.6 18.8333 1.16667 19 1V0.5C18.8333 0.333333 18.7 0 19.5 0C20.5 0 20.5 0 21 0.5H22.5C23 0.5 23 0 23.5 0.5C24 1 24 1 24.5 1H25.5H26.5C26.1667 1.16667 25.7 1.5 26.5 1.5C27.5 1.5 26.5 2 27.5 2H29.5C29.6667 1.83333 30 1.6 30 2C30 2.5 30 3 30.5 2.5C31 2 31 2 31.5 2C32 2 32 1.5 32.5 1.5H33.5H35C35.1667 1.66667 35.7 2 36.5 2H39.5C41.5 1.5 40.9999 1.5 41.9999 1.5C42.9999 1.5 43.5001 1 44 1H45H47H48L47.9999 2.5Z"
+          fill="#FB6D17"
+        />
+        <text x="25" y="25" class="country-label" transform="rotate(-45 25 25)"
+        >Sudáfrica</text
+        >
+      </g>
+    </g>
+
+    <g id="continent_oceania" class="continent">
+      <path class="continent-bg" fill="#8DCCD1" stroke="black" />
+      <text x="950" y="390" class="continent-label"></text>
+
+      <!-- Oceania Countries -->
+      <!-- SUMATRA -->
+      <g
+        id="47"
+        data-country="sumatra"
+        transform="translate(990, 400) scale(1.5)" class="country" [class.selected]="estaSeleccionado('47')"
+      >
+        <!-- X=895, Y=540 del texto original -->
+        <path
+          d="M38.2459 40.066H41.3092L34.8602 32.4884V27.8129L32.9255 20.0741L30.6683 11.6904H22.2846V4.43522H18.254L16.4805 1.37194H11.9662L6.32331 2.66174V6.53115L1.32532 9.75566V16.8496L6.32331 21.2027L11.9662 25.717H18.254V32.4884L25.1867 37.9701L30.6683 38.7762L32.9255 42.162L37.2786 43.4518L38.2459 40.066Z"
+          fill="#8DCCD1"
+          stroke="black"
+        />
+        <text x="20" y="25" class="country-label" transform="rotate(50 20 25)"
+        >Sumatra</text
+        >
+      </g>
+
+      <!-- BORNEO -->
+      <g
+        id="48"
+        data-country="borneo"
+        transform="translate(1060, 340) scale(1.5)" class="country" [class.selected]="estaSeleccionado('48')"
+      >
+        <!-- X=955, Y=540 del texto original -->
+        <path
+          d="M31.6877 48.5257H28.2415L24.4507 47.3195L18.5922 45.6826L16.8691 43.4426H9.54604V41.5472L7.39218 39.0487V33.8795L4.46293 31.2087L2.30908 27.7625L0.758301 26.2979L2.30908 23.7994L2.73986 17.5963L3.85985 16.8209L7.39218 14.4948L9.54604 13.4609V8.63629H12.8199L12.3891 6.56859L12.8199 3.38088L14.4568 0.623947H18.5922L22.9861 3.38088L26.1738 6.56859L25.4846 10.0148H20.9184V14.4948L24.4507 17.5963L25.4846 22.3348L27.0354 28.9687V37.1533H31.6877V48.5257Z"
+          fill="#8DCCD1"
+          stroke="black"
+        />
+        <text x="15" y="30" class="country-label" transform="rotate(60 15 30)"
+        >Borneo</text
+        >
+      </g>
+
+      <!-- JAVA -->
+      <g id="49" data-country="java" transform="translate(1130, 330) scale(1.5)" class="country" [class.selected]="estaSeleccionado('49')">
+        <!-- X=925, Y=580 del texto original -->
+        <path
+          d="M4.92034 49.2822L12.2447 52.6392V49.2822H15.2965L16.3647 45.62L18.6535 42.263V33.2601H23.0787L25.6727 29.7505L27.0461 24.4098L29.4875 20.1372L27.0461 16.6276L25.6727 9.45586V1.06334H21.7054L14.5336 4.26776L13.3129 7.0144L11.4818 13.118L5.98848 15.5595L3.54703 19.3743L4.92034 23.3417V29.7505L0.800385 31.7342V37.6852L3.54703 39.9741L1.86852 44.3992L4.92034 49.2822Z"
+          fill="#8DCCD1"
+          stroke="black"
+        />
+        <text x="15" y="25" class="country-label" transform="rotate(-80 15 25)"
+        >Java</text
+        >
+      </g>
+
+      <!-- AUSTRALIA -->
+      <g
+        id="50"
+        data-country="australia"
+        transform="translate(1060, 425) scale(1.5)" class="country" [class.selected]="estaSeleccionado('50')"
+      >
+        <!-- X=990, Y=625 del texto original -->
+        <path
+          d="M80.5661 12.0907V55.6891L76.3997 60.5995L73.5725 63.8731L71.0429 66.9979L68.2157 68.9323L65.0909 66.2539L61.3709 68.1883L57.0557 71.6107L54.5261 76.8187L50.2109 78.9019L46.0445 80.3899H42.7709L38.0093 77.5627L32.8013 76.8187L33.6941 73.2475L38.0093 71.6107L33.6941 68.1883L32.8013 63.8731L29.8253 61.6411V57.7723L25.8077 55.6891L22.2365 57.7723L16.4333 56.7307L15.0941 55.6891L18.6653 53.3083L13.9037 52.1179L11.9693 56.7307L8.54689 60.5995L3.04129 57.7723L0.809296 53.3083L1.85089 47.0587L3.04129 44.6779L6.3149 39.0235L10.4813 33.9643L13.9037 36.9403L16.4333 35.7499V31.2859L21.0461 26.3755L25.8077 22.9531L28.1885 25.6315L30.5693 24.1435L32.8013 20.5723L36.5213 19.5307L37.2653 15.8107L40.2413 12.0907L41.8781 8.3707H46.4909L47.6813 4.2043L51.2525 2.7163L55.1213 1.5259L55.8653 4.2043L53.3357 6.2875L51.2525 9.5611L48.7229 14.4715H55.1213L57.7997 9.5611L65.5373 8.3707V12.0907H62.4125V18.4891L65.5373 19.5307L69.8525 20.5723L72.8285 24.1435V18.4891L74.6141 15.8107L77.4413 12.0907H80.5661Z"
+          fill="#8DCCD1"
+          stroke="black"
+        />
+        <text x="50" y="50" class="country-label">Australia</text>
+      </g>
+    </g>
 
 
     <!-- DE ACA PARA ABAJO NO PEGAR NADA -->
@@ -382,8 +769,8 @@
       <line data-source="java" data-target="australia" x1="1160" y1="375" x2="1160" y2="465" class="connection" />
       <line data-source="australia" data-target="chile" x1="1175" y1="490" x2="1300" y2="500" class="connection" />
     </g>
-    <!-- Render dinámico de tropas -->
-    <ng-container *ngFor="let entry of troopEntries">
+    <!-- Render dinámico de tropas
+    <ng-container *ngFor="let pais of paises">
       <ng-container *ngIf="getTroopPosition(entry[0]) as pos">
         <g class="troop-count-container">
           <circle
@@ -403,6 +790,7 @@
           </text>
         </g>
       </ng-container>
-    </ng-container>
+    </ng-container>-->
   </svg>
+</div>
 </div>

@@ -1,0 +1,60 @@
+
+<aside class="sidebar-overlay">
+  @if (phase === 'PAISES') {
+    <div class="territory-panel">
+      <div class="territory-header">
+        Tus {{ paisesList.length }} países son:
+      </div>
+      <ul class="territory-list">
+        @for (pais of paisesList; track pais) {
+          <li class="territory-item" (click)="onCountryClick(pais)">
+            <span class="territory-name">{{ pais.nombre }}</span>
+            <span class="territory-count">{{ pais.ejercitos }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+    <div class="ok-container">
+      <button class="menu-btn cerrar"
+              (click)="onTerritoryOk()">
+        OK
+      </button>
+    </div>
+  }
+
+  @else if (phase === 'EJERCITOS') {
+    <div class="territory-panel">
+      <div class="territory-header">
+        Colocar Ejércitos (restan {{ ejercitosRestantes }})
+      </div>
+      <ul class="territory-list">
+        @for (pais of paisesList; track pais) {
+          <li class="territory-item" (click)="onCountryClick(pais)">
+            <span class="territory-name">{{ pais.nombre }}</span>
+            <span class="territory-count">{{ pais.ejercitos }}</span>
+          </li>
+        }
+      </ul>
+      <div class="remaining-box">{{ ejercitosRestantes }}</div>
+      <div class="ok-container">
+        <button class="menu-btn cerrar" (click)="onTerritoryOk()">OK</button>
+      </div>
+    </div>
+  }
+
+  @if (phase !== 'PAISES' && phase !== 'EJERCITOS') {
+    <div class="actions-group">
+    <button class="menu-btn cerrar" (click)="onIncorporate()">Incorporar Ejército</button>
+    <button class="menu-btn cerrar" (click)="onAttack()">Atacar</button>
+    <button class="menu-btn cerrar" (click)="onRegroup()">Reagrupar</button>
+    <button class="menu-btn cerrar" (click)="onDefensiveTrade()">Canje Defensivo</button>
+    <button class="menu-btn cerrar" (click)="onRequestCard()">Solicitar Tarjeta</button>
+    </div>
+    <div class="end-turn">
+    <button class="menu-btn cerrar" (click)="onFinishTurn()">Finalizar mi turno</button>
+    </div>
+  }
+  @else {
+    <!-- todo aqui se puede agregar otro sidebar si hace falta -->
+  }
+</aside>

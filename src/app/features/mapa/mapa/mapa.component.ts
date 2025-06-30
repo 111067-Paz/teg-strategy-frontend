@@ -1,4 +1,12 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import {Component, ElementRef, inject, OnInit, ViewChild} from '@angular/core';
+import {PaisDto} from '../../../core/models/PaisDto';
+import {PaisService} from '../../../core/services/pais.service';
+import {AuthService} from '../../../core/services/auth.service';
+import {PartidaDto} from '../../../core/models/Partida';
+import {PartidaService} from '../../../core/services/partida.service';
+import {PaisPartidaDto} from '../../../core/models/PaisJugadorDto';
+import {JugadorPartidaDto} from '../../../core/models/JugadorDto';
+import {Router, RouterLink, RouterModule} from '@angular/router';
 
 @Component({
   selector: 'app-mapa',
@@ -6,56 +14,105 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
   styleUrls: ['./mapa.component.css']
 })
 export class MapaComponent implements OnInit {
-  selectedCountry: string | null = null;
-  selectCountry(country: string) {
-    this.selectedCountry = country;
-  }
-  troopCounts: Record<string, number> = {
-    argentina: 5,
-    brasil: 2,
-    canada: 0,
-    china: 3
-    // ...agregá según tu juego
-  };
+  jugadores: JugadorPartidaDto[] = [];
+  paises: PaisPartidaDto[] = [];
+  paisSeleccionado: PaisPartidaDto | null = null;
+  paisSeleccionadoId: string | null = null;
+  partidaService = inject(PartidaService);
+  errorMessage: string | null = null;
+  authService = inject(AuthService);
+  partidaId: number | undefined;
+  usuarioId: number | null;
+  router: Router = inject(Router);
 
   @ViewChild('mapSvg', { static: true }) mapRef!: ElementRef<SVGSVGElement>;
 
+  constructor() {
+    this.partidaId = this.authService.getCurrentPartida()?.id;
+    this.usuarioId = this.authService.getUserId();
+  }
+
   ngOnInit(): void {
-    const countries = this.mapRef.nativeElement.querySelectorAll('.country');
+    if (!this.partidaId || !this.usuarioId) {
+      this.router.navigate(['/menu_principal']);
+      alert("No hay partidas en curso");
+      return;
+    }
+    this.listarPaises();
+  }
 
-    countries.forEach(country => {
-      country.addEventListener('click', (e: Event) => {
-        e.preventDefault();
-        const id = country.getAttribute('id') || '';
-        this.onCountrySelect(id);
-      });
+  listarPaises(): void {
+    this.partidaService.obtenerPartidaPorId(this.partidaId!).subscribe({
+      next: response => {
+        this.jugadores = response.jugadores;
+        this.obtenerPaises(this.jugadores);
+        this.setupSvgClickListeners();
+      },
+      error: err => {
+        console.log(err);
+        this.errorMessage = "Ocurrio un error al obtener los paises";
+      }
+    })
+  }
+  obtenerPaises(jugadores: JugadorPartidaDto[]): void {
+    this.paises = [];
 
-      country.addEventListener('contextmenu', (e: Event) => {
-        e.preventDefault();
-        const id = country.getAttribute('id') || '';
-        this.onCountryRightClick(id);
+    jugadores.forEach(jugador => {
+      jugador.paises.forEach(paisJugador => {
+        const paisPartida: PaisPartidaDto = {
+          pais: paisJugador,
+          idJugador: jugador.idJugador
+        };
+        this.paises.push(paisPartida);
       });
     });
   }
-
-  onCountrySelect(id: string): void {
-    this.selectedCountry = id;
+  // Metodo para adjuntar los listeners de clic a los elementos SVG de los países
+  private setupSvgClickListeners(): void {
+    if (!this.mapRef || !this.mapRef.nativeElement) {
+      console.warn('SVG del mapa no disponible para configurar listeners.');
+      return;
+    }
+    const countryElements = this.mapRef.nativeElement.querySelectorAll('.country');
+    countryElements.forEach(countryEl => {
+      // Remover el listener anterior para evitar duplicados si se llama varias veces (ej. en hot-reload)
+      countryEl.removeEventListener('click', this.handleCountryClick);
+      // Adjuntar el listener de clic. Usamos .bind(this) para mantener el contexto del componente.
+      countryEl.addEventListener('click', this.handleCountryClick.bind(this));
+    });
   }
 
-  onCountryRightClick(id: string): boolean {
-    alert(`Right-clicked on ${id}`);
-    return false;
+  // Manejador de evento para el clic en un país SVG
+  private handleCountryClick(event: Event): void {
+    const target = event.currentTarget as SVGElement;
+    const countryIdStr = target.getAttribute('id');
+
+    if (countryIdStr) {
+      const countryId = parseInt(countryIdStr, 10); // Convertir ID de string a número
+      this.seleccionarPais(countryId);
+    }
   }
 
-  getTroopPosition(countryId: string): { x: number; y: number } | null {
-    const el = this.mapRef.nativeElement.querySelector(`#${countryId}`) as SVGGraphicsElement;
-    if (!el) return null;
-
-    const bbox = el.getBBox();
-    return { x: bbox.x + bbox.width / 2, y: bbox.y + bbox.height / 2 };
+  /**
+   * Selecciona un país, haciendo una llamada al servicio para obtener su DTO completo.
+   * @param id El ID numérico del país.
+   */
+  seleccionarPais(id: number): void {
+    if (this.paisSeleccionado?.pais.id === id) {
+      this.paisSeleccionado = null;
+      this.paisSeleccionadoId = null; // Para actualizar el estilo del SVG
+      console.log('País deseleccionado.');
+      return;
+    }
+    const paisEncontrado = this.paises.find((pais) => pais.pais.id === id)!;
+    if (paisEncontrado) {
+      this.paisSeleccionado = paisEncontrado;
+      this.paisSeleccionadoId = id.toString();
+    }
+    console.log(paisEncontrado);
   }
 
-  get troopEntries(): [string, number][] {
-    return Object.entries(this.troopCounts).filter(([_, count]) => count > 0);
+  estaSeleccionado(paisId: string): boolean {
+    return this.paisSeleccionadoId === paisId;
   }
 }

@@ -1,0 +1,69 @@
+<div class="menu-bg">
+  <div class="menu-overlay">
+    <div class="menu-header">
+      <div class="menu-title">TEG ONLINE</div>
+      <img src="/assets/images/soldado.png" class="menu-avatar" alt="Avatar">
+    </div>
+    <div class="menu-sep"></div>
+    <div class="menu-content">
+      <div class="menu-actions">
+        <button class="menu-btn reglas" routerLink="/reglas">
+          <img src="/assets/images/reglas-icon.png" alt="" class="btn-icon" />
+          REGLAS DEL JUEGO
+        </button>
+        <button class="menu-btn crear" routerLink="/crear_partida">
+          <img src="/assets/images/crear-icon.png" alt="" class="btn-icon" />
+          CREAR PARTIDA
+        </button>
+        <button class="menu-btn unirse" routerLink="/unirse_partida">
+          <img src="/assets/images/unirse-icon.png" alt="" class="btn-icon" />
+          UNIRME A PARTIDA
+        </button>
+        <button class="menu-btn cerrar" (click)="logout()">
+          <img src="/assets/images/salir-icon.png" alt="" class="btn-icon" />
+          CERRAR SESIÓN
+        </button>
+      </div>
+      <div class="menu-historial">
+        <div class="historial-title">HISTORIAL DE PARTIDAS</div>
+        <div class="table-wrapper">
+        <table>
+          <thead>
+          <tr>
+            <th>Nombre</th><th>|</th>
+            <th>Creada por</th><th>|</th>
+            <th>Iniciada</th><th>|</th>
+            <th>Estado</th>
+          </tr>
+          </thead>
+          <tbody>
+            @if (partidas.length > 0) {
+              @for ( partida of partidas; track partida.id) {
+                <tr>
+                  <td>{{ partida.nombre }}</td>
+                  <td>|</td>
+                  <td>{{ partida.usuarioCreador.nickName }}</td>
+                  <td>|</td>
+                  <td>{{ formatFecha(partida.fechaCreada) }}</td>
+                  <td>|</td>
+                  <td>
+              <span
+                [class.finalizada]="partida.estado === 'FINALIZADA'"
+                [class.retoma]    ="partida.estado === 'EN_CURSO'">
+                {{ partida.estado }}
+              </span>
+                  </td>
+                </tr>
+              }
+            } @else {
+              <tr><td colspan="7">No hay partidas para mostrar</td></tr>
+            }
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</div>

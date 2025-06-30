@@ -1,0 +1,164 @@
+.sidebar-container {
+  border: 6px solid #6e0000;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  background-color: #f4e4bc;
+  position: relative;
+  max-height: 300px;
+  width: 100%;
+}
+
+.sidebar-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 100px rgba(139, 69, 19, 0.1);
+  z-index: 1;
+}
+
+.sidebar-overlay {
+  background: #bf8c53;
+  border-radius: 28px;
+  padding: 1rem;
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-title {
+  color: #19130a;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.actions-group {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.end-turn {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  padding-top: 2rem;
+}
+
+.territory-panel {
+  background: #6e0000;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0.75rem;
+}
+
+.territory-header {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+/* Hacemos que la lista crezca y tenga scroll */
+.territory-list-container {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.territory-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* cada fila */
+.territory-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  &:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .territory-item:last-child {
+    border-bottom: none;
+  }
+
+  /* deshabilitar clics: */
+  &.disabled {
+    cursor: default;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+
+/* nombre del país */
+.territory-name {
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+/* recuadro con la cantidad */
+.territory-count {
+  background: #f4e4bc;
+  color: #6e0000;
+  font-weight: bold;
+  border-radius: 4px;
+  width: 1.4rem;
+  height: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.ok-container {
+  margin-top: 0.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.ok-btn {
+  margin-top: auto;
+  align-self: center;
+  padding: 0.5rem 2rem;
+}
+
+.remaining-box {
+  background: #f4e4bc;
+  color: #6e0000;
+  font-size: 1.25rem;
+  font-weight: bold;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.75rem auto;
+}

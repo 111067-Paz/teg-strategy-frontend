@@ -1,0 +1,27 @@
+.partida-bg {
+  min-height: 100vh;
+  min-width: 100vw;
+  background: linear-gradient(90deg, #f5f5f0, #d8f8be);
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+}
+
+.partida-container {
+  display: flex;
+}
+
+app-partida-sidebar {
+  flex: 0 0 320px;
+  padding: 10px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+app-mapa {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-left: 0px;
+}
