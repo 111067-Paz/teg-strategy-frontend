@@ -4,6 +4,7 @@ import {PartidaService} from '../../../core/services/partida.service';
 import {Router} from '@angular/router';
 import {AuthService} from '../../../core/services/auth.service';
 import {PartidaDto} from '../../../core/models/Partida';
+import {PartidaResponseDto} from '../../../core/models/PartidaDtos';
 
 interface PlayerDto {
   id: number;
@@ -17,7 +18,7 @@ interface PlayerDto {
   styleUrl: './lobby.component.css'
 })
 export class LobbyComponent implements OnInit, OnDestroy {
-  partida: PartidaDto | null = null;
+  partida: PartidaResponseDto | null = null;
   players: PlayerDto[] = [];
   token: string = '';
   copyMsg = '';
@@ -52,7 +53,7 @@ export class LobbyComponent implements OnInit, OnDestroy {
 
     console.log(partidaGuardada);
     this.partidaService.obtenerPartidaPorId(partidaGuardada.id).subscribe({
-      next: (data: PartidaDto) => {
+      next: (data: PartidaResponseDto) => {
         this.partida = data;
         this.token = data.token;
 

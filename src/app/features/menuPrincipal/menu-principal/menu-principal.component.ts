@@ -6,6 +6,7 @@ import { DatePipe }               from '@angular/common';
 import { PartidaService }         from '../../../core/services/partida.service';
 import {of} from 'rxjs';
 import {PartidaDto} from '../../../core/models/Partida';
+import {PartidaResponseDto} from '../../../core/models/PartidaDtos';
 
 @Component({
   selector: 'app-menu-principal',
@@ -16,7 +17,7 @@ import {PartidaDto} from '../../../core/models/Partida';
   styleUrls: ['./menu-principal.component.css']
 })
 export class MenuPrincipalComponent implements OnInit {
-  partidas: PartidaDto[] = [];
+  partidas: PartidaResponseDto[] = [];
 
   constructor(
     private router: Router,
