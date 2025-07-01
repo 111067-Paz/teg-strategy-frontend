@@ -16,6 +16,10 @@ export class PartidaService {
 
   currentPlayer$ = new BehaviorSubject<string>('Jugador 1');
 
+  jugarTurno(idPartida: number): Observable<PartidaDto> {
+    return this.http.post<PartidaDto>(`${this.apiUrl}/${idPartida}/jugar-turno`, {});
+  }
+
   getPartida(id: number): Observable<PartidaDto> {
     return this.http.get<PartidaDto>(`${this.apiUrl}/${id}`);
   }
