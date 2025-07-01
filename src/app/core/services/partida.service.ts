@@ -10,7 +10,7 @@ import {EstadoDto} from '../models/Estado';
   providedIn: 'root'
 })
 export class PartidaService {
-  private apiUrl = 'http://localhost:8080/partida';
+  private apiUrl = 'https://retired-requesting-maldives-truly.trycloudflare.com/partida';
 
   private http = inject(HttpClient)
 

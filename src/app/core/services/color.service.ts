@@ -7,7 +7,7 @@ import {ColorDto} from '../models/Color';
   providedIn: "root"
 })
 export class ColorService {
-  private readonly API = 'http://localhost:8080/color';
+  private readonly API = 'https://retired-requesting-maldives-truly.trycloudflare.com/color';
   private http = inject(HttpClient);
 
   buscarPorId(id: number): Observable<ColorDto>{
