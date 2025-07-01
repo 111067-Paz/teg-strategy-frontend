@@ -8,7 +8,7 @@ import {PaisResumenDto} from '../models/PaisResumenDto';
 @Injectable({ providedIn: 'root' })
 export class PaisService {
 
-  private readonly API = 'http://localhost:8080/pais';
+  private readonly API = 'https://retired-requesting-maldives-truly.trycloudflare.com/pais';
 
   private http = inject(HttpClient);
 
