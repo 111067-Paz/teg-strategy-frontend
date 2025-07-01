@@ -9,7 +9,7 @@ export interface PartidaDto {
   estado: EstadoPartida;
   token: string;
   vueltas: number;
-  turnoActual: string;
+  turnoActual: JugadorPartidaDto;
   usuarioCreador: UsuarioResponseDto;
   fechaCreada: number[];
   fechaActualizada: number[];

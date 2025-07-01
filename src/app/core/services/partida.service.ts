@@ -10,11 +10,15 @@ import {EstadoDto} from '../models/Estado';
   providedIn: 'root'
 })
 export class PartidaService {
-  private apiUrl = 'https://retired-requesting-maldives-truly.trycloudflare.com/partida';
+  private apiUrl = ' https://anne-bacteria-march-kai.trycloudflare.com/partida';
 
   private http = inject(HttpClient)
 
   currentPlayer$ = new BehaviorSubject<string>('Jugador 1');
+
+  jugarTurno(idPartida: number): Observable<PartidaDto> {
+    return this.http.post<PartidaDto>(`${this.apiUrl}/${idPartida}/jugar-turno`, {});
+  }
 
   getPartida(id: number): Observable<PartidaDto> {
     return this.http.get<PartidaDto>(`${this.apiUrl}/${id}`);

@@ -11,7 +11,7 @@
   ></app-partida-header>
   <!--                      (objectiveRequested)="onSecretClose()"-->
 
-  @if (phase === 'OBJETIVO') {
+  @if (showObjetivo) {
     <app-ver-objetivo
       [visible]="showObjetivo"
       [objetivo]="objetivoTexto"

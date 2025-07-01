@@ -22,6 +22,32 @@ import {PaisResumenDto} from '../../../core/models/PaisResumenDto';
 
 type Phase = 'OBJETIVO' | 'PAISES' | 'EJERCITOS' | 'ACCIONES';
 
+export enum EstadoPartida {
+  CREADA = 'CREADA',
+  INICIADA = 'INICIADA',
+  PRIMERA_RONDA = 'PRIMERA_RONDA',
+  SEGUNDA_RONDA = 'SEGUNDA_RONDA',
+  INICIO_HOSTILIDADES = 'INICIO_HOSTILIDADES',
+  EN_CURSO = 'EN_CURSO'
+}
+export function avanzarEstado(estadoActual: "CREADA" | "INICIADA" | "PRIMERA_RONDA" | "SEGUNDA_RONDA" | "INICIO_HOSTILIDADES" | "EN_CURSO" | "PAUSADA" | "FINALIZADA"): EstadoPartida {
+  switch (estadoActual) {
+    case EstadoPartida.CREADA:
+      return EstadoPartida.INICIADA;
+    case EstadoPartida.INICIADA:
+      return EstadoPartida.PRIMERA_RONDA;
+    case EstadoPartida.PRIMERA_RONDA:
+      return EstadoPartida.SEGUNDA_RONDA;
+    case EstadoPartida.SEGUNDA_RONDA:
+      return EstadoPartida.INICIO_HOSTILIDADES;
+    case EstadoPartida.INICIO_HOSTILIDADES:
+      return EstadoPartida.EN_CURSO;
+    case EstadoPartida.EN_CURSO:
+      return EstadoPartida.INICIO_HOSTILIDADES;
+    default:
+      throw new Error(`No se puede avanzar desde el estado: ${estadoActual}`);
+  }
+}
 @Component({
   selector: 'app-partida-layout',
   imports: [
@@ -39,7 +65,7 @@ type Phase = 'OBJETIVO' | 'PAISES' | 'EJERCITOS' | 'ACCIONES';
 export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
   // --- estado UI ---
-  phase: Phase = 'ACCIONES';
+  phase: Phase = 'OBJETIVO';
   paisesList: PaisJugadorDto[] = [];
   // bandera para controlar boton pausa y reanudar
   paused = false;
@@ -138,13 +164,6 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
       case 'CREADA':
       case 'INICIADA':
         return 'OBJETIVO';
-      case 'PRIMERA_RONDA':
-      case 'SEGUNDA_RONDA':
-      case 'INICIO_HOSTILIDADES':
-        return 'PAISES';
-      case 'EN_CURSO':
-      case 'PAUSADA':
-        return 'ACCIONES';
       default:
         return 'ACCIONES';
     }
@@ -182,8 +201,8 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
   onSecretClose(): void {
     this.showObjetivo = false;
-    this.phase = 'ACCIONES';
     this.manualMode = false;
+    this.phase = 'ACCIONES';
   }
 
   onTerritoryOk(): void {
@@ -200,30 +219,30 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   onFinishTurn() {
-    const jugadorId= this.currentPlayerId!;
-    const partidaId = this.partidaId!;
-
-    this.gamer.finalizarYJugarTurnos(jugadorId, partidaId).subscribe({
-      next: (partida) => {
-        console.log("PARTIDA"+partida);
-
-        // Manejar la respuesta, refrescar UI, etc.
-      },
-      error: (err) => {
-        // Manejar error
-        console.log("Error aca",err);
-      }
-    });
-
-    // this.jugadorService.finalizarTurno(this.currentPlayerId!)
-    //   .subscribe({
-    //     next: () => {
-    //       this.phase = 'OBJETIVO';
-    //       // o navegar, recargar, etc.
-    //     },
-    //     error: () => alert('Error al finalizar turno.')
-    //   });
+    this.jugadorService.finalizarTurno(this.partidaId!)
+      .subscribe({
+        next: (RES) => {
+          let partida = this.authService.getCurrentPartida()!;
+          let jugadores = partida.jugadores;
+          let turnoActual = partida.turnoActual;
+          const indexActual = jugadores.findIndex(j => j.idJugador === turnoActual.idJugador);
+          const indexSiguiente = (indexActual + 1) % jugadores.length;
+          if (partida.estado === EstadoPartida.INICIADA) {
+            partida.estado = avanzarEstado(partida.estado);
+            partida.jugadores.forEach(jugador => {
+              jugador.ejercitosAAgregar = (jugador.ejercitosAAgregar || 0) + 5;
+            });
+          }
+          if (partida.estado === EstadoPartida.PRIMERA_RONDA) {
+            partida.estado = avanzarEstado(partida.estado);
+          }
+          partida.turnoActual = jugadores[indexSiguiente];
+          this.authService.setCurrentPartida(partida);
+        },
+        error: () => alert('Error al finalizar turno.')
+      });
   }
+
 
   handleCountryClick(pais: PaisJugadorDto) {
     if (this.phase !== 'EJERCITOS' || this.ejercitosRestantes <= 0) return;

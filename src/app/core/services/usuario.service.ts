@@ -6,7 +6,7 @@ import {Observable} from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class UsuarioService {
 
-  private readonly API = 'https://retired-requesting-maldives-truly.trycloudflare.com/usuarios';
+  private readonly API = ' https://anne-bacteria-march-kai.trycloudflare.com/usuarios';
 
   private http = inject(HttpClient);
 
