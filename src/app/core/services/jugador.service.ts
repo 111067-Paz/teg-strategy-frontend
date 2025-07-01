@@ -9,7 +9,7 @@ import {TarjetaPaisDto} from '../models/TarjetaPaisDto';
 })
 export class JugadorService {
 
-  private readonly API = 'https://anne-bacteria-march-kai.trycloudflare.com/jugador';
+  private readonly API = 'http://localhost:8080/jugador';
 
   private http = inject(HttpClient);
 
