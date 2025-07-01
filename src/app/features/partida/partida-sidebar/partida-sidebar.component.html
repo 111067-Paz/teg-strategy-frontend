@@ -7,7 +7,7 @@
       </div>
       <ul class="territory-list">
         @for (pais of paisesList; track pais) {
-          <li class="territory-item" (click)="onCountryClick(pais)">
+          <li class="territory-item">
             <span class="territory-name">{{ pais.nombre }}</span>
             <span class="territory-count">{{ pais.ejercitos }}</span>
           </li>

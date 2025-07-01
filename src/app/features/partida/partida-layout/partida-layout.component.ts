@@ -39,7 +39,7 @@ type Phase = 'OBJETIVO' | 'PAISES' | 'EJERCITOS' | 'ACCIONES';
 export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
   // --- estado UI ---
-  phase: Phase = 'ACCIONES';
+  phase: Phase = 'OBJETIVO';
   paisesList: PaisJugadorDto[] = [];
   // bandera para controlar boton pausa y reanudar
   paused = false;
@@ -138,13 +138,6 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
       case 'CREADA':
       case 'INICIADA':
         return 'OBJETIVO';
-      case 'PRIMERA_RONDA':
-      case 'SEGUNDA_RONDA':
-      case 'INICIO_HOSTILIDADES':
-        return 'PAISES';
-      case 'EN_CURSO':
-      case 'PAUSADA':
-        return 'ACCIONES';
       default:
         return 'ACCIONES';
     }
@@ -182,8 +175,8 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
   onSecretClose(): void {
     this.showObjetivo = false;
-    this.phase = 'ACCIONES';
     this.manualMode = false;
+    this.phase = 'ACCIONES';
   }
 
   onTerritoryOk(): void {
