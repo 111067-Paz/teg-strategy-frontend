@@ -57,6 +57,9 @@ export class PartidaService {
   cambiarTurno(id: number): Observable<PartidaDto> {
     return this.http.post<PartidaDto>(`${this.apiUrl}/${id}/cambiar-turno`, null);
   }
+  jugarTurno(id: number): Observable<PartidaDto> {
+    return this.http.post<PartidaDto>(`${this.apiUrl}/${id}/jugar-turno`, null);
+  }
 
   finalizarPartida(id: number, idUser: number): Observable<PartidaDto> {
     const params = new HttpParams()

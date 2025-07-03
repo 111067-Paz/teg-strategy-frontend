@@ -246,7 +246,8 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.partidaService.obtenerPartidaPorId(partida.id).pipe(
       switchMap((parti: PartidaDto) =>
         this.jugadorService.finalizarTurno(parti.turnoActual.id).pipe(
-          switchMap(() => this.partidaService.cambiarTurno(parti.id))
+          switchMap(() => this.partidaService.jugarTurno(parti.id)),
+          switchMap(() => this.partidaService.obtenerPartidaPorId(parti.id))
         )
       )
     ).subscribe({
