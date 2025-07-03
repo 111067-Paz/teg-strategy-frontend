@@ -1,7 +1,9 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Component, EventEmitter, inject, Input, Output} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {PaisJugadorDto} from '../../../core/models/PaisJugadorDto';
 import {AttackData} from '../attack-modal/attack-modal.component';
+import {PaisService} from '../../../core/services/pais.service';
+import {AuthService} from '../../../core/services/auth.service';
 
 export interface ReagruparData {
   paisOrigen: number;
@@ -24,10 +26,22 @@ export class ModoReagruparComponent {
   @Output() close = new EventEmitter<void>();
   @Output() confirmacion = new EventEmitter<ReagruparData>();
 
-  // Datos del formulario
   selectedPaisOrigen: number | null = null;
   selectedPaisDestino: number | null = null;
   ejercitos = 0;
+
+  paisService = inject(PaisService);
+  authService = inject(AuthService);
+
+  idPartida: number | null = null;
+  idJugador: number | null = null;
+  paisesDestino: PaisJugadorDto[] = [];
+  paisOrigenSeleccionado: PaisJugadorDto | null = null;
+  constructor() {
+    this.idPartida = this.authService.getCurrentPartida()!.id;
+    this.idJugador = this.authService.getJugadorId();
+  }
+
 
   onClosed() {
     this.close.emit();
@@ -58,8 +72,23 @@ export class ModoReagruparComponent {
     this.selectedPaisDestino = null;
     this.ejercitos = 1;
   }
+  onPaisOrigenChange() {
+    if (this.selectedPaisOrigen !== null) {
+      this.paisService.buscarLimitrofesPropios(this.selectedPaisOrigen).subscribe({
+        next: (res) => {
+          this.paisesDestino = res;
+          this.selectedPaisDestino = null;
+        },
+        error: () => {
+          this.paisesDestino = [];
+          this.selectedPaisDestino = null;
+        }
+      });
+    }
 
-  // Prevenir que el click en el contenido cierre el modal
+    this.paisOrigenSeleccionado.emit(this.selectedPaisOrigen ?? -1);
+  }
+
   onContentClick(event: Event) {
     event.stopPropagation();
   }
