@@ -6,6 +6,7 @@ import {AuthService} from '../../../core/services/auth.service';
 import {PartidaDto} from '../../../core/models/Partida';
 import {switchMap} from 'rxjs';
 import {JugadorService} from '../../../core/services/jugador.service';
+import Swal from 'sweetalert2';
 
 interface PlayerDto {
   id: number;
@@ -48,7 +49,18 @@ export class LobbyComponent implements OnInit, OnDestroy {
   loadPartida() {
     const partidaGuardada = this.authService.getCurrentPartida();
     if (!partidaGuardada) {
-      alert("No hay partida en curso");
+      //alert("No hay partida en curso");
+      Swal.fire({
+        title: 'No hay partida en curso',
+        //text: err,
+        icon: 'warning',
+        confirmButtonText: 'Aceptar',
+        customClass: {
+          popup: 'custom-modal-swal',
+          title: 'custom-modal-title-swal',
+          confirmButton: 'custom-modal-btn-swal'
+        }
+      });
       this.router.navigate(['/menu_principal']);
       return;
     }
@@ -76,7 +88,18 @@ export class LobbyComponent implements OnInit, OnDestroy {
         }
       },
       error: () => {
-        alert("No se pudo obtener la partida");
+        //alert("No se pudo obtener la partida");
+        Swal.fire({
+          title: 'No se pudo obtener la partida',
+          //text: err,
+          icon: 'warning',
+          confirmButtonText: 'Aceptar',
+          customClass: {
+            popup: 'custom-modal-swal',
+            title: 'custom-modal-title-swal',
+            confirmButton: 'custom-modal-btn-swal'
+          }
+        });
         this.router.navigate(['/menu_principal']);
       }
     });
@@ -117,7 +140,18 @@ export class LobbyComponent implements OnInit, OnDestroy {
               this.router.navigate(['/partida_layout']);
             },
             error: (err) => {
-              alert('Error al ejecutar turno del bot: ' + err);
+              //alert('Error al ejecutar turno del bot: ' + err);
+              Swal.fire({
+                title: 'Error al ejecutar turno del bot',
+                //text: err,
+                icon: 'warning',
+                confirmButtonText: 'Aceptar',
+                customClass: {
+                  popup: 'custom-modal-swal',
+                  title: 'custom-modal-title-swal',
+                  confirmButton: 'custom-modal-btn-swal'
+                }
+              });
               this.router.navigate(['/partida_layout']);
             }
           });
@@ -126,7 +160,18 @@ export class LobbyComponent implements OnInit, OnDestroy {
         }
       },
       error: (err) => {
-        alert('No se pudo iniciar la partida: '+err);
+        //alert('No se pudo iniciar la partida: '+err);
+        Swal.fire({
+          title: 'No se pudo iniciar la partida',
+          //text: err,
+          icon: 'warning',
+          confirmButtonText: 'Aceptar',
+          customClass: {
+            popup: 'custom-modal-swal',
+            title: 'custom-modal-title-swal',
+            confirmButton: 'custom-modal-btn-swal'
+          }
+        });
       }
     });
   }

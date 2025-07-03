@@ -5,6 +5,7 @@ import {PartidaService} from '../../../core/services/partida.service';
 import {CommonModule} from '@angular/common';
 import {AuthService} from '../../../core/services/auth.service';
 import {PartidaDto} from '../../../core/models/Partida';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-unirse-partida',
@@ -24,14 +25,26 @@ export class UnirsePartidaComponent {
     this.router.navigate(['/menu_principal'])
   }
   unirse(form: NgForm) {
-    if (form.invalid) {
-      alert("Ingrese el token de la partida para continuar.");
-      return;
+     if (form.invalid) {
+     //  alert("Ingrese el token de la partida para continuar.");
+       return;
     }
 
     const userId = this.authService.getUserId();
     if (!userId) {
-      this.errorMsg = 'No estás logueado.';
+      //this.errorMsg = 'No estás logueado.';
+      Swal.fire({
+        title: 'No estás logueado',
+        //text: err,
+        icon: 'warning',
+        confirmButtonText: 'Aceptar',
+        customClass: {
+          popup: 'custom-modal-swal',
+          title: 'custom-modal-title-swal',
+          confirmButton: 'custom-modal-btn-swal'
+        }
+      });
+      this.router.navigate(['/login']);
       return;
     }
 
@@ -41,8 +54,21 @@ export class UnirsePartidaComponent {
         this.authService.setJugadorId(partida.jugadores.at(partida.jugadores.length -1)!.id)
         this.router.navigate(['/lobby']);
       },
-      error: () => {
-        alert("La partida no se encuentra ")
+      // error: () => {
+      //   alert("La partida no se encuentra ")
+      // }
+      error: err => {
+        Swal.fire({
+          title: 'No se encuentra la partida, verifica el Token',
+          //text: err,
+          icon: 'warning',
+          confirmButtonText: 'Aceptar',
+          customClass: {
+            popup: 'custom-modal-swal',
+            title: 'custom-modal-title-swal',
+            confirmButton: 'custom-modal-btn-swal'
+          }
+        });
       }
     });
   }

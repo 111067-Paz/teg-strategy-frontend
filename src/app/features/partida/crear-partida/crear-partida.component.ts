@@ -6,6 +6,7 @@ import {CommonModule} from '@angular/common';
 import {CrearPartidaDto} from '../../../core/models/PartidaDtos';
 import {AuthService} from '../../../core/services/auth.service';
 import {PartidaDto} from '../../../core/models/Partida';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-crear-partida',
@@ -32,7 +33,18 @@ export class CrearPartidaComponent implements OnInit {
   ngOnInit(): void {
     const userId = this.authService.getUserId();
     if (!userId) {
-      alert('No estás logueado');
+      //alert('No estás logueado');
+      Swal.fire({
+        title: 'No estás logueado',
+        //text: err,
+        icon: 'warning',
+        confirmButtonText: 'Aceptar',
+        customClass: {
+          popup: 'custom-modal-swal',
+          title: 'custom-modal-title-swal',
+          confirmButton: 'custom-modal-btn-swal'
+        }
+      });
       this.router.navigate(['/login']);
       return;
     }
@@ -46,7 +58,18 @@ export class CrearPartidaComponent implements OnInit {
 
   crearPartidas(form: NgForm) {
     if (form.invalid) {
-      alert("Complete los campos para continuar.");
+      //alert("Complete los campos para continuar.");
+      Swal.fire({
+        title: 'Complete los campos para continuar',
+        //text: err,
+        icon: 'warning',
+        confirmButtonText: 'Aceptar',
+        customClass: {
+          popup: 'custom-modal-swal',
+          title: 'custom-modal-title-swal',
+          confirmButton: 'custom-modal-btn-swal'
+        }
+      });
       return;
     }
     this.crearPartidaBots();
@@ -66,8 +89,20 @@ export class CrearPartidaComponent implements OnInit {
         this.goLobby();
       },
       error: err => {
-        console.error("error creando partida", err)
-        alert("No se puede crear la partida")
+        // console.error("error creando partida", err)
+        // alert("No se puede crear la partida")
+        Swal.fire({
+          title: 'No se puede crear la partida',
+          //text: err,
+          icon: 'warning',
+          confirmButtonText: 'Aceptar',
+          customClass: {
+            popup: 'custom-modal-swal',
+            title: 'custom-modal-title-swal',
+            confirmButton: 'custom-modal-btn-swal'
+          }
+        });
+        return;
       }
     });
   }

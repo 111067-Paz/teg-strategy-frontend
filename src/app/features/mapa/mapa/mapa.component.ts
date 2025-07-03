@@ -7,6 +7,7 @@ import {PartidaService} from '../../../core/services/partida.service';
 import {PaisPartidaDto} from '../../../core/models/PaisJugadorDto';
 import {JugadorPartidaDto} from '../../../core/models/JugadorDto';
 import {Router, RouterLink, RouterModule} from '@angular/router';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-mapa',
@@ -34,7 +35,19 @@ export class MapaComponent implements OnInit {
   ngOnInit(): void {
     if (!this.partida || !this.usuarioId) {
       this.router.navigate(['/menu_principal']);
-      alert("No hay partidas en curso");
+      Swal.fire({
+        title: 'No hay partidas en curso',
+        //text: err,
+        icon: 'warning',
+        confirmButtonText: 'Aceptar',
+        customClass: {
+          popup: 'custom-modal-swal',
+          title: 'custom-modal-title-swal',
+          confirmButton: 'custom-modal-btn-swal'
+        }
+      });
+      this.router.navigate(['/login']);
+      //alert("No hay partidas en curso");
       return;
     }
     this.listarPaises();
