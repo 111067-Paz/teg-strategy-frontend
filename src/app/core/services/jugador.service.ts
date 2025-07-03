@@ -63,4 +63,12 @@ export class JugadorService {
   getById(id: number): Observable<JugadorPartidaDto>{
     return this.http.get<JugadorPartidaDto>(`${this.API}/${id}`);
   }
+
+  /**
+   * Consulta la cantidad de ejércitos a agregar para el jugador humano en la partida.
+   */
+  getEjercitosAAgregar(idJugador: number, idPartida: number): Observable<number> {
+    const url = `${this.API}/${idJugador}/partida/${idPartida}/ejercitos-a-agregar`;
+    return this.http.get<number>(url);
+  }
 }

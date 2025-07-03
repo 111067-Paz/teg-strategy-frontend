@@ -164,7 +164,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
             title: 'Error',
             text: err,
             icon: 'warning',
-            confirmButtonText: 'Aceptar'
+            confirmButtonText: 'Aceptar',
+            customClass: {
+              popup: 'custom-modal-swal',
+              title: 'custom-modal-title-swal',
+              confirmButton: 'custom-modal-btn-swal'
+            }
           });
         }
       });
@@ -195,7 +200,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
             title: 'Error al abandonar partida',
             text: err,
             icon: 'warning',
-            confirmButtonText: 'Aceptar'
+            confirmButtonText: 'Aceptar',
+            customClass: {
+              popup: 'custom-modal-swal',
+              title: 'custom-modal-title-swal',
+              confirmButton: 'custom-modal-btn-swal'
+            }
           });
         }
       });
@@ -214,7 +224,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
             title: 'Error al abrir objetivo',
             text: err,
             icon: 'warning',
-            confirmButtonText: 'Aceptar'
+            confirmButtonText: 'Aceptar',
+            customClass: {
+              popup: 'custom-modal-swal',
+              title: 'custom-modal-title-swal',
+              confirmButton: 'custom-modal-btn-swal'
+            }
           });
         }
       });
@@ -332,7 +347,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           title: 'Error al guardar los ejercitos',
           text: err,
           icon: 'warning',
-          confirmButtonText: 'Aceptar'
+          confirmButtonText: 'Aceptar',
+          customClass: {
+            popup: 'custom-modal-swal',
+            title: 'custom-modal-title-swal',
+            confirmButton: 'custom-modal-btn-swal'
+          }
         });
         this.phase = 'EJERCITOS';
       }
@@ -353,7 +373,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
             title: 'Error al cargar los paises del jugador',
             text: err,
             icon: 'warning',
-            confirmButtonText: 'Aceptar'
+            confirmButtonText: 'Aceptar',
+            customClass: {
+              popup: 'custom-modal-swal',
+              title: 'custom-modal-title-swal',
+              confirmButton: 'custom-modal-btn-swal'
+            }
           });
           this.paisesList = [];
         }
@@ -372,7 +397,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
               title: 'No se pudo cargar la partida',
               text: err,
               icon: 'warning',
-              confirmButtonText: 'Aceptar'
+              confirmButtonText: 'Aceptar',
+              customClass: {
+                popup: 'custom-modal-swal',
+                title: 'custom-modal-title-swal',
+                confirmButton: 'custom-modal-btn-swal'
+              }
             });
           }
         });
@@ -388,7 +418,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
               title: 'No se pudo renaudar la partida',
               text: err,
               icon: 'warning',
-              confirmButtonText: 'Aceptar'
+              confirmButtonText: 'Aceptar',
+              customClass: {
+                popup: 'custom-modal-swal',
+                title: 'custom-modal-title-swal',
+                confirmButton: 'custom-modal-btn-swal'
+              }
             });
           }
         });
@@ -398,14 +433,38 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   onIncorporarEjercito() {
     this.manualMode = true;
     this.phase = 'EJERCITOS';
-    this.partidaService.getPartida(this.currentPlayerId!).subscribe(p => {
-      const me = p.jugadores.find(j =>
-        j.id === this.currentPlayerId)!;
-      this.paisesList = me.paises;
-      this.ejercitosRestantes = me.ejercitosAAgregar;
-      this.ejercitosAgregados.clear();
-    });
+
+    const partida = this.authService.getCurrentPartida();
+    if (!partida) return;
+
+    const jugadorId = this.authService.getJugadorId();
+    if (!jugadorId) return;
+    this.jugadorService.getEjercitosAAgregar(jugadorId, partida.id)
+      .subscribe({
+        next: (ejercitos: number) => {
+          this.ejercitosRestantes = ejercitos;
+          this.partidaService.getPartida(partida.id).subscribe(p => {
+            const me = p.jugadores.find(j => j.id === jugadorId)!;
+            this.paisesList = me.paises;
+            this.ejercitosAgregados.clear();
+          });
+        },
+        error: (err) => {
+          Swal.fire({
+            title: 'Error al obtener ejércitos',
+            text: typeof err === 'string' ? err : err?.message || 'Ocurrió un error inesperado.',
+            icon: 'error',
+            confirmButtonText: 'Aceptar',
+            customClass: {
+              popup: 'custom-modal-swal',
+              title: 'custom-modal-title-swal',
+              confirmButton: 'custom-modal-btn-swal'
+            }
+          });
+        }
+      });
   }
+
 
   onAtacar() {
     this.showAttackModal = true;
@@ -437,7 +496,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           title: 'Error en el reagrupamiento',
           text: error,
           icon: 'warning',
-          confirmButtonText: 'Aceptar'
+          confirmButtonText: 'Aceptar',
+          customClass: {
+            popup: 'custom-modal-swal',
+            title: 'custom-modal-title-swal',
+            confirmButton: 'custom-modal-btn-swal'
+          }
         });
       }
     });
@@ -460,7 +524,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           title: 'Error al realizar ataque',
           text: error,
           icon: 'warning',
-          confirmButtonText: 'Aceptar'
+          confirmButtonText: 'Aceptar',
+          customClass: {
+            popup: 'custom-modal-swal',
+            title: 'custom-modal-title-swal',
+            confirmButton: 'custom-modal-btn-swal'
+          }
         });
       }
     });
@@ -482,7 +551,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
             title: 'Error al solicitar tarjeta',
             text: err,
             icon: 'warning',
-            confirmButtonText: 'Aceptar'
+            confirmButtonText: 'Aceptar',
+            customClass: {
+              popup: 'custom-modal-swal',
+              title: 'custom-modal-title-swal',
+              confirmButton: 'custom-modal-btn-swal'
+            }
           });
         }
       });
