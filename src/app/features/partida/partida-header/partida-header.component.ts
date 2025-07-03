@@ -1,5 +1,6 @@
 import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {Router} from '@angular/router';
+import {EstadoDto, EstadoPartida} from '../../../core/models/Estado';
 
 @Component({
   selector: 'app-partida-header',
@@ -11,6 +12,7 @@ export class PartidaHeaderComponent {
 
   /** Nombre del jugador en turno, lo inyecta el padre */
   @Input() playerName: string = 'Jugador';
+  @Input() estadoPartida: string = "";
   /** Evento que dispara cuando se hace click en “Abandonar Partida” */
   @Input() phase!: 'OBJETIVO'|'PAISES'| 'EJERCITOS' |'ACCIONES';
   @Input() paused = false;
