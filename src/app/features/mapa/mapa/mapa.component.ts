@@ -61,7 +61,7 @@ export class MapaComponent implements OnInit {
       jugador.paises.forEach(paisJugador => {
         const paisPartida: PaisPartidaDto = {
           pais: paisJugador,
-          idJugador: jugador.idJugador
+          id: jugador.id
         };
         this.paises.push(paisPartida);
       });

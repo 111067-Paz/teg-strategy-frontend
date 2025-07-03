@@ -9,5 +9,5 @@ export interface PaisJugadorDto {
 
 export interface PaisPartidaDto {
   pais: PaisJugadorDto;
-  idJugador: number;
+  id: number;
 }

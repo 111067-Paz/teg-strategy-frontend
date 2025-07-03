@@ -149,7 +149,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           if (this.phase === 'PAISES' && !this.manualMode) {
             this.manualMode = true;
             const me = partida.jugadores
-              .find(j => j.idJugador === this.currentPlayerId);
+              .find(j => j.id === this.currentPlayerId);
             this.paisesList = me?.paises ?? [];
           }
         },
@@ -225,7 +225,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           let partida = this.authService.getCurrentPartida()!;
           let jugadores = partida.jugadores;
           let turnoActual = partida.turnoActual;
-          const indexActual = jugadores.findIndex(j => j.idJugador === turnoActual.idJugador);
+          const indexActual = jugadores.findIndex(j => j.id === turnoActual.id);
           const indexSiguiente = (indexActual + 1) % jugadores.length;
           if (partida.estado === EstadoPartida.INICIADA) {
             partida.estado = avanzarEstado(partida.estado);
@@ -312,7 +312,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
       .subscribe({
         next: (partida: PartidaDto) => {
           const me = partida.jugadores
-            .find(j => j.idJugador === this.currentPlayerId);
+            .find(j => j.id === this.currentPlayerId);
           this.paisesList = me?.paises ?? [];
         },
         error: (err: any) => {
@@ -352,7 +352,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.phase = 'EJERCITOS';
     this.partidaService.getPartida(this.currentPlayerId!).subscribe(p => {
       const me = p.jugadores.find(j =>
-        j.idJugador === this.currentPlayerId)!;
+        j.id === this.currentPlayerId)!;
       this.paisesList = me.paises;
       this.ejercitosRestantes = me.ejercitosAAgregar;
       this.ejercitosAgregados.clear();
