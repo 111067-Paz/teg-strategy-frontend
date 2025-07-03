@@ -59,6 +59,20 @@ export class AttackModalComponent {
     this.paisOrigenSeleccionado.emit(this.selectedPaisOrigen ?? -1);
   }
 
+  //todo: a modo de ejemplo cambiar y/o modificar cuando este el endpoint de los paises limitrofes con el id del jugador( agregar en el html) lafuncion OnPaisDestinoChange()
+
+  // onPaisDestinoChange() {
+  //   const defensores = this.getJugadoresDefensores();
+  //   this.selectedJugadorDefensor = defensores.length === 1 ? defensores[0].id : null;
+  // }
+  //
+  // getJugadoresDefensores(): JugadorPartidaDto[] {
+  //   if (!this.partida || !this.selectedPaisDestino) return [];
+  //   return this.partida.jugadores.filter(j =>
+  //     j.id !== this.jugadorActualId &&
+  //     j.paises.some((pais: PaisJugadorDto) => pais.id === this.selectedPaisDestino)
+  //   );
+  // }
 
 
   onClosed() {
@@ -94,7 +108,6 @@ export class AttackModalComponent {
     this.selectedJugadorDefensor = null;
   }
 
-  // Prevenir que el click en el contenido cierre el modal
   onContentClick(event: Event) {
     event.stopPropagation();
   }
