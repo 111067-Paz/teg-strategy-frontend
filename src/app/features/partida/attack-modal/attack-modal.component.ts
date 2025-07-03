@@ -134,19 +134,32 @@ export class AttackModalComponent implements OnInit {
     this.selectedPaisDestino = 0;
     this.ejercitoAtaque = 1;
     this.selectedJugadorDefensor = null;
+    this.jugadorDelPais = null;
   }
 
   onContentClick(event: MouseEvent) {
     event.stopPropagation();
   }
 
-  obtenerJugadorDelPais(id: number){
-    id = this.paisesDestino.flat().find( paisDestino => {
-      id === paisDestino.id})!.idJugador
+  obtenerJugadorDelPais(id: number | string) {
+    const paisEncontrado = this.paisesDestino.find(p => p.id.toString() === id);
+    if (paisEncontrado && paisEncontrado.idJugador !== undefined) {
+      const idJugador = paisEncontrado.idJugador;
 
-    this.jugadorService.getById(id).subscribe(response => {
-      this.jugadorDelPais = response;
-    })
+      this.jugadorService.getById(idJugador).subscribe({
+        next: response => {
+          this.jugadorDelPais = response;
+          console.log('Jugador defensor cargado:', this.jugadorDelPais);
+        },
+        error: err => {
+          console.error("Error al obtener el jugador defensor:", err);
+          this.jugadorDelPais = null;
+        }
+      });
+    } else {
+      console.warn(`No se encontró el país con ID ${id} en los destinos o no tiene idJugador.`);
+      this.jugadorDelPais = null;
+    }
   }
 
   ngOnInit(): void {
