@@ -161,8 +161,8 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
         },
         error: (err) => {
           Swal.fire({
-            title: 'Error',
-            text: err,
+            title: 'Error al obtener los Paises',
+            //text: err,
             icon: 'warning',
             confirmButtonText: 'Aceptar',
             customClass: {
@@ -198,7 +198,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
         error: err => {
           Swal.fire({
             title: 'Error al abandonar partida',
-            text: err,
+            //text: err,
             icon: 'warning',
             confirmButtonText: 'Aceptar',
             customClass: {
@@ -222,7 +222,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
         error: (err) => {
           Swal.fire({
             title: 'Error al abrir objetivo',
-            text: err,
+            //text: err,
             icon: 'warning',
             confirmButtonText: 'Aceptar',
             customClass: {
@@ -272,8 +272,8 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
       },
       error: (err) => {
         Swal.fire({
-          title: 'Error',
-          text: typeof err === 'string' ? err : err?.message || 'Ocurrió un error inesperado.',
+          title: 'Error al finalizar el turno',
+          //text: typeof err === 'string' ? err : err?.message || 'Ocurrió un error inesperado.',
           icon: 'error',
           confirmButtonText: 'Aceptar',
           customClass: {
@@ -345,7 +345,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
       error: err => {
         Swal.fire({
           title: 'Error al guardar los ejercitos',
-          text: err,
+          //text: err,
           icon: 'warning',
           confirmButtonText: 'Aceptar',
           customClass: {
@@ -371,7 +371,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
         error: (err: any) => {
           Swal.fire({
             title: 'Error al cargar los paises del jugador',
-            text: err,
+            //text: err,
             icon: 'warning',
             confirmButtonText: 'Aceptar',
             customClass: {
@@ -395,7 +395,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           error: err => {
             Swal.fire({
               title: 'No se pudo cargar la partida',
-              text: err,
+              //text: err,
               icon: 'warning',
               confirmButtonText: 'Aceptar',
               customClass: {
@@ -416,7 +416,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           error: err => {
             Swal.fire({
               title: 'No se pudo renaudar la partida',
-              text: err,
+              //text: err,
               icon: 'warning',
               confirmButtonText: 'Aceptar',
               customClass: {
@@ -452,7 +452,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
         error: (err) => {
           Swal.fire({
             title: 'Error al obtener ejércitos',
-            text: typeof err === 'string' ? err : err?.message || 'Ocurrió un error inesperado.',
+            //text: typeof err === 'string' ? err : err?.message || 'Ocurrió un error inesperado.',
             icon: 'error',
             confirmButtonText: 'Aceptar',
             customClass: {
@@ -494,7 +494,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
         console.error('Error al reagrupar:', error);
         Swal.fire({
           title: 'Error en el reagrupamiento',
-          text: error,
+          //text: error,
           icon: 'warning',
           confirmButtonText: 'Aceptar',
           customClass: {
@@ -522,7 +522,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
         console.error('Error al atacar:', error);
         Swal.fire({
           title: 'Error al realizar ataque',
-          text: error,
+          //text: error,
           icon: 'warning',
           confirmButtonText: 'Aceptar',
           customClass: {
@@ -549,7 +549,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
         error: err => {
           Swal.fire({
             title: 'Error al solicitar tarjeta',
-            text: err,
+            //text: err,
             icon: 'warning',
             confirmButtonText: 'Aceptar',
             customClass: {
