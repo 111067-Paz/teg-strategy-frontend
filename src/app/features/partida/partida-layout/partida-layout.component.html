@@ -62,6 +62,13 @@
       (finishTurn)="onFinishTurn()"
     ></app-partida-sidebar>
 
+    <app-solicitar-tarjeta
+      [visible]="showRequestCardModal"
+      [tarjeta]="tarjetaRecibida"
+      (close)="onTarjetaClose()">
+    </app-solicitar-tarjeta>
+
+
     <app-mapa></app-mapa>
   </div>
 </div>

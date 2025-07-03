@@ -19,6 +19,7 @@ import {GameManagmentService} from '../../../core/services/game-managment.servic
 import {ModoReagruparComponent, ReagruparData} from '../modo-reagrupar/modo-reagrupar.component';
 import {PaisService} from '../../../core/services/pais.service';
 import {PaisResumenDto} from '../../../core/models/PaisResumenDto';
+import {SolicitarTarjetaComponent} from '../solicitar-tarjeta/solicitar-tarjeta.component';
 
 type Phase = 'OBJETIVO' | 'PAISES' | 'EJERCITOS' | 'ACCIONES';
 
@@ -58,6 +59,7 @@ export function avanzarEstado(estadoActual: "CREADA" | "INICIADA" | "PRIMERA_RON
     VerTarjetaPaisComponent,
     AttackModalComponent,
     ModoReagruparComponent,
+    SolicitarTarjetaComponent,
   ],
   templateUrl: './partida-layout.component.html',
   styleUrl: './partida-layout.component.css'
@@ -80,6 +82,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   showRegroupModal = false;
   showDefensiveModal = false;
   showRequestCardModal = false;
+  solicitarTarjeta = false;
   tarjetaRecibida!: TarjetaPaisDto;
 
   // “Mis Países”
