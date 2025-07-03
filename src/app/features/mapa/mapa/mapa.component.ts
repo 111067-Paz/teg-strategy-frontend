@@ -18,22 +18,21 @@ export class MapaComponent implements OnInit {
   paises: PaisPartidaDto[] = [];
   paisSeleccionado: PaisPartidaDto | null = null;
   paisSeleccionadoId: string | null = null;
-  partidaService = inject(PartidaService);
   errorMessage: string | null = null;
   authService = inject(AuthService);
-  partidaId: number | undefined;
+  partida: PartidaDto | null;
   usuarioId: number | null;
   router: Router = inject(Router);
 
   @ViewChild('mapSvg', { static: true }) mapRef!: ElementRef<SVGSVGElement>;
 
   constructor() {
-    this.partidaId = this.authService.getCurrentPartida()?.id;
+    this.partida = this.authService.getCurrentPartida();
     this.usuarioId = this.authService.getUserId();
   }
 
   ngOnInit(): void {
-    if (!this.partidaId || !this.usuarioId) {
+    if (!this.partida || !this.usuarioId) {
       this.router.navigate(['/menu_principal']);
       alert("No hay partidas en curso");
       return;
@@ -42,17 +41,11 @@ export class MapaComponent implements OnInit {
   }
 
   listarPaises(): void {
-    this.partidaService.obtenerPartidaPorId(this.partidaId!).subscribe({
-      next: response => {
-        this.jugadores = response.jugadores;
-        this.obtenerPaises(this.jugadores);
-        this.setupSvgClickListeners();
-      },
-      error: err => {
-        console.log(err);
-        this.errorMessage = "Ocurrio un error al obtener los paises";
-      }
-    })
+    if (this.partida){
+      this.jugadores = this.partida.jugadores;
+      this.obtenerPaises(this.jugadores);
+      this.setupSvgClickListeners();
+    }
   }
   obtenerPaises(jugadores: JugadorPartidaDto[]): void {
     this.paises = [];
