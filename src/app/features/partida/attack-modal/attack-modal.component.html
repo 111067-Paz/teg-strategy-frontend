@@ -15,7 +15,7 @@
                   class="form-control" name="paisOrigen">
             <option [ngValue]=0 disabled selected>Selecciona país de origen</option>
             @for (pais of paisesList; track pais.id) {
-              <option [ngValue]="pais.id">
+              <option [value]="pais.id">
                 {{ pais.nombre }} ({{ pais.ejercitos }} ejércitos)
               </option>
             }
@@ -28,7 +28,7 @@
                   class="form-control" [disabled]="!selectedPaisOrigen" name="paisDestino">
             <option [ngValue]=0 disabled selected>Selecciona país de destino</option>
             @for (pais of paisesDestino; track pais.id) {
-              <option [ngValue]="pais.id">
+              <option [value]="pais.id">
                 {{ pais.nombre }} - ({{ pais.ejercitos }} ejércitos)
               </option>
             }
