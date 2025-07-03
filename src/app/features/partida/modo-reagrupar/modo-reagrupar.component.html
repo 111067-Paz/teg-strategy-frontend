@@ -9,10 +9,13 @@
       <div class="modal-body">
         <div class="form-group">
           <label for="paisOrigen">País de Origen:</label>
-          <select name="paisOrigen" id="paisOrigen" [(ngModel)]="selectedPaisOrigen" class="form-control">
-            <option value="" disabled>Selecciona país de origen</option>
+          <select id="paisOrigen"
+                  [(ngModel)]="selectedPaisOrigen"
+                  (ngModelChange)="onPaisOrigenChange()"
+                  class="form-control" name="paisOrigen">
+            <option value="" disabled selected>Selecciona país de origen</option>
             @for (pais of paisesList; track pais.id) {
-              <option value="{{ pais.id }}">
+              <option [value]="pais.id">
                 {{ pais.nombre }} ({{ pais.ejercitos }} ejércitos)
               </option>
             }
@@ -21,15 +24,22 @@
 
         <div class="form-group">
           <label for="paisDestino">País de Destino:</label>
-          <select name="paisDestino" id="paisDestino" [(ngModel)]="selectedPaisDestino" class="form-control">
-            <option value="" disabled>Selecciona país de destino</option>
-            <!-- Aquí podrías filtrar solo países adyacentes o enemigos -->
-            <option value="1">País Ejemplo 1</option>
-            <option value="2">País Ejemplo 2</option>
+          <select id="paisDestino" [(ngModel)]="selectedPaisDestino"
+                  class="form-control" [disabled]="!selectedPaisOrigen" name="paisDestino">
+            <option value="" disabled selected>Selecciona país de destino</option>
+            @for (pais of paisesDestino; track pais.id) {
+              <option [value]="pais.id">
+                {{ pais.nombre }} - ({{ pais.ejercitos }} ejércitos)
+              </option>
+            }
           </select>
+          <div *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+          </div>
         </div>
 
-        <div class="form-group">
+
+        <div class="form-group" *ngIf="!errorMessage">
           <label for="ejercitoAtaque">Ejércitos para reubicar:</label>
           <input
             type="number"

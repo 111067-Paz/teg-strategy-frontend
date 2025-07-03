@@ -4,6 +4,7 @@ import {PaisJugadorDto} from '../../../core/models/PaisJugadorDto';
 import {AttackData} from '../attack-modal/attack-modal.component';
 import {PaisService} from '../../../core/services/pais.service';
 import {AuthService} from '../../../core/services/auth.service';
+import {NgIf} from '@angular/common';
 
 export interface ReagruparData {
   paisOrigen: number;
@@ -13,7 +14,8 @@ export interface ReagruparData {
 @Component({
   selector: 'app-modo-reagrupar',
   imports: [
-    FormsModule
+    FormsModule,
+    NgIf
   ],
   templateUrl: './modo-reagrupar.component.html',
   styleUrl: './modo-reagrupar.component.css'
@@ -30,13 +32,15 @@ export class ModoReagruparComponent {
   selectedPaisDestino: number | null = null;
   ejercitos = 0;
 
+  errorMessage: string | null = null;
+
   paisService = inject(PaisService);
   authService = inject(AuthService);
 
-  idPartida: number | null = null;
-  idJugador: number | null = null;
+  idPartida: number | null = 0;
+  idJugador: number | null = 0;
   paisesDestino: PaisJugadorDto[] = [];
-  paisOrigenSeleccionado: PaisJugadorDto | null = null;
+
   constructor() {
     this.idPartida = this.authService.getCurrentPartida()!.id;
     this.idJugador = this.authService.getJugadorId();
@@ -72,12 +76,16 @@ export class ModoReagruparComponent {
     this.selectedPaisDestino = null;
     this.ejercitos = 1;
   }
-  /*onPaisOrigenChange() {
+  onPaisOrigenChange() {
+    this.errorMessage = null;
     if (this.selectedPaisOrigen !== null) {
-      this.paisService.buscarLimitrofesPropios(this.selectedPaisOrigen).subscribe({
+      this.paisService.buscarLimitrofesPropios(this.selectedPaisOrigen, this.idJugador!, this.idPartida!).subscribe({
         next: (res) => {
           this.paisesDestino = res;
           this.selectedPaisDestino = null;
+          if (this.paisesDestino.length === 0) {
+            this.errorMessage = "Este país no limita con paises propios";
+          }
         },
         error: () => {
           this.paisesDestino = [];
@@ -85,9 +93,7 @@ export class ModoReagruparComponent {
         }
       });
     }
-
-    this.paisOrigenSeleccionado.emit(this.selectedPaisOrigen ?? -1);
-  }*/
+  }
 
   onContentClick(event: Event) {
     event.stopPropagation();
