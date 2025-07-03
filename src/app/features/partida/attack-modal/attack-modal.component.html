@@ -11,7 +11,7 @@
           <label for="paisOrigen">País de Origen:</label>
           <select id="paisOrigen"
                   [(ngModel)]="selectedPaisOrigen"
-                  (ngModelChange)="paisOrigenSeleccionado.emit($event)"
+                  (ngModelChange)="onPaisOrigenChange()"
                   class="form-control">
             <option value="" disabled selected>Selecciona país de origen</option>
             @for (pais of paisesList; track pais.id) {
@@ -26,7 +26,7 @@
           <label for="paisDestino">País de Destino:</label>
           <select id="paisDestino" [(ngModel)]="selectedPaisDestino" class="form-control" [disabled]="!selectedPaisOrigen">
             <option value="" disabled selected>Selecciona país de destino</option>
-            @for (pais of paisesAdyacentesYEnemigos; track pais.id) {
+            @for (pais of paisesDestino; track pais.id) {
               <option value="{{ pais.id }}">
                 {{ pais.nombre }} ({{ pais.ejercito }} ejércitos)
               </option>
@@ -47,8 +47,7 @@
         <div class="form-group">
           <label for="jugadorDefensor">Jugador Defensor:</label>
           <select id="jugadorDefensor" [(ngModel)]="selectedJugadorDefensor" class="form-control">
-            <option value="" disabled selected>Selecciona jugador defensor</option>
-            <!-- Aquí deberías tener la lista de jugadores -->
+            <option [ngValue]="null" disabled selected>Selecciona jugador defensor</option>
             <option value="1">Jugador Ejemplo 1</option>
             <option value="2">Jugador Ejemplo 2</option>
           </select>

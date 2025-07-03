@@ -1,9 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import {Component, EventEmitter, inject, Input, Output} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {PaisJugadorDto} from '../../../core/models/PaisJugadorDto';
 import {PaisDto} from '../../../core/models/PaisDto';
 import {PaisResumenDto} from '../../../core/models/PaisResumenDto';
+import {PaisService} from '../../../core/services/pais.service';
+import {JugadorPartidaDto} from '../../../core/models/JugadorDto';
 
 export interface AttackData {
   paisOrigen: number;
@@ -20,8 +22,12 @@ export interface AttackData {
   styleUrl: './attack-modal.component.css'
 })
 export class AttackModalComponent {
+
   @Input() visible = false;
   @Input() paisesList: PaisJugadorDto[] = [];
+  @Input() partida!: { jugadores: JugadorPartidaDto[] };
+  @Input() jugadorActualId!: number;
+
   @Input() paisesAdyacentesYEnemigos: PaisResumenDto[] = [];
   @Output() paisOrigenSeleccionado = new EventEmitter<number>();
   @Output() close = new EventEmitter<void>();
@@ -32,6 +38,28 @@ export class AttackModalComponent {
   selectedPaisDestino: number | null = null;
   ejercitoAtaque = 1;
   selectedJugadorDefensor: number | null = null;
+
+  paisesDestino: PaisResumenDto[] = [];
+
+  private paisService = inject(PaisService);
+  onPaisOrigenChange() {
+    if (this.selectedPaisOrigen !== null) {
+      this.paisService.buscarLimitrofesById(this.selectedPaisOrigen).subscribe({
+        next: (res) => {
+          this.paisesDestino = res;
+          this.selectedPaisDestino = null;
+        },
+        error: () => {
+          this.paisesDestino = [];
+          this.selectedPaisDestino = null;
+        }
+      });
+    }
+
+    this.paisOrigenSeleccionado.emit(this.selectedPaisOrigen ?? -1);
+  }
+
+
 
   onClosed() {
     this.close.emit();
