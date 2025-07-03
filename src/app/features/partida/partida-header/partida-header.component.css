@@ -24,5 +24,17 @@
     margin-left: auto;
     margin-right: 0.5rem;
   }
-
+}
+.info-label {
+  background-color: #800000; /* mismo rojo oscuro */
+  color: white;
+  padding: 6px 12px;
+  margin: 4px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  display: inline-block;
+  font-size: 14px;
+  text-align: center;
+  min-width: 200px;
 }

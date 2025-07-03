@@ -21,8 +21,13 @@
       {{ paused ? 'Reanudar Partida' : 'Pausar Partida' }}
     </button>
 
-    <p>Jugador actual: {{ playerName }}</p>
-    <h3>Estado de la partida: {{ estadoPartida }}</h3>
+    <span class="info-label cerrar">
+      Jugador actual: {{ playerName }}
+    </span>
+
+    <span class="info-label cerrar">
+      Estado de la partida: {{ estadoPartida }}
+    </span>
   </div>
 
   <div class="logo">
