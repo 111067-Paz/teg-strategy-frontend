@@ -97,6 +97,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   currentPlayerId!: number | null;
   currentPlayer!: string;
   partidaId: number | undefined;
+  partida :PartidaDto|null ;
 
   // Subscripciones
   private subscription: Subscription = new Subscription();
@@ -114,8 +115,8 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.partidaId = this.authService.getCurrentPartida()?.id;
     this.currentPlayerId = this.authService.getJugadorId()!;
     this.openObjetivo();
-    const partida = this.authService.getCurrentPartida()!;
-    partida.estado = "INICIADA";
+    this.partida = this.authService.getCurrentPartida()!;
+    //this.partida.estado = "INICIADA";
   }
 
   onPaisOrigenSeleccionado(idPaisOrigen: number) {
@@ -237,30 +238,25 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.manualMode = false;
     this.phase = 'ACCIONES';
   }
-
   onFinishTurn() {
-    this.jugadorService.finalizarTurno(this.partidaId!)
-      .subscribe({
-        next: (RES) => {
-          let partida = this.authService.getCurrentPartida()!;
-          let jugadores = partida.jugadores;
-          let turnoActual = partida.turnoActual;
-          const indexActual = jugadores.findIndex(j => j.id === turnoActual.id);
-          const indexSiguiente = (indexActual + 1) % jugadores.length;
-          if (partida.estado === EstadoPartida.INICIADA) {
-            partida.estado = avanzarEstado(partida.estado);
-            partida.jugadores.forEach(jugador => {
-              jugador.ejercitosAAgregar = (jugador.ejercitosAAgregar || 0) + 5;
-            });
-          }
-          if (partida.estado === EstadoPartida.PRIMERA_RONDA) {
-            partida.estado = avanzarEstado(partida.estado);
-          }
-          partida.turnoActual = jugadores[indexSiguiente];
-          this.authService.setCurrentPartida(partida);
-        },
-        error: (err) => Swal.fire({
-          title: 'Error al terminar turno',
+    let partida = this.authService.getCurrentPartida();
+    if (!partida) {
+      return;
+    }
+    this.partidaService.obtenerPartidaPorId(partida.id).pipe(
+      switchMap((parti: PartidaDto) =>
+        this.jugadorService.finalizarTurno(parti.turnoActual.id).pipe(
+          switchMap(() => this.partidaService.cambiarTurno(parti.id))
+        )
+      )
+    ).subscribe({
+      next: (partidaActualizada: PartidaDto) => {
+        this.authService.setCurrentPartida(partidaActualizada);
+        console.log("Turno finalizado y cambiado correctamente", partidaActualizada);
+      },
+      error: (err) => {
+        Swal.fire({
+          title: 'Error',
           text: typeof err === 'string' ? err : err?.message || 'Ocurrió un error inesperado.',
           icon: 'error',
           confirmButtonText: 'Aceptar',
@@ -269,9 +265,9 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
             title: 'custom-modal-title-swal',
             confirmButton: 'custom-modal-btn-swal'
           }
-        })
-
-      });
+        });
+      }
+    });
   }
 
 
