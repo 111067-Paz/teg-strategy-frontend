@@ -4,6 +4,7 @@ import {PartidaService} from '../../../core/services/partida.service';
 import {Router} from '@angular/router';
 import {AuthService} from '../../../core/services/auth.service';
 import {PartidaDto} from '../../../core/models/Partida';
+import {switchMap} from 'rxjs';
 
 interface PlayerDto {
   id: number;
@@ -99,16 +100,31 @@ export class LobbyComponent implements OnInit, OnDestroy {
     if (!this.partida) return;
     console.log("acaaaaaaaaaaaaaa" + this.partida);
     this.partidaService.iniciarPartida(this.partida.id).subscribe({
-      next: (respuesta) => {
-        console.log(respuesta);
-        console.log(this.partida);
-        this.partida = respuesta;
-        this.authService.setCurrentPartida(this.partida);
-        this.router.navigate(['/partida_layout']);
-        console.log(this.partida);
+      next: (partida: PartidaDto) => {
+        this.partida = partida;
+        this.authService.setCurrentPartida(partida);
+
+        //si el primer turno es del bot juega e inicia la partida lista para el jugador Humano
+        if (partida.turnoActual && partida.turnoActual.esBot) {
+          this.partidaService.jugarTurno(partida.id).pipe(
+            switchMap(() => this.partidaService.obtenerPartidaPorId(partida.id))
+          ).subscribe({
+            next: (partidaActualizada: PartidaDto) => {
+              this.partida = partidaActualizada;
+              this.authService.setCurrentPartida(partidaActualizada);
+              this.router.navigate(['/partida_layout']);
+            },
+            error: (err) => {
+              alert('Error al ejecutar turno del bot: ' + err);
+              this.router.navigate(['/partida_layout']);
+            }
+          });
+        } else {
+          this.router.navigate(['/partida_layout']);
+        }
       },
       error: (err) => {
-        alert('No se pudo iniciar la partida'+err);
+        alert('No se pudo iniciar la partida: '+err);
       }
     });
   }
