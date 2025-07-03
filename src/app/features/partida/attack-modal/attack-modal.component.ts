@@ -123,8 +123,8 @@ export class AttackModalComponent implements OnInit {
   }
 
   protected isFormValid(): boolean {
-    return this.selectedPaisOrigen !== null &&
-      this.selectedPaisDestino !== null &&
+    return this.selectedPaisOrigen !== 0 &&
+      this.selectedPaisDestino !== 0 &&
       this.ejercitoAtaque > 0 &&
       this.selectedJugadorDefensor !== null;
   }
@@ -149,11 +149,13 @@ export class AttackModalComponent implements OnInit {
       this.jugadorService.getById(idJugador).subscribe({
         next: response => {
           this.jugadorDelPais = response;
+          this.selectedJugadorDefensor = response
           console.log('Jugador defensor cargado:', this.jugadorDelPais);
         },
         error: err => {
           console.error("Error al obtener el jugador defensor:", err);
           this.jugadorDelPais = null;
+          this.selectedJugadorDefensor = null;
         }
       });
     } else {

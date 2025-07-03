@@ -13,9 +13,9 @@
                   [(ngModel)]="selectedPaisOrigen"
                   (ngModelChange)="onPaisOrigenChange()"
                   class="form-control" name="paisOrigen">
-            <option value="" disabled selected>Selecciona país de origen</option>
+            <option [ngValue]=0 disabled selected>Selecciona país de origen</option>
             @for (pais of paisesList; track pais.id) {
-              <option [value]="pais.id">
+              <option [ngValue]="pais.id">
                 {{ pais.nombre }} ({{ pais.ejercitos }} ejércitos)
               </option>
             }
@@ -26,9 +26,9 @@
           <label for="paisDestino">País de Destino:</label>
           <select id="paisDestino" [(ngModel)]="selectedPaisDestino" (ngModelChange)="onPaisDestinoChange()"
                   class="form-control" [disabled]="!selectedPaisOrigen" name="paisDestino">
-            <option value="" disabled selected>Selecciona país de destino</option>
+            <option [ngValue]=0 disabled selected>Selecciona país de destino</option>
             @for (pais of paisesDestino; track pais.id) {
-              <option [value]="pais.id">
+              <option [ngValue]="pais.id">
                 {{ pais.nombre }} - ({{ pais.ejercitos }} ejércitos)
               </option>
             }
