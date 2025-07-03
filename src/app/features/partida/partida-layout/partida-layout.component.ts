@@ -261,10 +261,16 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
         },
         error: (err) => Swal.fire({
           title: 'Error al terminar turno',
-          text: err,
-          icon: 'warning',
-          confirmButtonText: 'Aceptar'
+          text: typeof err === 'string' ? err : err?.message || 'Ocurrió un error inesperado.',
+          icon: 'error',
+          confirmButtonText: 'Aceptar',
+          customClass: {
+            popup: 'custom-modal-swal',
+            title: 'custom-modal-title-swal',
+            confirmButton: 'custom-modal-btn-swal'
+          }
         })
+
       });
   }
 
