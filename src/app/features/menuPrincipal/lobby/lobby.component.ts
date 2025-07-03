@@ -5,6 +5,7 @@ import {Router} from '@angular/router';
 import {AuthService} from '../../../core/services/auth.service';
 import {PartidaDto} from '../../../core/models/Partida';
 import {switchMap} from 'rxjs';
+import {JugadorService} from '../../../core/services/jugador.service';
 
 interface PlayerDto {
   id: number;
@@ -27,6 +28,7 @@ export class LobbyComponent implements OnInit, OnDestroy {
 
   private authService = inject(AuthService);
   private partidaService = inject(PartidaService);
+  private jugadorService = inject(JugadorService);
   private router = inject(Router);
 
   ngOnInit() {
@@ -105,6 +107,8 @@ export class LobbyComponent implements OnInit, OnDestroy {
         //si el primer turno es del bot juega e inicia la partida lista para el jugador Humano
         if (partida.turnoActual && partida.turnoActual.esBot) {
           this.partidaService.jugarTurno(partida.id).pipe(
+
+            switchMap(() =>   this.jugadorService.finalizarTurno(partida.turnoActual.id)),
             switchMap(() => this.partidaService.obtenerPartidaPorId(partida.id))
           ).subscribe({
             next: (partidaActualizada: PartidaDto) => {
