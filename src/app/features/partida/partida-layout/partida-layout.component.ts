@@ -137,6 +137,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     // cargar el texto del objetivo y disparar el modal
     // this.openObjetivo();
     //refrescar inmediatamente y luego cada 2seg
+    this.loadPaisesDelJugador();
     this.timerSub = interval(2000)
       .pipe(startWith(0),
         switchMap(() => {
