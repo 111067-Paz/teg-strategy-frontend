@@ -3,6 +3,7 @@ import {HttpClient, HttpParams} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {TarjetaObjetivoDto} from '../models/TarjetaObjetivoDto';
 import {TarjetaPaisDto} from '../models/TarjetaPaisDto';
+import {JugadorPartidaDto} from '../models/JugadorDto';
 
 @Injectable({
   providedIn: 'root'
@@ -57,5 +58,9 @@ export class JugadorService {
     const params = new HttpParams()
       .set('idPaisRefuerzo', idPaisRefuerzo.toString());
     return this.http.post<void>(`${this.API}/${jugadorId}/canjear-tarjetas`, null, { params });
+  }
+
+  getById(id: number): Observable<JugadorPartidaDto>{
+    return this.http.get<JugadorPartidaDto>(`${this.API}/${id}`);
   }
 }

@@ -6,6 +6,7 @@ import {PaisDto} from '../../../core/models/PaisDto';
 import {PaisResumenDto} from '../../../core/models/PaisResumenDto';
 import {PaisService} from '../../../core/services/pais.service';
 import {JugadorPartidaDto} from '../../../core/models/JugadorDto';
+import {JugadorService} from '../../../core/services/jugador.service';
 
 export interface AttackData {
   paisOrigen: number;
@@ -37,15 +38,19 @@ export class AttackModalComponent {
   selectedPaisOrigen: number | null = null;
   selectedPaisDestino: number | null = null;
   ejercitoAtaque = 1;
-  selectedJugadorDefensor: number | null = null;
+  selectedJugadorDefensor: JugadorPartidaDto | null = null;
+  jugadorDelPais: JugadorPartidaDto | null;
 
   paisesDestino: PaisResumenDto[] = [];
 
   private paisService = inject(PaisService);
+  private jugadorService = inject(JugadorService);
+
   onPaisOrigenChange() {
     if (this.selectedPaisOrigen !== null) {
       this.paisService.buscarLimitrofesById(this.selectedPaisOrigen).subscribe({
         next: (res) => {
+          /** HACER QUE TRAIGA TODOS LOS QUE NO SON DEL JUGADOR Y SON LIMITROFES **/
           this.paisesDestino = res;
           this.selectedPaisDestino = null;
         },
@@ -110,5 +115,11 @@ export class AttackModalComponent {
 
   onContentClick(event: Event) {
     event.stopPropagation();
+  }
+
+  obtenerJugadorDelPais(id: number){
+    this.jugadorService.getById(id).subscribe(response => {
+      this.jugadorDelPais = response;
+    })
   }
 }

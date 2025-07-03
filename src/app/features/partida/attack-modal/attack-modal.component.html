@@ -27,7 +27,7 @@
           <select id="paisDestino" [(ngModel)]="selectedPaisDestino" class="form-control" [disabled]="!selectedPaisOrigen">
             <option value="" disabled selected>Selecciona país de destino</option>
             @for (pais of paisesDestino; track pais.id) {
-              <option value="{{ pais.id }}">
+              <option (change)="obtenerJugadorDelPais(pais.jugador.id)" value="{{ pais.id }}">
                 {{ pais.nombre }} ({{ pais.ejercito }} ejércitos)
               </option>
             }
@@ -47,9 +47,7 @@
         <div class="form-group">
           <label for="jugadorDefensor">Jugador Defensor:</label>
           <select id="jugadorDefensor" [(ngModel)]="selectedJugadorDefensor" class="form-control">
-            <option [ngValue]="null" disabled selected>Selecciona jugador defensor</option>
-            <option value="1">Jugador Ejemplo 1</option>
-            <option value="2">Jugador Ejemplo 2</option>
+            <p>{{ jugadorDelPais }}</p>
           </select>
         </div>
       </div>
