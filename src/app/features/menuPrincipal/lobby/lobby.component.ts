@@ -96,9 +96,7 @@ export class LobbyComponent implements OnInit, OnDestroy {
   }
 
   iniciarPartida() {
-    console.log(this.partida);
     if (!this.partida) return;
-    console.log("acaaaaaaaaaaaaaa" + this.partida);
     this.partidaService.iniciarPartida(this.partida.id).subscribe({
       next: (partida: PartidaDto) => {
         this.partida = partida;
