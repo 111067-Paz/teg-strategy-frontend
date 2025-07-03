@@ -13,13 +13,14 @@ import {PartidaDto} from '../../../core/models/Partida';
 import {AuthService} from '../../../core/services/auth.service';
 import {TarjetaPaisDto} from '../../../core/models/TarjetaPaisDto';
 import {VerTarjetaPaisComponent} from '../../help/ver-tarjeta-pais/ver-tarjeta-pais.component';
-import {PaisDto} from '../../../core/models/PaisDto';
 import {AttackData, AttackModalComponent} from '../attack-modal/attack-modal.component';
 import {GameManagmentService} from '../../../core/services/game-managment.service';
 import {ModoReagruparComponent, ReagruparData} from '../modo-reagrupar/modo-reagrupar.component';
 import {PaisService} from '../../../core/services/pais.service';
 import {PaisResumenDto} from '../../../core/models/PaisResumenDto';
 import {SolicitarTarjetaComponent} from '../solicitar-tarjeta/solicitar-tarjeta.component';
+import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
+import Swal from 'sweetalert2';
 
 type Phase = 'OBJETIVO' | 'PAISES' | 'EJERCITOS' | 'ACCIONES';
 
@@ -157,7 +158,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           }
         },
         error: (err) => {
-          alert('Error obteniendo el estado de la partida.'+err);
+          Swal.fire({
+            title: 'Error',
+            text: err,
+            icon: 'warning',
+            confirmButtonText: 'Aceptar'
+          });
         }
       });
   }
@@ -183,7 +189,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           this.router.navigate(['/menu_principal']);
         },
         error: err => {
-          alert('Error al abandonar la partida');
+          Swal.fire({
+            title: 'Error al abandonar partida',
+            text: err,
+            icon: 'warning',
+            confirmButtonText: 'Aceptar'
+          });
         }
       });
   }
@@ -197,7 +208,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           this.showObjetivo = true;
         },
         error: (err) => {
-          alert('No se pudo obtener el objetivo.'+err);
+          Swal.fire({
+            title: 'Error al abrir objetivo',
+            text: err,
+            icon: 'warning',
+            confirmButtonText: 'Aceptar'
+          });
         }
       });
   }
@@ -242,7 +258,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           partida.turnoActual = jugadores[indexSiguiente];
           this.authService.setCurrentPartida(partida);
         },
-        error: () => alert('Error al finalizar turno.')
+        error: (err) => Swal.fire({
+          title: 'Error al terminar turno',
+          text: err,
+          icon: 'warning',
+          confirmButtonText: 'Aceptar'
+        })
       });
   }
 
@@ -303,7 +324,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
         this.phase = 'ACCIONES';
       },
       error: err => {
-        alert('Ocurrió un error al guardar los ejércitos.');
+        Swal.fire({
+          title: 'Error al guardar los ejercitos',
+          text: err,
+          icon: 'warning',
+          confirmButtonText: 'Aceptar'
+        });
         this.phase = 'EJERCITOS';
       }
     });
@@ -319,7 +345,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           this.paisesList = me?.paises ?? [];
         },
         error: (err: any) => {
-          console.error('Error al cargar países del jugador:', err);
+          Swal.fire({
+            title: 'Error al cargar los paises del jugador',
+            text: err,
+            icon: 'warning',
+            confirmButtonText: 'Aceptar'
+          });
           this.paisesList = [];
         }
       });
@@ -333,7 +364,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
             this.paused = true;
           },
           error: err => {
-            alert('No se pudo pausar la partida.');
+            Swal.fire({
+              title: 'No se pudo cargar la partida',
+              text: err,
+              icon: 'warning',
+              confirmButtonText: 'Aceptar'
+            });
           }
         });
     } else {
@@ -344,7 +380,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
             this.paused = false;
           },
           error: err => {
-            alert('No se pudo reanudar la partida.');
+            Swal.fire({
+              title: 'No se pudo renaudar la partida',
+              text: err,
+              icon: 'warning',
+              confirmButtonText: 'Aceptar'
+            });
           }
         });
     }
@@ -388,7 +429,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
       },
       error: (error) => {
         console.error('Error al reagrupar:', error);
-        alert('Error al realizar el reagrupamiento');
+        Swal.fire({
+          title: 'Error en el reagrupamiento',
+          text: error,
+          icon: 'warning',
+          confirmButtonText: 'Aceptar'
+        });
       }
     });
   }
@@ -406,7 +452,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
       },
       error: (error) => {
         console.error('Error al atacar:', error);
-        alert('Error al realizar el ataque');
+        Swal.fire({
+          title: 'Error al realizar ataque',
+          text: error,
+          icon: 'warning',
+          confirmButtonText: 'Aceptar'
+        });
       }
     });
   }
@@ -423,7 +474,12 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           this.showRequestCardModal = true;
         },
         error: err => {
-          alert('No fue posible solicitar la tarjeta.');
+          Swal.fire({
+            title: 'Error al solicitar tarjeta',
+            text: err,
+            icon: 'warning',
+            confirmButtonText: 'Aceptar'
+          });
         }
       });
   }
