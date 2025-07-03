@@ -72,7 +72,7 @@ export class ModoReagruparComponent {
     this.selectedPaisDestino = null;
     this.ejercitos = 1;
   }
-  onPaisOrigenChange() {
+  /*onPaisOrigenChange() {
     if (this.selectedPaisOrigen !== null) {
       this.paisService.buscarLimitrofesPropios(this.selectedPaisOrigen).subscribe({
         next: (res) => {
@@ -87,7 +87,7 @@ export class ModoReagruparComponent {
     }
 
     this.paisOrigenSeleccionado.emit(this.selectedPaisOrigen ?? -1);
-  }
+  }*/
 
   onContentClick(event: Event) {
     event.stopPropagation();

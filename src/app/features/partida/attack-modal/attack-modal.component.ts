@@ -1,4 +1,4 @@
-import {Component, EventEmitter, inject, Input, Output} from '@angular/core';
+import {Component, EventEmitter, inject, Input, OnInit, Output} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {PaisJugadorDto} from '../../../core/models/PaisJugadorDto';
@@ -7,12 +7,14 @@ import {PaisResumenDto} from '../../../core/models/PaisResumenDto';
 import {PaisService} from '../../../core/services/pais.service';
 import {JugadorPartidaDto} from '../../../core/models/JugadorDto';
 import {JugadorService} from '../../../core/services/jugador.service';
+import {AuthService} from '../../../core/services/auth.service';
+import {Event} from '@angular/router';
 
 export interface AttackData {
   paisOrigen: number;
   paisDestino: number;
   ejercitoAtaque: number;
-  jugadorDefensor: number;
+  jugadorDefensor: JugadorPartidaDto;
 }
 
 @Component({
@@ -22,7 +24,7 @@ export interface AttackData {
   templateUrl: './attack-modal.component.html',
   styleUrl: './attack-modal.component.css'
 })
-export class AttackModalComponent {
+export class AttackModalComponent implements OnInit {
 
   @Input() visible = false;
   @Input() paisesList: PaisJugadorDto[] = [];
@@ -35,28 +37,40 @@ export class AttackModalComponent {
   @Output() attackConfirmed = new EventEmitter<AttackData>();
 
   // Datos del formulario
-  selectedPaisOrigen: number | null = null;
-  selectedPaisDestino: number | null = null;
+  selectedPaisOrigen = 0;
+  selectedPaisDestino = 0;
   ejercitoAtaque = 1;
   selectedJugadorDefensor: JugadorPartidaDto | null = null;
-  jugadorDelPais: JugadorPartidaDto | null;
+  jugadorDelPais: JugadorPartidaDto | null = null;
 
-  paisesDestino: PaisResumenDto[] = [];
+  paisesDestino: PaisJugadorDto[] = [];
 
   private paisService = inject(PaisService);
   private jugadorService = inject(JugadorService);
 
+  idPartida: number = 0;
+  idJugador: number = 0;
+  authService = inject(AuthService);
+
+  constructor() {
+    this.idPartida = this.authService.getCurrentPartida()!.id;
+    this.idJugador = this.authService.getJugadorId()!;
+  }
+
   onPaisOrigenChange() {
-    if (this.selectedPaisOrigen !== null) {
-      this.paisService.buscarLimitrofesById(this.selectedPaisOrigen).subscribe({
+    this.paisesDestino = [];
+    this.selectedPaisDestino = 0;
+    this.jugadorDelPais = null;
+    if (this.selectedPaisOrigen! > 0 || this.idJugador !== null || this.idPartida !== null) {
+      this.paisService.buscarLimitrofesAjenos(this.selectedPaisOrigen,this.idJugador,this.idPartida).subscribe({
         next: (res) => {
           /** HACER QUE TRAIGA TODOS LOS QUE NO SON DEL JUGADOR Y SON LIMITROFES **/
           this.paisesDestino = res;
-          this.selectedPaisDestino = null;
+          this.selectedPaisDestino = 0;
         },
         error: () => {
           this.paisesDestino = [];
-          this.selectedPaisDestino = null;
+          this.selectedPaisDestino = 0;
         }
       });
     }
@@ -64,7 +78,16 @@ export class AttackModalComponent {
     this.paisOrigenSeleccionado.emit(this.selectedPaisOrigen ?? -1);
   }
 
-  //todo: a modo de ejemplo cambiar y/o modificar cuando este el endpoint de los paises limitrofes con el id del jugador( agregar en el html) lafuncion OnPaisDestinoChange()
+  onPaisDestinoChange(): void {
+    if (this.selectedPaisDestino) {
+      this.obtenerJugadorDelPais(this.selectedPaisDestino);
+    } else {
+      this.jugadorDelPais = null;
+    }
+    console.log('País de destino seleccionado:', this.selectedPaisDestino);
+  }
+
+  //todo: ver ↑↑↑ a modo de ejemplo cambiar y/o modificar cuando este el endpoint de los paises limitrofes con el id del jugador( agregar en el html) lafuncion OnPaisDestinoChange()
 
   // onPaisDestinoChange() {
   //   const defensores = this.getJugadoresDefensores();
@@ -107,19 +130,26 @@ export class AttackModalComponent {
   }
 
   private resetForm() {
-    this.selectedPaisOrigen = null;
-    this.selectedPaisDestino = null;
+    this.selectedPaisOrigen = 0;
+    this.selectedPaisDestino = 0;
     this.ejercitoAtaque = 1;
     this.selectedJugadorDefensor = null;
   }
 
-  onContentClick(event: Event) {
+  onContentClick(event: MouseEvent) {
     event.stopPropagation();
   }
 
   obtenerJugadorDelPais(id: number){
+    id = this.paisesDestino.flat().find( paisDestino => {
+      id === paisDestino.id})!.idJugador
+
     this.jugadorService.getById(id).subscribe(response => {
       this.jugadorDelPais = response;
     })
+  }
+
+  ngOnInit(): void {
+
   }
 }

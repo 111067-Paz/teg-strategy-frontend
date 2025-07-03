@@ -33,9 +33,9 @@ export class PaisService {
   }
 
   buscarLimitrofesPropios(idPais:number, idJugador:number, idPartida:number): Observable<PaisJugadorDto[]> {
-    return this.http.get<PaisJugadorDto[]>(`${this.API}/${idPais}/jugador/${idJugador}/partida${idPartida}/reagrupar`);
+    return this.http.get<PaisJugadorDto[]>(`${this.API}/${idPais}/jugador/${idJugador}/partida/${idPartida}/reagrupar`);
   }
   buscarLimitrofesAjenos(idPais:number, idJugador:number, idPartida:number): Observable<PaisJugadorDto[]> {
-    return this.http.get<PaisJugadorDto[]>(`${this.API}/${idPais}/jugador/${idJugador}/partida${idPartida}/atacar`);
+    return this.http.get<PaisJugadorDto[]>(`${this.API}/${idPais}/jugador/${idJugador}/partida/${idPartida}/atacar`);
   }
 }

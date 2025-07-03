@@ -12,10 +12,10 @@
           <select id="paisOrigen"
                   [(ngModel)]="selectedPaisOrigen"
                   (ngModelChange)="onPaisOrigenChange()"
-                  class="form-control">
+                  class="form-control" name="paisOrigen">
             <option value="" disabled selected>Selecciona país de origen</option>
             @for (pais of paisesList; track pais.id) {
-              <option value="{{ pais.id }}">
+              <option [value]="pais.id">
                 {{ pais.nombre }} ({{ pais.ejercitos }} ejércitos)
               </option>
             }
@@ -24,11 +24,12 @@
 
         <div class="form-group">
           <label for="paisDestino">País de Destino:</label>
-          <select id="paisDestino" [(ngModel)]="selectedPaisDestino" class="form-control" [disabled]="!selectedPaisOrigen">
+          <select id="paisDestino" [(ngModel)]="selectedPaisDestino" (ngModelChange)="onPaisDestinoChange()"
+                  class="form-control" [disabled]="!selectedPaisOrigen" name="paisDestino">
             <option value="" disabled selected>Selecciona país de destino</option>
             @for (pais of paisesDestino; track pais.id) {
-              <option (change)="obtenerJugadorDelPais(pais.jugador.id)" value="{{ pais.id }}">
-                {{ pais.nombre }} ({{ pais.ejercito }} ejércitos)
+              <option [value]="pais.id">
+                {{ pais.nombre }} - ({{ pais.ejercitos }} ejércitos)
               </option>
             }
           </select>
@@ -40,15 +41,16 @@
             type="number"
             id="ejercitoAtaque"
             [(ngModel)]="ejercitoAtaque"
+            name="ejercitosAtaque"
             min="1"
             class="form-control">
         </div>
 
         <div class="form-group">
           <label for="jugadorDefensor">Jugador Defensor:</label>
-          <select id="jugadorDefensor" [(ngModel)]="selectedJugadorDefensor" class="form-control">
-            <p>{{ jugadorDelPais }}</p>
-          </select>
+          <div id="jugadorDefensor"  class="form-control">
+            <p>{{ jugadorDelPais?.nombre }}</p>
+          </div>
         </div>
       </div>
 

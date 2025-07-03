@@ -451,7 +451,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
       attackData.paisOrigen,
       attackData.paisDestino,
       attackData.ejercitoAtaque,
-      attackData.jugadorDefensor
+      attackData.jugadorDefensor.id
     ).subscribe({
       next: () => {
         console.log('Ataque realizado exitosamente');
