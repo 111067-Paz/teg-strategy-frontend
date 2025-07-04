@@ -23,12 +23,12 @@ export class PartidaHeaderComponent {
   @Input() myPlayerName!: string;
   @Input() playerColor: string = 'negro';
   colorMap: { [key: string]: string } = {
-    rojo: '#d32f2f',
-    rosa: '#e573b4',
-    verde: '#43a047',
-    amarillo: '#ffd600',
-    negro: '#1a1a1a',
-    celeste: '#00bcd4',
+    rojo: '#9c0104',
+    rosa: '#d51c88',
+    verde: '#1da322',
+    amarillo: '#c1a719',
+    negro: '#000000',
+    celeste: '#23a2b5',
   };
 
 
