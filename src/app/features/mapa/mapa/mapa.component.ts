@@ -8,10 +8,14 @@ import {PaisPartidaDto} from '../../../core/models/PaisJugadorDto';
 import {JugadorPartidaDto} from '../../../core/models/JugadorDto';
 import {Router, RouterLink, RouterModule} from '@angular/router';
 import Swal from 'sweetalert2';
+import {NgClass} from '@angular/common';
 
 @Component({
   selector: 'app-mapa',
   templateUrl: './mapa.component.html',
+  imports: [
+    NgClass
+  ],
   styleUrls: ['./mapa.component.css']
 })
 export class MapaComponent implements OnInit {
@@ -120,5 +124,12 @@ export class MapaComponent implements OnInit {
 
   estaSeleccionado(paisId: string): boolean {
     return this.paisSeleccionadoId === paisId;
+  }
+
+  esPaisEnTurno(paisId: string): boolean {
+    return !!this.partida
+      && !!this.partida.turnoActual
+      && this.partida.turnoActual.paises
+        .some(p => p.id.toString() === paisId);
   }
 }

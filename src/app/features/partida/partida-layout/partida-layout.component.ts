@@ -2,7 +2,7 @@ import {Component, inject, OnDestroy, OnInit} from '@angular/core';
 import {PartidaSidebarComponent} from '../partida-sidebar/partida-sidebar.component';
 import {MapaComponent} from '../../mapa/mapa/mapa.component';
 import {PartidaHeaderComponent} from '../partida-header/partida-header.component';
-import {EMPTY, forkJoin, interval, map, startWith, Subscription, switchMap} from 'rxjs';
+import {EMPTY, forkJoin, interval, map, of, startWith, Subscription, switchMap} from 'rxjs';
 import {PartidaService} from '../../../core/services/partida.service';
 import {Router} from '@angular/router';
 import {VerObjetivoComponent} from '../../help/ver-objetivo/ver-objetivo.component';
@@ -212,16 +212,34 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   openObjetivo() {
-    this.currentPlayerId =this.authService.getJugadorId();
-    this.jugadorService.getObjetivoSecreto(this.currentPlayerId!)
+    this.partidaService.getPartida(this.partidaId!)
       .subscribe({
-        next: (dto: TarjetaObjetivoDto) => {
-          this.objetivoTexto = dto.descripcion;
-          this.showObjetivo = true;
+        next: (partida) => {
+          this.partida = partida;
+          const jugadorEnTurno = partida.turnoActual.id;
+          this.jugadorService.getObjetivoSecreto(jugadorEnTurno)
+            .subscribe({
+              next:(dto) => {
+                this.objetivoTexto = dto.descripcion;
+                this.showObjetivo = true;
+              },
+              error: (err) => {
+                Swal.fire({
+                  title: 'Error al abrir objetivo',
+                  icon: 'warning',
+                  confirmButtonText: 'Aceptar',
+                  customClass: {
+                    popup: 'custom-modal-swal',
+                    title: 'custom-modal-title-swal',
+                    confirmButton: 'custom-modal-btn-swal'
+                  }
+                });
+              }
+            })
         },
         error: (err) => {
           Swal.fire({
-            title: 'Error al abrir objetivo',
+            title: 'Error al obtener la partida',
             //text: err,
             icon: 'warning',
             confirmButtonText: 'Aceptar',
@@ -320,53 +338,63 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   /** OK de “Incorporar Ejército” guarda y vuelve a ACCIONES */
   onEjercitoOk(): void {
 
-    const requests = Array.from(this.ejercitosAgregados.entries()).map(
-      ([idPais, cant]) =>
-        this.jugadorService.agregarEjercito(
-          this.currentPlayerId!,
-          idPais,
-          cant
-        )
-    );
-
-    if (requests.length === 0) {
+    if (this.ejercitosAgregados.size === 0) {
       this.manualMode = false;
       this.phase = 'ACCIONES';
       return;
     }
-    // forkJoin para ejecutar en paralelo y esperar a todas
-    forkJoin(requests).subscribe({
-      next: (results: number[]) => {
-        console.log('Ejércitos agregados, respuestas del servidor:', results);
-        this.ejercitosAgregados.clear();
-        this.manualMode = false;
-        this.phase = 'ACCIONES';
-      },
-      error: err => {
-        Swal.fire({
-          title: 'Error al guardar los ejercitos',
-          //text: err,
-          icon: 'warning',
-          confirmButtonText: 'Aceptar',
-          customClass: {
-            popup: 'custom-modal-swal',
-            title: 'custom-modal-title-swal',
-            confirmButton: 'custom-modal-btn-swal'
+
+    this.partidaService.getPartida(this.partidaId!)
+      .pipe(
+        switchMap(partida => {
+          this.partida = partida;
+          const jugadorEnTurnoId = partida.turnoActual.id;
+
+          const requests = Array.from(this.ejercitosAgregados.entries()).map(
+            ([idPais, cantidad]) =>
+              this.jugadorService.agregarEjercito(
+                jugadorEnTurnoId,
+                idPais,
+                cantidad
+              )
+          );
+          if (requests.length === 0){
+            return of([] as number[]);
           }
-        });
-        this.phase = 'EJERCITOS';
-      }
-    });
+          // forkJoin para ejecutar en paralelo y esperar a todas
+          return forkJoin(requests);
+        }),
+    switchMap(() => this.partidaService.getPartida(this.partidaId!))
+  ).subscribe({
+        next: partidaActualizada => {
+          this.partida = partidaActualizada;
+          this.paisesList = partidaActualizada.turnoActual.paises;
+          this.ejercitosAgregados.clear();
+          this.manualMode = false;
+          this.phase = 'ACCIONES';
+        },
+        error: err => {
+          Swal.fire({
+            title: 'Error al guardar los ejércitos',
+            icon: 'warning',
+            confirmButtonText: 'Aceptar',
+            customClass: {
+              popup: 'custom-modal-swal',
+              title: 'custom-modal-title-swal',
+              confirmButton: 'custom-modal-btn-swal'
+            }
+          });
+          this.phase = 'EJERCITOS';
+        }
+      });
   }
 
   private loadPaisesDelJugador() {
-    console.log("sadasdqwasdcq", this.currentPlayerId);
     this.partidaService.getPartida(this.partidaId!)
       .subscribe({
         next: (partida: PartidaDto) => {
-          const me = partida.jugadores
-            .find(j => j.id === this.currentPlayerId);
-          this.paisesList = me?.paises ?? [];
+          this.partida = partida;
+          this.paisesList = partida.turnoActual.paises;
         },
         error: (err: any) => {
           Swal.fire({
@@ -434,35 +462,37 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.manualMode = true;
     this.phase = 'EJERCITOS';
 
-    const partida = this.authService.getCurrentPartida();
-    if (!partida) return;
+    this.partidaService.getPartida(this.partidaId!).pipe(
+      switchMap(partida => {
+        this.partida = partida;
+        const jugadorEnTurnoId = partida.turnoActual.id;
 
-    const jugadorId = this.authService.getJugadorId();
-    if (!jugadorId) return;
-    this.jugadorService.getEjercitosAAgregar(jugadorId, partida.id)
-      .subscribe({
-        next: (ejercitos: number) => {
-          this.ejercitosRestantes = ejercitos;
-          this.partidaService.getPartida(partida.id).subscribe(p => {
-            const me = p.jugadores.find(j => j.id === jugadorId)!;
-            this.paisesList = me.paises;
-            this.ejercitosAgregados.clear();
-          });
-        },
-        error: (err) => {
-          Swal.fire({
-            title: 'Error al obtener ejércitos',
-            //text: typeof err === 'string' ? err : err?.message || 'Ocurrió un error inesperado.',
-            icon: 'error',
-            confirmButtonText: 'Aceptar',
-            customClass: {
-              popup: 'custom-modal-swal',
-              title: 'custom-modal-title-swal',
-              confirmButton: 'custom-modal-btn-swal'
-            }
-          });
-        }
-      });
+        return this.jugadorService
+          .getEjercitosAAgregar(jugadorEnTurnoId, partida.id)
+          .pipe(
+            map(cantidad => ({ jugadorEnTurnoId, ejercitos: cantidad }))
+          );
+      })
+    ).subscribe({
+      next: ({ jugadorEnTurnoId, ejercitos }) => {
+        this.ejercitosRestantes = ejercitos;
+        this.paisesList = this.partida!.turnoActual.paises;
+        this.ejercitosAgregados.clear();
+      },
+      error: err => {
+        Swal.fire({
+          title: 'Error al obtener ejércitos',
+          icon: 'warning',
+          confirmButtonText: 'Aceptar',
+          customClass: {
+            popup: 'custom-modal-swal',
+            title: 'custom-modal-title-swal',
+            confirmButton: 'custom-modal-btn-swal'
+          }
+        });
+        this.phase = 'ACCIONES';
+      }
+    });
   }
 
 

@@ -6,6 +6,15 @@
     xmlns="http://www.w3.org/2000/svg"
     class="teg-map"
   >
+
+    <defs>
+      <radialGradient id="grad-turno" cx="50%" cy="50%" r="50%">
+        <stop offset="0%"   stop-color="#d00000"/>
+        <stop offset="50%"  stop-color="#a00000"/>
+        <stop offset="100%" stop-color="#600000"/>
+      </radialGradient>
+    </defs>
+
     <!-- SVG embebido: países -->
     <g id="continent_north_america" class="continent">
       <path class="continent-bg"  fill="#FEB580" stroke="black"/>
@@ -15,7 +24,13 @@
       /* CANADA */
       <g id="1"
       data-country="canada"
-      transform="translate(169, 77) scale(1.5)" class="country" [class.selected]="estaSeleccionado('1')">
+      transform="translate(169, 77) scale(1.5)"
+         class="country"
+         [ngClass]="{
+            'selected': estaSeleccionado('1'),
+            'turno': esPaisEnTurno('1')
+         }"
+      >
       <path d="M27 99.5L20 100.5L19 97L15 96V91.5L12.5 88.5V81L1 65.5L3 51.5L4 42L1 35.5H4L11 24.5L7.5 22L11 12.5C29.4539 3.96941 39.3558 2.31196 60 1L62.5 5H68L69 10.5L80.5 16L78.5 22L75.5 21L71.5 29L75.5 32V37L69 39L66.5 43L70 49.5L65 55L57 52.5L55.5 60.5L47 70L36.5 71L35.5 81L29 88.5L27 99.5Z" fill="#FEB580" stroke="black" />
       <text x="30" y="50" class="country-label">Canadá</text>
       </g>
@@ -23,7 +38,13 @@
     /* YUKON */
     <g id="2"
     data-country="yukon"
-    transform="translate(111, 124) scale(1.5)" class="country" [class.selected]="estaSeleccionado('2')">
+    transform="translate(111, 124) scale(1.5)"
+       class="country"
+       [ngClass]="{
+            'selected': estaSeleccionado('2'),
+            'turno': esPaisEnTurno('2')
+         }"
+    >
     <path d="M5 73.5L15 81L20.5 76.5L31.5 74H40L49.5 69.5L57.5 68L52.5 61.5L49.5 56.5V49L39 32.5L41.5 11.5L38.5 4.5L31.5 1L17 4.5V16.5L11 19.5L5 27.5H11L8.5 33.5L11 39.5L8.5 44.5L1 46.5V55L5 61.5V73.5Z" fill="#FEB580" stroke="black"/>
     <text x="25" y="50" class="country-label">Yukón</text>
     </g>
@@ -31,7 +52,13 @@
     /* ALASKA */
     <g id="3"
     data-country="alaska"
-    transform="translate(68, 171) scale(1.5)" class="country" [class.selected]="estaSeleccionado('3')">
+    transform="translate(68, 171) scale(1.5)"
+       class="country"
+       [ngClass]="{
+            'selected': estaSeleccionado('3'),
+            'turno': esPaisEnTurno('3')
+         }"
+    >
     <path d="M9 73V81.5L15 79.5L22.5 73L25 65.5L32.5 63L42 50L41 47.5L32.5 42V30L27.5 22.5H21.5V10L26.5 8.5V3.5L21.5 7L19 1L13.5 3.5L9 10L2.5 29L1 31.5V67.5L9 73Z" fill="#FEB580" stroke="black"/>
     <text x="15" y="35" class="country-label" transform="rotate(-90 15 35)">Alaska</text>
     </g>
@@ -39,7 +66,13 @@
     /* GROENLANDIA */
     <g id="4"
     data-country="groenlandia"
-    transform="translate(310, 80) scale(1.5)" class="country" [class.selected]="estaSeleccionado('4')">
+    transform="translate(310, 80) scale(1.5)"
+       class="country"
+       [ngClass]="{
+            'selected': estaSeleccionado('4'),
+            'turno': esPaisEnTurno('4')
+         }"
+    >
     <path d="M69 23L77.5 24C56.9663 11.1998 44.6127 5.72941 20 1H10L5.5 4L7.5 8.5L4 13.5L1 21L4 25L12 24L16.5 27.5L18 31L21 27.5L25.5 31V35L31.5 37.5L30 57.5L33 61.5L30 65.5L35 66.5L39.5 69.5V73L43 71V73L49.5 84.5L53 88L59 84.5L57.5 79.5L60 75.5V69.5L65.5 66.5L69 61.5L66.5 58.5V51.5L71 45.5L67.5 41.5L71 36L69 31V23Z" fill="#FEB580" stroke="black"/>
     <text x="40" y="30" class="country-label" transform="rotate(30 40 30)">Groenlandia</text>
     </g>
@@ -47,7 +80,13 @@
     /* OREGON */
     <g id="5"
     data-country="oregon"
-    transform="translate(85, 225) scale(1.5)" class="country" [class.selected]="estaSeleccionado('5')">
+    transform="translate(85, 225) scale(1.5)"
+       class="country"
+       [ngClass]="{
+            'selected': estaSeleccionado('5'),
+            'turno': esPaisEnTurno('5')
+         }"
+    >
     <path d="M93.5 14.5L96 20.5L82.5 29L78 27.5L65 32.5L61 44.5L58 55L53 59L52 63L49.5 67L46 71.5H37H28.5L20 68V59L15 57L11.5 62L7 60.5L5.5 52L1 47L13 37V32.5L16.5 29L22 27.5L28.5 17.5L37 9.5L46 8L56.5 7L65 2L73 1H80L88.5 14.5H93.5Z" fill="#FEB580" stroke="black"/>
     <text x="40" y="30" class="country-label" transform="rotate(-30 40 30)">Oregón</text>
     </g>
@@ -55,7 +94,13 @@
     /* CALIFORNIA */
     <g id="6"
     data-country="california"
-    transform="translate(156, 255) scale(1.5)" class="country" [class.selected]="estaSeleccionado('6')">
+    transform="translate(156, 255) scale(1.5)"
+       class="country"
+       [ngClass]="{
+            'selected': estaSeleccionado('6'),
+            'turno': esPaisEnTurno('6')
+         }"
+    >
     <path d="M60.5 66.5L68.5 68.5L63.5 59L52.5 56.5L50.5 52L44.5 49L36.5 46L34 40.5L40 39L41 35.5L44.5 32H50.5L57 23.5L59.5 25L76.5 23.5L81 20L86.5 16.5V12.5L83 10.5L68.5 8.5L65 7L61.5 3.5L59.5 6H57L53.5 3.5L48 1L44.5 3.5L36.5 8.5L25.5 9.5L17 14L14.5 23.5L11 31L8 38L4 40.5V44L1 47L2 50L17 51L18 53H22L31.5 54L37.5 60.5L45.5 63L44.5 66.5H60.5Z" fill="#FEB580" stroke="black"/>
     <text x="35" y="20" class="country-label" transform="rotate(-30 35 20)">California</text>
     </g>
@@ -63,7 +108,13 @@
     /* MEXICO */
     <g id="7"
     data-country="mexico"
-    transform="translate(215, 290) scale(1.5)" class="country" [class.selected]="estaSeleccionado('7')">
+    transform="translate(215, 290) scale(1.5)"
+       class="country"
+       [ngClass]="{
+            'selected': estaSeleccionado('7'),
+            'turno': esPaisEnTurno('7')
+         }"
+    >
     <path d="M63 48.5L70 54L74.5 48.5L73.5 46L72 43.5H69.5V38L67.5 36.5V33L66.5 32L64.5 30.5L63.5 28.5L62 27.5L59.5 26L58 24.5L57 19.5L54.5 16.5L50.5 15.5L47 11.5H43L39.5 6.5L38 0.5H33L31.5 1.5H27.5L24.5 2.5L20.5 2H17.5L11 9.5L7 10.5L6.5 9.5L3.5 10.5L2 13.5L1 17L9.5 24H15.5L18.5 25.5L22 27.5H26.5L30 28.5L33 30.5L32 33L34 36.5L58 45L59.5 47.5L63 46.5V48.5Z" fill="#FEB580" stroke="black" />
     <text x="35" y="25" class="country-label" transform="rotate(50 35 25)">México</text>
     </g>
@@ -71,7 +122,13 @@
     /* NUEVA_YORK */
     <g id="8"
     data-country="nueva_york"
-    transform="translate(204, 180) scale(1.5)" class="country" [class.selected]="estaSeleccionado('8')">
+    transform="translate(204, 180) scale(1.5)"
+       class="country"
+       [ngClass]="{
+            'selected': estaSeleccionado('8'),
+            'turno': esPaisEnTurno('8')
+         }"
+    >
     <path d="M80 56.5L81 68.5L87.5 67L88.5 58.5L87 54L88.5 48L85.5 45L87.5 40.5L84.5 38L76.5 41.5L71.5 43H66L58.5 41.5L50 36H42L28 28L30 16L22 8L20.5 1L10.5 2L9.5 11.5L4 17.5L3 25.5L1 27L2 31.5L8.5 43L14.5 45L17.5 50.5L26 55.5L30 53.5L36 57.5L51.5 59.5L56 62L65 56.5H80Z" fill="#FEB580" stroke="black"/>
     <text x="25" y="35" class="country-label" transform="rotate(40 25 35)">Nueva York</text>
     </g>
@@ -79,7 +136,13 @@
     /* TERRANOVA */
     <g id="9"
     data-country="terranova"
-    transform="translate(235, 165) scale(1.5)" class="country" [class.selected]="estaSeleccionado('9')">
+    transform="translate(235, 165) scale(1.5)"
+       class="country"
+       [ngClass]="{
+            'selected': estaSeleccionado('9'),
+            'turno': esPaisEnTurno('9')
+         }"
+    >
     <path d="M1 10L8.5 2V3.5V8L19 13L25 11L24 14.5L30 18L35.5 16.5V23.5L40 27.5L47 26L51.5 29L56.5 27.5L60 30H69L64.5 36.5V46L49 53.5L44.5 51H38.5L30 46L19 44.5L8.5 38.5V26L1 16.5V10Z" fill="#FEB580" stroke="black"/>
     <text x="20" y="35" class="country-label" transform="rotate(40 25 35)">Terranova</text>
     </g>
@@ -87,7 +150,13 @@
     /* LABRADOR */
     <g id="10"
     data-country="labrador"
-    transform="translate(285, 152) scale(1.4)" class="country" [class.selected]="estaSeleccionado('10')">
+    transform="translate(285, 152) scale(1.4)"
+       class="country"
+       [ngClass]="{
+            'selected': estaSeleccionado('10'),
+            'turno': esPaisEnTurno('10')
+         }"
+    >
     <path d="M2.5 34.5V28.5L1 27V18.5L4 16.5V8L5 5H10.5L15.5 1L19.5 2H25.5L29.5 8L33.5 12L32.5 16.5L38.5 15V23L42.5 28.5L41.5 36.5L37 40L29.5 41.5L26.5 39L19.5 40L15.5 37.5L8.5 39L2.5 34.5Z" fill="#FEB580" stroke="black"/>
     <text x="20" y="30" class="country-label">Labrador</text>
     </g>
@@ -103,7 +172,12 @@
       <g
         id="11"
         data-country="argentina"
-        transform="translate(340, 450) scale(1.5)" class="country" [class.selected]="estaSeleccionado('11')"
+        transform="translate(340, 450) scale(1.5)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('11'),
+            'turno': esPaisEnTurno('11')
+         }"
       >
         <!-- X=235, Y=520 del texto original -->
         <path
@@ -120,7 +194,12 @@
       <g
         id="12"
         data-country="brasil"
-        transform="translate(375, 352) scale(1.5)" class="country" [class.selected]="estaSeleccionado('12')"
+        transform="translate(375, 352) scale(1.5)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('12'),
+            'turno': esPaisEnTurno('12')
+         }"
       >
         <!-- X=305, Y=450 del texto original -->
         <path
@@ -132,7 +211,13 @@
       </g>
 
       <!-- PERU -->
-      <g id="13" data-country="peru" transform="translate(312, 397) scale(1.5)" class="country" [class.selected]="estaSeleccionado('13')">
+      <g id="13" data-country="peru" transform="translate(312, 397) scale(1.5)"
+         class="country"
+         [ngClass]="{
+            'selected': estaSeleccionado('13'),
+            'turno': esPaisEnTurno('13')
+         }"
+      >
         <!-- X=220, Y=450 del texto original -->
         <path
           d="M21.5403 36.7594H17.116L14.6153 38.2983L13.1726 41.0875L10.3834 38.2983L9.13305 35.8938L6.53617 32.6236L5.86292 28.6803L3.26606 25.6987L4.32404 21.2744L1.72718 17.7157L1.24628 13.0029L1.72718 10.3099L4.32404 8.77099L6.53617 7.80919L9.90247 6.46267L14.6153 5.50087L17.116 2.13457H21.5403L22.5982 3.00019H29.2347L30.2926 2.13457H35.7749L41.9304 1.07658L46.5471 5.50087L45.0082 6.46267L45.5853 15.5036H48.4707L49.6248 17.7157L52.895 21.2744L54.2415 23.4865L55.1071 30.123L56.1651 38.2983V41.5684L53.472 40.5104L47.9898 38.2983L40.8725 36.7594L37.3138 35.8938H33.5628L31.3506 38.2983H21.5403V36.7594Z"
@@ -146,7 +231,12 @@
       <g
         id="14"
         data-country="colombia"
-        transform="translate(302, 342) scale(1.5)" class="country" [class.selected]="estaSeleccionado('14')"
+        transform="translate(302, 342) scale(1.5)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('14'),
+            'turno': esPaisEnTurno('14')
+         }"
       >
         <!-- X=255, Y=385 del texto original -->
         <path
@@ -158,7 +248,13 @@
       </g>
 
       <!-- CHILE -->
-      <g id="15" data-country="chile" transform="translate(328, 452) scale(1.5)" class="country" [class.selected]="estaSeleccionado('15')">
+      <g id="15" data-country="chile" transform="translate(328, 452) scale(1.5)"
+         class="country"
+         [ngClass]="{
+            'selected': estaSeleccionado('15'),
+            'turno': esPaisEnTurno('15')
+         }"
+      >
         <!-- X=180, Y=520 del texto original -->
         <path
           d="M10.1786 76.6845V80.3836L5.84973 81.3281L4.1969 79.3605L3.09502 75.6613V72.6704V69.9157L0.576416 68.0268L1.28477 65.5082L3.56724 63.4618L2.62278 59.8414L3.56724 55.3551L3.09502 45.5956L1.6783 43.3131L3.09502 37.0166V29.4608L5.06266 27.6506L1.6783 24.9746L2.62278 22.9282L4.43302 21.7476V7.50182L2.62278 5.21934L3.09502 3.48781L5.53491 0.811798L10.4147 1.91369H21.8271V4.27487L20.3317 5.21934V12.1455L19.1511 13.2474L17.9705 20.2522L19.1511 28.4376V31.7433L13.5629 37.0166V40.6371V46.3039L12.2249 54.0958V68.0268L8.84057 69.9157V75.3465L10.1786 76.6845Z"
@@ -174,7 +270,12 @@
       <g
         id="16"
         data-country="uruguay"
-        transform="translate(398, 452) scale(1.5)" class="country" [class.selected]="estaSeleccionado('16')"
+        transform="translate(398, 452) scale(1.5)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('16'),
+            'turno': esPaisEnTurno('16')
+         }"
       >
         <!-- X=305, Y=510 del texto original -->
         <path
@@ -196,7 +297,12 @@
       <g
         id="17"
         data-country="gran_bretana"
-        transform="translate(540, 90) scale(1.6)" class="country" [class.selected]="estaSeleccionado('17')"
+        transform="translate(540, 90) scale(1.6)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('17'),
+            'turno': esPaisEnTurno('17')
+         }"
       >
         <path
           d="M103.5 68L102.5 67H101L100 68V70.5L98.5 72L97 74L95 73.5L93.5 74L92 75V77.5L93 79.5L92 81H89L87 82.5L86 84.5L85.5 86.5L86.5 87.5V89.5L85.5 90.5L84 89.5L82.5 89L82 90.5V92.5L81 94.5L80 95L79.5 96.5V98L78.5 99.5L77 100.5V102.5L75 103L74 105L73 106L72 107L71.5 108.5L70 108L68.5 107.5L68 109V112.5L67 113L66 114.5L65 115V117.5L70.5 117L72 116.5L73 118.5L75.5 119L77.5 118.5L79 120L80 121H82L83.5 122L85.5 121.5L88 121H91L92 120L92.5 118.5L94 116.5L95.5 117.5H97L99 117L100 116H102L103.5 115L104.5 114V109.5L104 108V106.5L106 105.5L107.5 104.5L108 103V99.5L107.5 97.5L106 96.5V94L105 92.5L104 91.5L103 90V87L104 85.5L104.5 84L104 82.5L103 81.5V79L104.5 77.5V75L104 73.5L104.5 72.5V69L103.5 68Z"
@@ -213,7 +319,12 @@
     <g
       id="18"
       data-country="islandia"
-      transform="translate(500, 95) scale(1.6)" class="country" [class.selected]="estaSeleccionado('18')"
+      transform="translate(500, 95) scale(1.6)"
+      class="country"
+      [ngClass]="{
+            'selected': estaSeleccionado('18'),
+            'turno': esPaisEnTurno('18')
+         }"
     >
       <!-- X=495, Y=130 del texto original -->
       <path
@@ -230,7 +341,12 @@
     <g
       id="19"
       data-country="espana"
-      transform="translate(638, 322) scale(1.6)" class="country" [class.selected]="estaSeleccionado('19')"
+      transform="translate(638, 322) scale(1.6)"
+      class="country"
+      [ngClass]="{
+            'selected': estaSeleccionado('19'),
+            'turno': esPaisEnTurno('19')
+         }"
     >
       <!-- X=495, Y=240 del texto original -->
       <path
@@ -245,7 +361,12 @@
     <g
       id="20"
       data-country="francia"
-      transform="translate(696, 255) scale(1.6)" class="country" [class.selected]="estaSeleccionado('20')"
+      transform="translate(696, 255) scale(1.6)"
+      class="country"
+      [ngClass]="{
+            'selected': estaSeleccionado('20'),
+            'turno': esPaisEnTurno('20')
+         }"
     >
       <!-- X=555, Y=210 del texto original -->
       <path
@@ -260,7 +381,12 @@
     <g
       id="21"
       data-country="alemania"
-      transform="translate(765, 233) scale(1.6)" class="country" [class.selected]="estaSeleccionado('21')"
+      transform="translate(765, 233) scale(1.6)"
+      class="country"
+      [ngClass]="{
+            'selected': estaSeleccionado('21'),
+            'turno': esPaisEnTurno('21')
+         }"
     >
       <!-- X=575, Y=160 del texto original -->
       <path
@@ -277,7 +403,12 @@
     <g
       id="22"
       data-country="italia"
-      transform="translate(767, 317) scale(1.6)" class="country" [class.selected]="estaSeleccionado('22')"
+      transform="translate(767, 317) scale(1.6)"
+      class="country"
+      [ngClass]="{
+            'selected': estaSeleccionado('22'),
+            'turno': esPaisEnTurno('22')
+         }"
     >
       <!-- X=615, Y=210 del texto original -->
       <path
@@ -294,7 +425,12 @@
     <g
       id="23"
       data-country="polonia"
-      transform="translate(792, 225) scale(1.6)" class="country" [class.selected]="estaSeleccionado('23')"
+      transform="translate(792, 225) scale(1.6)"
+      class="country"
+      [ngClass]="{
+            'selected': estaSeleccionado('23'),
+            'turno': esPaisEnTurno('23')
+         }"
     >
       <!-- X=635, Y=160 del texto original -->
       <path
@@ -306,7 +442,13 @@
     </g>
 
     <!-- RUSIA -->
-    <g id="24" data-country="rusia" transform="translate(795, 92) scale(1.6)" class="country" [class.selected]="estaSeleccionado('24')">
+    <g id="24" data-country="rusia" transform="translate(795, 92) scale(1.6)"
+       class="country"
+       [ngClass]="{
+            'selected': estaSeleccionado('24'),
+            'turno': esPaisEnTurno('24')
+         }"
+    >
       <!-- X=670, Y=250 del texto original -->
       <path
         d="M30.6094 0.5L31.6094 2L32.6094 1.5L34.1094 1H35.6094L36.1094 2L37.6094 2.5L38.6094 3L39.1094 6.5L38.6094 9.5L37.1094 11L36.6094 12.5L35.6094 14.5L35.1094 16.5V17.5L35.6094 18.5H40.1094L41.1094 19L41.6094 20.5L42.6094 21.5L43.1094 22.5H47.6094V24H50.6094L51.1094 25.5V28.5L52.1094 29.5V35.5L51.1094 36.5L53.1094 39.5L57.1094 41.5L60.6094 45H65.6094L66.6094 48.5L67.6094 50.5L67.1094 51.5L66.6094 53L65.6094 54.5L65.1094 55.5L64.1094 57V58H67.6094L68.1094 59.5V60.5L67.1094 62V66L69.1094 67.5L70.1094 69V75.5L69.1094 76.5V79L70.1094 80V81L71.6094 82H73.6094L74.1094 86L76.1094 88L77.1094 89.5L77.6094 90.5V92L78.6094 92.5V94L80.1094 94.5L81.1094 96L82.1094 97L84.1094 98.5L84.6094 99.5L85.6094 101V105.5L86.6094 106.5V107.5H88.6094L89.1094 108.5H90.6094V110H83.6094L83.1094 111.5H80.6094L79.1094 111L77.1094 110.5V113.5L76.1094 114.5H74.1094L73.1094 116.5L72.6094 119L71.1094 120L70.1094 121H68.1094L67.1094 122.5L64.6094 123.5L63.6094 124.5L62.6094 125H61.1094L60.5 124.5L60 122.5L59 121.46V120L60.5 118.46L60 113.96L57.5 113.46L56 112.96L55 110.96L53 108.96V104.46L52 102.96L51 101.96V100.46L49 99.96L47 96.96L46 95.96L44 95.46L42.5 93.96L41 94.96H32V92.96L31.5 91.96L30 90.46L29 89.96L27 90.46L26 89.96V87.96H22L21 88.96H20L18 87.96L16 85.96L15 85.46L13.5 84.46L12.5 83.46L11 82.96H5.60938V80.5L6.10938 78.5V75.5L6.60938 74.5L7.60938 73L8.60938 72L9.10938 69.5V66.5L6.60938 64V62.5L5.60938 62V58.5L6.60938 58V56.5L2.60938 52.5V50.5L3.10938 49L3.60938 48.5L2.60938 47.5L1.10938 45.5L0.609375 43.5L0 42.96L1.10938 41.96L2 40.96L3.10938 39.96L3.60938 38.96V37.46L3.10938 35.96L4.5 34.96V32.96L3.60938 30.46L3.10938 29.46L2 27.96L2.60938 25.96L2 18.5L3.10938 17.5V16.5L4.5 15.7549V13.96L5.60938 12.96L6.60938 11.96L7.60938 11L8.60938 12.5H10.6094L12.1094 11L13.6094 10L15.6094 9.5L17.6094 6.5L19.6094 6L21.6094 5L22.6094 4L23.1094 3H24.6094L25.6094 2L27.1094 1L29.1094 0L30.6094 0.5Z"
@@ -320,7 +462,12 @@
     <g
       id="25"
       data-country="suecia"
-      transform="translate(725,102) scale(1.6)" class="country" [class.selected]="estaSeleccionado('25')"
+      transform="translate(725,102) scale(1.6)"
+      class="country"
+      [ngClass]="{
+            'selected': estaSeleccionado('25'),
+            'turno': esPaisEnTurno('25')
+         }"
     >
       <!-- X=555, Y=125 del texto original -->
       <path
@@ -341,7 +488,12 @@
       <g
         id="26"
         data-country="arabia"
-        transform="translate(910, 325) scale(1.6)" class="country" [class.selected]="estaSeleccionado('26')"
+        transform="translate(910, 325) scale(1.6)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('26'),
+            'turno': esPaisEnTurno('26')
+         }"
       >
         <!-- X=745, Y=380 del texto original -->
         <path
@@ -353,7 +505,13 @@
       </g>
 
       <!-- ARAL -->
-      <g id="27" data-country="aral" transform="translate(862, 72) scale(1.6)" class="country" [class.selected]="estaSeleccionado('27')">
+      <g id="27" data-country="aral" transform="translate(862, 72) scale(1.6)"
+         class="country"
+         [ngClass]="{
+            'selected': estaSeleccionado('27'),
+            'turno': esPaisEnTurno('27')
+         }"
+      >
         <!-- X=805, Y=210 del texto original -->
         <path
           stroke="black"
@@ -364,7 +522,13 @@
       </g>
 
       <!-- CHINA -->
-      <g id="28" data-country="china" transform="translate(992, 120) scale(1.6)" class="country" [class.selected]="estaSeleccionado('28')">
+      <g id="28" data-country="china" transform="translate(992, 120) scale(1.6)"
+         class="country"
+         [ngClass]="{
+            'selected': estaSeleccionado('28'),
+            'turno': esPaisEnTurno('28')
+         }"
+      >
         <path
           stroke="black"
           d="M2.5 99L1.5 102.5L2.5 106L4.5 107.5L6 109L7 109.5L8 111L9 112L11 111.5L12.5 111L13.5 110.5L14.5 111.5H15.5V109.5L16.5 109L17 108.5L18.5 109.5V110.5H22L23 109.5H26.5V108.5H30L30.5 109.5H32V111.5H34L35.5 112.5H38.5L39.5 110.5H43L44 109.5V108.5H45.5V107.5H49.5V104.5H54.5V103.5H55.5V102.5H58L61.5 102L64 100L65.5 99L66.5 101.5L70 99L74.5 96.5V94.5L78 92.5L81 88.5L85.5 87.5H89L92.5 85V80L91.5 78L93.5 75.5V74L95.5 71.5V68L93.5 66V63.5C92.6667 62.8333 90.9 61.5 90.5 61.5C90.1 61.5 89.3333 59.8333 89 59L86.5 57H82.5L80.5 56H78.5L74 55L72 51.5L69 49.5L67.5 50.5V53L65 55L61.5 54V51.5L59.5 49.5L56.5 49L53.5 46.5V37.5L49.5 38.5L52.5 33L47.5 29L46.5 27.5L45.5 26.5V21L47.5 22.5V24.5L48.5 26.5H49.5L50.5 24.5L52 22.5L50.5 21V14.5L49.5 12.5L47.5 10.5L45.5 10V7L43 4.5L41 4L39.5 2L37.5 1L35.5 2L34.5 3.5L33 4H24.5L21.5 4.5V5.5V7.5H22.5V10L19.5 12.5H18.5L16.5 14.5H13.5L10.5 16.5V19L11.5 20V23L12.5 24.5V28.5L13.5 29V35L14 36.5V38.5L15.5 43L24.5 51.5V53H23.5L23 59L26.5 61.5V68.5L24.5 72H23V75L12 86V87.5L13.5 88.5L10.5 92.5V95.5L9.5 96.5H6L2.5 99Z"
@@ -377,7 +541,12 @@
       <g
         id="29"
         data-country="india"
-        transform="translate(1004, 290) scale(1.6)" class="country" [class.selected]="estaSeleccionado('29')"
+        transform="translate(1004, 290) scale(1.6)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('29'),
+            'turno': esPaisEnTurno('29')
+         }"
       >
         <path
           stroke="black"
@@ -388,7 +557,13 @@
       </g>
 
       <!-- IRAN -->
-      <g id="30" data-country="iran" transform="translate(897, 163) scale(1.6)" class="country" [class.selected]="estaSeleccionado('30')">
+      <g id="30" data-country="iran" transform="translate(897, 163) scale(1.6)"
+         class="country"
+         [ngClass]="{
+            'selected': estaSeleccionado('30'),
+            'turno': esPaisEnTurno('30')
+         }"
+      >
         <!-- X=805, Y=310 del texto original -->
         <path
           stroke="black"
@@ -404,7 +579,12 @@
       <g
         id="31"
         data-country="tartaria"
-        transform="translate(891, 45) scale(1.6)" class="country" [class.selected]="estaSeleccionado('31')"
+        transform="translate(891, 45) scale(1.6)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('31'),
+            'turno': esPaisEnTurno('31')
+         }"
       >
         <path
           stroke="black"
@@ -420,7 +600,12 @@
       <g
         id="32"
         data-country="taymyr"
-        transform="translate(937, 57) scale(1.6)" class="country" [class.selected]="estaSeleccionado('32')"
+        transform="translate(937, 57) scale(1.6)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('32'),
+            'turno': esPaisEnTurno('32')
+         }"
       >
         <!-- X=865, Y=150 del texto original -->
         <path
@@ -437,7 +622,12 @@
       <g
         id="33"
         data-country="japon"
-        transform="translate(1080, 100) scale(1.6)" class="country" [class.selected]="estaSeleccionado('33')"
+        transform="translate(1080, 100) scale(1.6)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('33'),
+            'turno': esPaisEnTurno('33')
+         }"
       >
         <path
           stroke="black"
@@ -454,7 +644,12 @@
       <g
         id="34"
         data-country="kamchatka"
-        transform="translate(1000, 66) scale(1.6)" class="country" [class.selected]="estaSeleccionado('34')"
+        transform="translate(1000, 66) scale(1.6)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('34'),
+            'turno': esPaisEnTurno('34')
+         }"
       >
         <!-- X=995, Y=160 del texto original -->
         <path
@@ -471,7 +666,12 @@
       <g
         id="35"
         data-country="siberia"
-        transform="translate(915, 80) scale(1.6)" class="country" [class.selected]="estaSeleccionado('35')"
+        transform="translate(915, 80) scale(1.6)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('35'),
+            'turno': esPaisEnTurno('35')
+         }"
       >
         <!-- X=930, Y=150 del texto original -->
         <path
@@ -486,7 +686,12 @@
       <g
         id="36"
         data-country="mongolia"
-        transform="translate(917, 143) scale(1.6)" class="country" [class.selected]="estaSeleccionado('36')"
+        transform="translate(917, 143) scale(1.6)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('36'),
+            'turno': esPaisEnTurno('36')
+         }"
       >
         <!-- X=925, Y=210 del texto original -->
         <path
@@ -498,7 +703,13 @@
       </g>
 
       <!-- GOBI -->
-      <g id="37" data-country="gobi" transform="translate(965, 185) scale(1.6)" class="country" [class.selected]="estaSeleccionado('37')">
+      <g id="37" data-country="gobi" transform="translate(965, 185) scale(1.6)"
+         class="country"
+         [ngClass]="{
+            'selected': estaSeleccionado('37'),
+            'turno': esPaisEnTurno('37')
+         }"
+      >
         <!-- X=865, Y=270 del texto original -->
         <path
           stroke="black"
@@ -512,7 +723,12 @@
       <g
         id="38"
         data-country="malasia"
-        transform="translate(1070, 260) scale(1.6)" class="country" [class.selected]="estaSeleccionado('38')"
+        transform="translate(1070, 260) scale(1.6)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('38'),
+            'turno': esPaisEnTurno('38')
+         }"
       >
         <!-- X=915, Y=430 del texto original -->
         <path
@@ -527,7 +743,12 @@
       <g
         id="39"
         data-country="turquia"
-        transform="translate(855, 267) scale(1.6)" class="country" [class.selected]="estaSeleccionado('39')"
+        transform="translate(855, 267) scale(1.6)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('39'),
+            'turno': esPaisEnTurno('39')
+         }"
       >
         <!-- X=745, Y=310 del texto original -->
         <path
@@ -542,7 +763,12 @@
       <g
         id="40"
         data-country="israel"
-        transform="translate(874, 312) scale(1.6)" class="country" [class.selected]="estaSeleccionado('40')"
+        transform="translate(874, 312) scale(1.6)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('40'),
+            'turno': esPaisEnTurno('40')
+         }"
       >
         <!-- X=745, Y=260 del texto original -->
         <path
@@ -566,7 +792,12 @@
       <g
         id="41"
         data-country="sahara"
-        transform="translate(706, 406) scale(1.6)" class="country" [class.selected]="estaSeleccionado('41')"
+        transform="translate(706, 406) scale(1.6)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('41'),
+            'turno': esPaisEnTurno('41')
+         }"
       >
         <!-- X=495, Y=400 del texto original -->
         <path
@@ -581,7 +812,12 @@
       <g
         id="42"
         data-country="etiopia"
-        transform="translate(798, 435) scale(1.6)" class="country" [class.selected]="estaSeleccionado('42')"
+        transform="translate(798, 435) scale(1.6)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('42'),
+            'turno': esPaisEnTurno('42')
+         }"
       >
         <!-- X=555, Y=450 del texto original -->
         <path
@@ -596,7 +832,12 @@
       <g
         id="43"
         data-country="egipto"
-        transform="translate(800, 400) scale(1.6)" class="country" [class.selected]="estaSeleccionado('43')"
+        transform="translate(800, 400) scale(1.6)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('43'),
+            'turno': esPaisEnTurno('43')
+         }"
       >
         <!-- X=575, Y=395 del texto original -->
         <path
@@ -611,7 +852,12 @@
       <g
         id="44"
         data-country="madagascar"
-        transform="translate(930, 470) scale(1.6)" class="country" [class.selected]="estaSeleccionado('44')"
+        transform="translate(930, 470) scale(1.6)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('44'),
+            'turno': esPaisEnTurno('44')
+         }"
       >
         <path
           d="M22.5003 41.9999L23.5003 40.9999L27 41H28C28.5 41 28 40.5 28 40V38.5V37V36.5V36V35.5V35V34.5V34C28 33.8333 27.9 33.4 27.5 33C27 32.5 27.5 33 28 33C28.4 33 28.1667 32.6667 28 32.5H28.5L29 32V31.5V30.5V29.5C29 29 28.5 29.5 28.5 29C28.5 28.6 28.1667 29.1667 28 29.5L27 29H26.5C26.1 29 26.3333 28.6667 26.5 28.5V27V26.4999L27.5 26V25.5C27.8333 25.5 28.6 25.4 29 25L29.5 24.4999L30.5 23.5V21V18.9999V17V15V13.4999H31C31 13.4999 32 13.4999 32 13V12V10.5V9.5C32 9.1 32.3333 9 32.5 9C32.6667 8.66667 33.5 7.6 35.5 6C35.5 5.5 36 5.5 36 4.5V2.5C36 2.1 35.3333 2 35 2H34H32H31L29.5 1C29.3333 0.833333 28.8 0.5 28 0.5C27.6 0.5 27.5 0.833333 27.5 1C27.5 1.16667 27.4 1.5 27 1.5C26.5 1.5 27 2 26.5 2C26 2 26 2.5 25.5 2.5C25.1 2.5 25 2.83333 25 3L24 3.5H23.5003H22H20C20.1667 3.66667 20.2 4 19 4C17.5 4 18.5 4.5 17.5 4.5C16.5 4.5 17 5 16.5 5.5L15.5 6.5L14.5 7.5C14 8 14 8 14 8.5C14 8.9 13.6667 9 13.5 9C13.3333 9.16667 13 9.6 13 10C13 10.5 12.5 10.5 12.5 11.5C12.5 12.5 12 12 11.5 12.5C11.1 12.9 11.3333 12.3333 11.5 12C11.3333 12.1667 10.9 12.7 10.5 13.4999C10 13.9999 10.5 14 8.5 14.5C7.5 14.5 7.5 14.5 7.5 14C7.5 13.5 7 13.4999 6.5 12.9999C6.1 12.5999 6 12.8332 6 12.9999L5.5 13.4999C5.33333 13.8332 4.8 14.6999 4 15.4999C3.49968 15.4999 3.5 15.9999 3.00032 16.4999C2.60057 16.8999 2.83354 17.3332 3 17.4999V18.9999V20.4999V21.9999V22.9999C3 22.9999 3.00032 23.9999 2.5 24.4999C2.09975 24.8999 2.33323 24.9999 2.5 24.9999L2.50032 26.4999C2.50032 26.8999 2.83365 26.9999 3.00032 26.9999L3.5 27.4999L4.50032 28.4999L5 28.9999L6 29.4999V30.4999V30.9999V31.9999C6.0001 32.3332 5.70032 33.2999 4.50032 34.4999C4.10057 34.8999 4.00021 35.3332 4 35.4999C4 35.8332 3.9 36.5999 3.5 36.9999C3 37.4999 3.5 37.9999 3.00032 39.4999C3.00032 40.4999 3.00032 40.4999 2.50032 41.9999C2.10032 43.1999 2.33365 43.1666 2.50032 42.9999V43.9999C2.50032 44.3332 2.30032 45.1999 1.50032 45.9999C0.700315 46.7999 1.16698 46.9999 1.50032 46.9999V49.4999V50.4999C1.66698 50.8332 2.10032 51.5999 2.50032 51.9999C2.90032 52.3999 3.00032 52.8332 3.00032 52.9999C3.33365 52.9999 4.10032 53.0999 4.50032 53.4999C4.90032 53.8999 5.66698 54.3332 6.00032 54.4999H6.50032C7.00032 54.8332 8.00032 55.5999 8.00032 55.9999V56.9999L9.00032 57.9999L9.50031 58.4999L10.0003 57.9999L13.0003 58.4999L14.0003 56.9999C14.167 56.9999 14.6003 56.7999 15.0003 55.9999V55.4999V54.4999L16.0003 53.9999L16.5003 54.4999C16.667 54.6666 17.1003 54.9999 17.5003 54.9999H18.0003L19.0003 54.4999V52.9999L19.5003 51.9999C19.8336 51.6666 20.5003 50.8999 20.5003 50.4999C20.5003 50.0999 20.167 49.6666 20.0003 49.4999C19.8336 49.1666 19.5003 48.3999 19.5003 47.9999V46.9999L20.5003 45.9999L21.5003 44.9999L22.0003 43.9999V42.9999L22.5003 41.9999Z"
@@ -628,7 +874,13 @@
       </g>
 
       <!-- ZAIRE -->
-      <g id="45" data-country="zaire" transform="translate(760, 462) scale(1.6)" class="country" [class.selected]="estaSeleccionado('45')">
+      <g id="45" data-country="zaire" transform="translate(760, 462) scale(1.6)"
+         class="country"
+         [ngClass]="{
+            'selected': estaSeleccionado('45'),
+            'turno': esPaisEnTurno('45')
+         }"
+      >
         <!-- X=525, Y=500 del texto original -->
         <path
           stroke="black"
@@ -642,7 +894,12 @@
       <g
         id="46"
         data-country="sudafrica"
-        transform="translate(826, 492) scale(1.6)" class="country" [class.selected]="estaSeleccionado('46')"
+        transform="translate(826, 492) scale(1.6)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('46'),
+            'turno': esPaisEnTurno('46')
+         }"
       >
         <!-- X=585, Y=510 del texto original -->
         <path
@@ -665,7 +922,12 @@
       <g
         id="47"
         data-country="sumatra"
-        transform="translate(990, 400) scale(1.5)" class="country" [class.selected]="estaSeleccionado('47')"
+        transform="translate(990, 400) scale(1.5)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('47'),
+            'turno': esPaisEnTurno('47')
+         }"
       >
         <!-- X=895, Y=540 del texto original -->
         <path
@@ -682,7 +944,12 @@
       <g
         id="48"
         data-country="borneo"
-        transform="translate(1060, 340) scale(1.5)" class="country" [class.selected]="estaSeleccionado('48')"
+        transform="translate(1060, 340) scale(1.5)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('48'),
+            'turno': esPaisEnTurno('48')
+         }"
       >
         <!-- X=955, Y=540 del texto original -->
         <path
@@ -696,7 +963,13 @@
       </g>
 
       <!-- JAVA -->
-      <g id="49" data-country="java" transform="translate(1130, 330) scale(1.5)" class="country" [class.selected]="estaSeleccionado('49')">
+      <g id="49" data-country="java" transform="translate(1130, 330) scale(1.5)"
+         class="country"
+         [ngClass]="{
+            'selected': estaSeleccionado('49'),
+            'turno': esPaisEnTurno('49')
+         }"
+      >
         <!-- X=925, Y=580 del texto original -->
         <path
           d="M4.92034 49.2822L12.2447 52.6392V49.2822H15.2965L16.3647 45.62L18.6535 42.263V33.2601H23.0787L25.6727 29.7505L27.0461 24.4098L29.4875 20.1372L27.0461 16.6276L25.6727 9.45586V1.06334H21.7054L14.5336 4.26776L13.3129 7.0144L11.4818 13.118L5.98848 15.5595L3.54703 19.3743L4.92034 23.3417V29.7505L0.800385 31.7342V37.6852L3.54703 39.9741L1.86852 44.3992L4.92034 49.2822Z"
@@ -712,7 +985,12 @@
       <g
         id="50"
         data-country="australia"
-        transform="translate(1060, 425) scale(1.5)" class="country" [class.selected]="estaSeleccionado('50')"
+        transform="translate(1060, 425) scale(1.5)"
+        class="country"
+        [ngClass]="{
+            'selected': estaSeleccionado('50'),
+            'turno': esPaisEnTurno('50')
+         }"
       >
         <!-- X=990, Y=625 del texto original -->
         <path
@@ -756,7 +1034,7 @@
       <line data-source="egipto" data-target="polonia" x1="860" y1="420" x2="852" y2="320" class="connection" />
       <line data-source="egipto" data-target="turquia" x1="870" y1="415" x2="870" y2="322" class="connection" />
       <line data-source="egipto" data-target="israel" x1="880" y1="415" x2="890" y2="360" class="connection" />
-      <line data-source="egipto" data-target="madagascar" x1="905" y1="485" x2="950" y2="500" class="connection" />
+      <line data-source="egipto" data-target="madagascar" x1="915" y1="450" x2="950" y2="500" class="connection" />
       <line data-source="madagascar" data-target="zaire" x1="945" y1="550" x2="820" y2="620" class="connection" />
       <line data-source="zaire" data-target="madagascar" x1="810" y1="515" x2="820" y2="620" class="connection" />
 

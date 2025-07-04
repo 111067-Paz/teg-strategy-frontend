@@ -158,3 +158,12 @@
   fill: #f06292;
 }
 
+.country.turno path {
+  fill: url(#grad-turno);
+  stroke: #570000;
+  stroke-width: 2px;
+}
+
+.country.turno .country-label {
+  fill: #ffffff;
+}
