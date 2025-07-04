@@ -24,32 +24,6 @@ import Swal from 'sweetalert2';
 
 type Phase = 'OBJETIVO' | 'PAISES' | 'EJERCITOS' | 'ACCIONES';
 
-export enum EstadoPartida {
-  CREADA = 'CREADA',
-  INICIADA = 'INICIADA',
-  PRIMERA_RONDA = 'PRIMERA_RONDA',
-  SEGUNDA_RONDA = 'SEGUNDA_RONDA',
-  INICIO_HOSTILIDADES = 'INICIO_HOSTILIDADES',
-  EN_CURSO = 'EN_CURSO'
-}
-export function avanzarEstado(estadoActual: "CREADA" | "INICIADA" | "PRIMERA_RONDA" | "SEGUNDA_RONDA" | "INICIO_HOSTILIDADES" | "EN_CURSO" | "PAUSADA" | "FINALIZADA"): EstadoPartida {
-  switch (estadoActual) {
-    case EstadoPartida.CREADA:
-      return EstadoPartida.INICIADA;
-    case EstadoPartida.INICIADA:
-      return EstadoPartida.PRIMERA_RONDA;
-    case EstadoPartida.PRIMERA_RONDA:
-      return EstadoPartida.SEGUNDA_RONDA;
-    case EstadoPartida.SEGUNDA_RONDA:
-      return EstadoPartida.INICIO_HOSTILIDADES;
-    case EstadoPartida.INICIO_HOSTILIDADES:
-      return EstadoPartida.EN_CURSO;
-    case EstadoPartida.EN_CURSO:
-      return EstadoPartida.INICIO_HOSTILIDADES;
-    default:
-      throw new Error(`No se puede avanzar desde el estado: ${estadoActual}`);
-  }
-}
 @Component({
   selector: 'app-partida-layout',
   imports: [
@@ -109,6 +83,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   authService: AuthService = inject(AuthService);
   paisesDestino: PaisResumenDto[] = [];
   private paisService = inject(PaisService)
+  errorMessage: string = '';
   constructor(
     private partidaService: PartidaService,
     private jugadorService: JugadorService,
@@ -118,7 +93,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.currentPlayerId = this.authService.getJugadorId()!;
     this.openObjetivo();
     this.partida = this.authService.getCurrentPartida()!;
-    this.currentPlayer = this.partida.turnoActual.nombre.toUpperCase();
+    this.currentPlayer = this.authService.getCurrentPartida()!.turnoActual.nombre.toUpperCase();
   }
 
   onPaisOrigenSeleccionado(idPaisOrigen: number) {
@@ -277,7 +252,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.phase = 'ACCIONES';
   }
   onFinishTurn() {
-    let partida = this.authService.getCurrentPartida();
+    /*let partida = this.authService.getCurrentPartida();
     if (!partida) {
       return;
     }
@@ -306,7 +281,37 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           }
         });
       }
-    });
+    });*/
+    if (!this.partida!.turnoActual.esBot) {
+      this.jugarTurno();
+    }
+    this.partidaService.cambiarTurno(this.partida?.id!).subscribe({
+      next: response => {
+        this.partida = response;
+        this.currentPlayer = response.turnoActual.nombre.toUpperCase();
+        if (this.partida.turnoActual.esBot) {
+          this.jugarTurno();
+        }
+        console.log(response);
+      },
+      error: err => {
+        this.errorMessage = "Error al cambiar el turno" + err.message;
+      }
+    })
+
+  }
+  //Todo: Probar finalizar turnos hasta que de error en esta línea
+  jugarTurno(): void {
+    this.partidaService.jugarTurno(this.partidaId!).subscribe({
+      next: () => {
+        if (this.partida!.turnoActual.esBot) {
+          this.onFinishTurn();
+        }
+      },
+      error: err => {
+        this.errorMessage = "Error al intentar jugar" + err.message;
+      }
+    })
   }
 
 
