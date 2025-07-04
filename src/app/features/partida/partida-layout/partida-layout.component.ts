@@ -118,7 +118,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.currentPlayerId = this.authService.getJugadorId()!;
     this.openObjetivo();
     this.partida = this.authService.getCurrentPartida()!;
-    //this.partida.estado = "INICIADA";
+    this.currentPlayer = this.partida.turnoActual.nombre.toUpperCase();
   }
 
   onPaisOrigenSeleccionado(idPaisOrigen: number) {

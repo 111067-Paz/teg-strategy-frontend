@@ -25,6 +25,7 @@
   .actions {
     display: flex;
     gap: 0.5rem;
+    padding: 0 1rem;
   }
 
   > .logo:last-of-type {

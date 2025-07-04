@@ -1,6 +1,8 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Component, EventEmitter, inject, Input, Output} from '@angular/core';
 import {Router} from '@angular/router';
 import {EstadoDto, EstadoPartida} from '../../../core/models/Estado';
+import {PartidaDto} from '../../../core/models/Partida';
+import {AuthService} from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-partida-header',
@@ -33,7 +35,12 @@ export class PartidaHeaderComponent {
 
 
 
-  constructor(private router: Router) {}
+  partida: PartidaDto | null = null;
+  authService = inject(AuthService);
+
+  constructor(private router: Router) {
+    this.partida = this.authService.getCurrentPartida();
+  }
 
   /** Navegar a la pantalla de reglas */
   viewRules(): void {
