@@ -394,7 +394,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
       .subscribe({
         next: (partida: PartidaDto) => {
           this.partida = partida;
-          this.paisesList = partida.turnoActual.paises;
+          this.paisesList = partida.jugadores.find(j=> j.id === this.currentPlayerId!)!.paises;
         },
         error: (err: any) => {
           Swal.fire({

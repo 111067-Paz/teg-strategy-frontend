@@ -27,6 +27,7 @@ export class MapaComponent implements OnInit {
   authService = inject(AuthService);
   partida: PartidaDto | null;
   usuarioId: number | null;
+  idJugador: number = 0;
   router: Router = inject(Router);
 
   @ViewChild('mapSvg', { static: true }) mapRef!: ElementRef<SVGSVGElement>;
@@ -34,6 +35,7 @@ export class MapaComponent implements OnInit {
   constructor() {
     this.partida = this.authService.getCurrentPartida();
     this.usuarioId = this.authService.getUserId();
+    this.idJugador = this.authService.getJugadorId()!;
   }
 
   ngOnInit(): void {
@@ -128,8 +130,8 @@ export class MapaComponent implements OnInit {
 
   esPaisEnTurno(paisId: string): boolean {
     return !!this.partida
-      && !!this.partida.turnoActual
-      && this.partida.turnoActual.paises
+      && !!this.idJugador
+      && this.partida.jugadores.find(j=> j.id === this.idJugador)!.paises
         .some(p => p.id.toString() === paisId);
   }
 }
