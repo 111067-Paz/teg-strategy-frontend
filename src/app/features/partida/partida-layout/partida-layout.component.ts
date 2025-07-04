@@ -296,7 +296,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
       error: (err) => {
         Swal.fire({
           title: 'Error al finalizar el turno',
-          //text: typeof err === 'string' ? err : err?.message || 'Ocurrió un error inesperado.',
+          text: typeof err === 'string' ? err : err?.message || 'Ocurrió un error inesperado.',
           icon: 'error',
           confirmButtonText: 'Aceptar',
           customClass: {
