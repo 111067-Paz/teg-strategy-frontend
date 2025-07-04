@@ -20,6 +20,18 @@ export class PartidaHeaderComponent {
   @Output() objectiveRequested = new EventEmitter<void>();
   @Output() misPaises          = new EventEmitter<void>();
   @Output() togglePause       = new EventEmitter<void>();
+  @Input() myPlayerName!: string;
+  @Input() playerColor: string = 'negro';
+  colorMap: { [key: string]: string } = {
+    rojo: '#d32f2f',
+    rosa: '#e573b4',
+    verde: '#43a047',
+    amarillo: '#ffd600',
+    negro: '#1a1a1a',
+    celeste: '#00bcd4',
+  };
+
+
 
   constructor(private router: Router) {}
 
@@ -28,6 +40,9 @@ export class PartidaHeaderComponent {
     this.router.navigate(['/reglas']);
   }
 
+  getColor(): string {
+    return this.colorMap[this.playerColor] || this.playerColor || 'negro';
+  }
   onRequestObjective() {
     this.objectiveRequested.emit();
   }

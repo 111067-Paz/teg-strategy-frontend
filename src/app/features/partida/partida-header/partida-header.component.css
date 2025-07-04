@@ -13,6 +13,13 @@
 
   .player-name {
     margin-right: 0.5rem;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 20px;
+    /*Todo: elegir color bien*/
+    background-color: #000000;
+    border-radius: 20px;
+    text-align: center;
+    padding: 0 1rem;
   }
 
   .actions {
@@ -26,12 +33,12 @@
   }
 }
 .info-label {
-  background-color: #800000; /* mismo rojo oscuro */
+  background-color: #6d0000; /* mismo rojo oscuro */
   color: white;
   padding: 6px 12px;
   margin: 4px;
   border: none;
-  border-radius: 10px;
+  border-radius: 20px;
   font-weight: bold;
   display: inline-block;
   font-size: 14px;

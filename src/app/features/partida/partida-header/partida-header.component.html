@@ -3,7 +3,7 @@
     <img src="/assets/images/soldado1.png" alt="Soldado">
   </div>
 
-  <span class="player-name">{{ playerName }}</span>
+  <span class="player-name"  [style.color]="getColor()">{{ myPlayerName }}</span>
 
   <div class="actions">
     <button class="menu-btn cerrar" (click)="viewRules()">

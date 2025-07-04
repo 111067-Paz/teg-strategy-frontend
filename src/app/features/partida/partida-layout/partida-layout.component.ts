@@ -96,6 +96,8 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   //todo taer id y nombre del jugador actual y el id de la partida
   currentPlayerId!: number | null;
   currentPlayer!: string;
+  myPlayerColor!: string;
+  myPlayerName!: string;
   partidaId: number | undefined;
   partida :PartidaDto|null ;
 
@@ -135,6 +137,9 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     const partida = this.authService.getCurrentPartida()!;
     this.partidaId = partida.id;
     this.currentPlayerId = this.authService.getJugadorId()!;
+    const myPlayer = partida.jugadores.find(j => j.id === this.currentPlayerId);
+    this.myPlayerName = myPlayer?.nombre ?? '';
+    this.myPlayerColor = myPlayer?.color?.descripcion?.toLowerCase() ?? 'negro';
     // cargar el texto del objetivo y disparar el modal
     // this.openObjetivo();
     //refrescar inmediatamente y luego cada 2seg

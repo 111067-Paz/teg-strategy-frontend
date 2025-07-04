@@ -72,8 +72,7 @@ export class LobbyComponent implements OnInit, OnDestroy {
         this.token = data.token;
 
         console.log(data);
-       //TODO: VERIFICAR EN EL BACK PORQUE REGRESA PRIMERA RONDA DEBERIA SER INICIADA
-        if(data.estado==='INICIADA'){
+        if(data.estado==='PRIMERA_RONDA'){
           console.log(data);
           this.router.navigate(['/partida_layout']);
           if(this.intervalId) clearInterval((this.intervalId));
