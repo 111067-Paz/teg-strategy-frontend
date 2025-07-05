@@ -61,10 +61,23 @@ export class PartidaService {
     return this.http.post<void>(`${this.apiUrl}/${id}/jugar-turno`, null);
   }
 
+  /**
+   *  Finaliza una partida cuando cumple las condiciones y permite al user creador finalizar la partida
+   * @param id ID de la partida
+   * @param idUser id del usuario creador de la partida
+   */
   finalizarPartida(id: number, idUser: number): Observable<PartidaDto> {
     const params = new HttpParams()
       .set('idUser', idUser.toString());
     return this.http.post<PartidaDto>(`${this.apiUrl}/${id}/finalizar`, null, { params });
+  }
+
+  /**
+   *  Finaliza una partida cuando cumple las condiiones
+   * @param id ID de la partida
+   */
+  finalizarPartidaPorId(id: number): Observable<PartidaDto> {
+    return this.http.post<PartidaDto>(`${this.apiUrl}/${id}/finalizar`, null);
   }
 
   getAllPartidasForUser(id: number): Observable<PartidaResponseDto[]> {

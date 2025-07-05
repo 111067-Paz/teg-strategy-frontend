@@ -139,6 +139,9 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
             this.paisesList = me?.paises ?? [];
           }
           this.currentPlayer = partida.turnoActual.nombre.toUpperCase();
+
+          this.partidaService.finalizarPartidaPorId(this.partidaId!);
+
         },
         error: (err) => {
           Swal.fire({
