@@ -42,6 +42,7 @@
   flex-direction: column;
   align-items: center;
   gap: 1rem;
+
 }
 
 .end-turn {
@@ -72,6 +73,8 @@
 .territory-list-container {
   flex: 1;
   overflow-y: auto;
+  max-height: 460px;
+  min-height: 100px;
 }
 
 .territory-list {
