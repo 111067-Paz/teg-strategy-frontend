@@ -67,7 +67,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
 
   // Datos de quién juega
-  //todo taer id y nombre del jugador actual y el id de la partida
+//currentPlayerId  viene del AuthService y es siempre el ID de quien está logueado.
   currentPlayerId!: number | null;
   currentPlayer!: string;
   myPlayerColor!: string;
@@ -170,29 +170,41 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   onAbandonarPartida(): void {
-    const confirmado = confirm('¿Confirma que desea abandonar la partida?');
-    if (!confirmado) {
-      return; // el jugador canceló, no hacemos nada
-    }
-    this.jugadorService.abandonarPartida(this.currentPlayerId!, this.partidaId!)
-      .subscribe({
-        next: response => {
-          this.router.navigate(['/menu_principal']);
-        },
-        error: err => {
-          Swal.fire({
-            title: 'Error al abandonar partida',
-            //text: err,
-            icon: 'warning',
-            confirmButtonText: 'Aceptar',
-            customClass: {
-              popup: 'custom-modal-swal',
-              title: 'custom-modal-title-swal',
-              confirmButton: 'custom-modal-btn-swal'
+    Swal.fire({
+      title: '¿Confirma que desea abandonar la partida?',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, abandonar',
+      cancelButtonText: 'No, continuar',
+      customClass: {
+        popup: 'custom-modal-swal',
+        title: 'custom-modal-title-swal',
+        confirmButton: 'custom-modal-btn-swal',
+        cancelButton: 'custom-modal-cancel-btn-swal'
+      }
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.jugadorService.abandonarPartida(this.currentPlayerId!, this.partidaId!)
+          .subscribe({
+            next: response => {
+              this.router.navigate(['/menu_principal']);
+            },
+            error: err => {
+              Swal.fire({
+                title: 'Error al abandonar partida',
+                //text: err,
+                icon: 'warning',
+                confirmButtonText: 'Aceptar',
+                customClass: {
+                  popup: 'custom-modal-swal',
+                  title: 'custom-modal-title-swal',
+                  confirmButton: 'custom-modal-btn-swal'
+                }
+              });
             }
           });
-        }
-      });
+      }
+    });
   }
 
   openObjetivo() {
@@ -477,37 +489,32 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.manualMode = true;
     this.phase = 'EJERCITOS';
 
-    this.partidaService.getPartida(this.partidaId!).pipe(
-      switchMap(partida => {
-        this.partida = partida;
-        const jugadorEnTurnoId = partida.turnoActual.id;
+    this.partidaService.getPartida(this.partidaId!)
+      .subscribe({
+        next: partida => {
+          const jugadorLogueado = partida.jugadores
+            .find(jugador => jugador.id === this.currentPlayerId!);
 
-        return this.jugadorService
-          .getEjercitosAAgregar(jugadorEnTurnoId, partida.id)
-          .pipe(
-            map(cantidad => ({ jugadorEnTurnoId, ejercitos: cantidad }))
-          );
-      })
-    ).subscribe({
-      next: ({ jugadorEnTurnoId, ejercitos }) => {
-        this.ejercitosRestantes = ejercitos;
-        this.paisesList = this.partida!.turnoActual.paises;
-        this.ejercitosAgregados.clear();
-      },
-      error: err => {
-        Swal.fire({
-          title: 'Error al obtener ejércitos',
-          icon: 'warning',
-          confirmButtonText: 'Aceptar',
-          customClass: {
-            popup: 'custom-modal-swal',
-            title: 'custom-modal-title-swal',
-            confirmButton: 'custom-modal-btn-swal'
-          }
-        });
-        this.phase = 'ACCIONES';
-      }
-    });
+          this.paisesList = jugadorLogueado?.paises ?? [];
+          this.ejercitosRestantes = jugadorLogueado?.ejercitosAAgregar ?? 0;
+
+          this.ejercitosAgregados.clear();
+        },
+        error: err => {
+          Swal.fire({
+            title: 'Error al obtener ejércitos',
+            icon: 'warning',
+            confirmButtonText: 'Aceptar',
+            customClass: {
+              popup: 'custom-modal-swal',
+              title: 'custom-modal-title-swal',
+              confirmButton: 'custom-modal-btn-swal'
+            }
+          });
+          this.phase = 'ACCIONES';
+          this.manualMode = false;
+        }
+      });
   }
 
 
