@@ -529,7 +529,18 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
       reagruparData.ejercitos,
     ).subscribe({
       next: () => {
-        alert('Reagrupación realizada');
+        //alert('Reagrupación realizada');
+        Swal.fire({
+          title: 'Reagrupación realizada',
+          //text: error,
+          icon: 'success',
+          confirmButtonText: 'Aceptar',
+          customClass: {
+            popup: 'custom-modal-swal',
+            title: 'custom-modal-title-swal',
+            confirmButton: 'custom-modal-btn-swal'
+          }
+        });
         this.cerrarReagruparModal();
       },
       error: (error) => {
