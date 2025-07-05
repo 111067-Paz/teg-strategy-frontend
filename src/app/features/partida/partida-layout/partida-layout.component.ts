@@ -372,46 +372,28 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
       return;
     }
 
-    this.partidaService.getPartida(this.partidaId!)
-      .pipe(
-        switchMap(partida => {
-          this.partida = partida;
-          const jugadorEnTurnoId = partida.turnoActual.id;
+    const idJugador = this.currentPlayerId!;
+    const requests = Array.from(this.ejercitosAgregados.entries())
+      .map(([idPais, cantidad]) =>
+        this.jugadorService.agregarEjercito(idJugador, idPais, cantidad)
+      );
 
-          const requests = Array.from(this.ejercitosAgregados.entries()).map(
-            ([idPais, cantidad]) =>
-              this.jugadorService.agregarEjercito(
-                jugadorEnTurnoId,
-                idPais,
-                cantidad
-              )
-          );
-          if (requests.length === 0){
-            return of([] as number[]);
-          }
-          // forkJoin para ejecutar en paralelo y esperar a todas
-          return forkJoin(requests);
-        }),
-        switchMap(() => this.partidaService.getPartida(this.partidaId!))
-      ).subscribe({
+    forkJoin(requests).pipe(
+      switchMap(() => this.partidaService.getPartida(this.partidaId!))
+    ).subscribe({
       next: partidaActualizada => {
-        this.partida = partidaActualizada;
-        this.paisesList = partidaActualizada.turnoActual.paises;
+        const jugadorLogueado = partidaActualizada.jugadores
+          .find(j => j.id === idJugador)!;
+        this.paisesList = jugadorLogueado.paises;
+
         this.ejercitosAgregados.clear();
         this.manualMode = false;
-        this.phase = 'ACCIONES';
+        this.phase      = 'ACCIONES';
       },
       error: err => {
-        Swal.fire({
-          title: 'Error al guardar los ejércitos',
-          icon: 'warning',
-          confirmButtonText: 'Aceptar',
-          customClass: {
-            popup: 'custom-modal-swal',
-            title: 'custom-modal-title-swal',
-            confirmButton: 'custom-modal-btn-swal'
-          }
-        });
+        Swal.fire('Error',
+          'No fue posible guardar los ejércitos',
+          'warning');
         this.phase = 'EJERCITOS';
       }
     });
@@ -493,11 +475,22 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.partidaService.getPartida(this.partidaId!)
       .subscribe({
         next: partida => {
+          console.log('ESTADO RECIBIDO:', partida.estado);
           const jugadorLogueado = partida.jugadores
             .find(jugador => jugador.id === this.currentPlayerId!);
 
           this.paisesList = jugadorLogueado?.paises ?? [];
-          this.ejercitosRestantes = jugadorLogueado?.ejercitosAAgregar ?? 0;
+
+          switch (partida.estado) {
+            case 'PRIMERA_RONDA':
+              this.ejercitosRestantes = 5;
+              break;
+            case 'SEGUNDA_RONDA':
+              this.ejercitosRestantes = 3;
+              break;
+            default:
+              this.ejercitosRestantes = 0;
+          }
 
           this.ejercitosAgregados.clear();
         },
