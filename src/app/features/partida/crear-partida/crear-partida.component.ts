@@ -76,6 +76,9 @@ export class CrearPartidaComponent implements OnInit {
   }
 
   goLobby() {
+    speechSynthesis.speak(
+      new SpeechSynthesisUtterance("¡Partida creada con éxito! ¡A jugar…")
+    );
     this.router.navigate(['/lobby']);
   }
 

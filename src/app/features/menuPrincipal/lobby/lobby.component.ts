@@ -127,6 +127,9 @@ export class LobbyComponent implements OnInit, OnDestroy {
       next: (partida: PartidaDto) => {
         this.partida = partida;
         this.authService.setCurrentPartida(partida);
+        speechSynthesis.speak(
+          new SpeechSynthesisUtterance("¡Iniciando partida… espera un momento!")
+        );
 
         //si el primer turno es del bot juega e inicia la partida lista para el jugador Humano
         if (partida.turnoActual && partida.turnoActual.esBot) {

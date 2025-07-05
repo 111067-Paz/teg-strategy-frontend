@@ -43,6 +43,10 @@ export class UsuarioLoginComponent{
       next: (response: UsuarioResponseDto) => {
         console.log('Login exitoso:', response);
         this.auth.setUserId(response.id)
+        speechSynthesis.speak(
+          new SpeechSynthesisUtterance("¡Bienvenido"+response.nickName+"!")
+        );
+
         this.router.navigate(['/menu_principal']);
       },
       error: (error) => {
