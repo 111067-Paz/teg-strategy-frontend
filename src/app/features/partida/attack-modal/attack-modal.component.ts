@@ -109,22 +109,13 @@ export class AttackModalComponent implements OnInit {
   }
 
   protected isFormValid(): boolean {
-    const paisOrigen = this.paisesList.find(p => p.id === this.selectedPaisOrigen);
-    const ejercitosDisponibles = paisOrigen?.ejercitos ?? 0;
+
     return this.selectedPaisOrigen !== 0 &&
       this.selectedPaisDestino !== 0 &&
       this.ejercitoAtaque > 1 &&
       this.selectedJugadorDefensor !== null &&
-      this.ejercitoAtaque >= 1 &&
-      ejercitosDisponibles >= 2 &&
-      this.ejercitoAtaque <= ejercitosDisponibles - 1
+      this.ejercitoAtaque >= 1 ;
 
-  }
-
-  getMaxAtaque(): number {
-    const paisOrigen = this.paisesList.find(p => p.id === this.selectedPaisOrigen);
-    const ejercitos = paisOrigen?.ejercitos ?? 0;
-    return Math.max(ejercitos - 1, 1);
   }
 
   private resetForm() {
