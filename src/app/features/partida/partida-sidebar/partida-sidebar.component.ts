@@ -21,7 +21,6 @@ export class PartidaSidebarComponent {
   @Output() regroup           = new EventEmitter<void>();
   @Output() defensiveTrade    = new EventEmitter<void>();
   @Output() requestCard       = new EventEmitter<void>();
-  @Input() disabled!: boolean;
 
   onTerritoryOk()  { this.territoryOk.emit();  this.phase;}
   onFinishTurn()   { this.finishTurn.emit(); }
