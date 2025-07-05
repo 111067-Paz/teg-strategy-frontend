@@ -139,7 +139,6 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
             this.paisesList = me?.paises ?? [];
           }
           this.currentPlayer = partida.turnoActual.nombre.toUpperCase();
-
           this.partidaService.finalizarPartidaPorId(this.partidaId!);
 
 
@@ -299,9 +298,6 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
         });
       }
     });*/
-    if (!this.partida!.turnoActual.esBot) {
-      this.jugarTurno();
-    }
     this.partidaService.cambiarTurno(this.partida?.id!).subscribe({
       next: response => {
         this.partida = response;
