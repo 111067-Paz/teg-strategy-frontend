@@ -142,6 +142,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
           this.partidaService.finalizarPartidaPorId(this.partidaId!);
 
+
         },
         error: (err) => {
           Swal.fire({
@@ -391,29 +392,29 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           // forkJoin para ejecutar en paralelo y esperar a todas
           return forkJoin(requests);
         }),
-    switchMap(() => this.partidaService.getPartida(this.partidaId!))
-  ).subscribe({
-        next: partidaActualizada => {
-          this.partida = partidaActualizada;
-          this.paisesList = partidaActualizada.turnoActual.paises;
-          this.ejercitosAgregados.clear();
-          this.manualMode = false;
-          this.phase = 'ACCIONES';
-        },
-        error: err => {
-          Swal.fire({
-            title: 'Error al guardar los ejércitos',
-            icon: 'warning',
-            confirmButtonText: 'Aceptar',
-            customClass: {
-              popup: 'custom-modal-swal',
-              title: 'custom-modal-title-swal',
-              confirmButton: 'custom-modal-btn-swal'
-            }
-          });
-          this.phase = 'EJERCITOS';
-        }
-      });
+        switchMap(() => this.partidaService.getPartida(this.partidaId!))
+      ).subscribe({
+      next: partidaActualizada => {
+        this.partida = partidaActualizada;
+        this.paisesList = partidaActualizada.turnoActual.paises;
+        this.ejercitosAgregados.clear();
+        this.manualMode = false;
+        this.phase = 'ACCIONES';
+      },
+      error: err => {
+        Swal.fire({
+          title: 'Error al guardar los ejércitos',
+          icon: 'warning',
+          confirmButtonText: 'Aceptar',
+          customClass: {
+            popup: 'custom-modal-swal',
+            title: 'custom-modal-title-swal',
+            confirmButton: 'custom-modal-btn-swal'
+          }
+        });
+        this.phase = 'EJERCITOS';
+      }
+    });
   }
 
   private loadPaisesDelJugador() {

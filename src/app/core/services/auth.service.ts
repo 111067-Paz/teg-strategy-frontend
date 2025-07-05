@@ -1,5 +1,6 @@
 import {Injectable} from '@angular/core';
 import {PartidaDto} from '../models/Partida';
+import {Observable} from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -71,7 +72,9 @@ export class AuthService {
   setCurrentPartida(partida:  PartidaDto ): void {
     localStorage.setItem('currentPartida', JSON.stringify(partida));
   }
-
+  setCurrentPartida2(partida: Observable<PartidaDto>): void {
+    localStorage.setItem('currentPartida', JSON.stringify(partida));
+  }
 
 
 }
