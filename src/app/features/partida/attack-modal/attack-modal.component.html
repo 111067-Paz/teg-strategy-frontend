@@ -43,6 +43,7 @@
             [(ngModel)]="ejercitoAtaque"
             name="ejercitosAtaque"
             min="1"
+            [max]="getMaxAtaque()"
             class="form-control">
         </div>
 
