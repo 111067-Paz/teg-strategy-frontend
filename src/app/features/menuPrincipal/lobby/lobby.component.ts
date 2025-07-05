@@ -47,8 +47,8 @@ export class LobbyComponent implements OnInit, OnDestroy {
   }
 
   loadPartida() {
-    const partidaGuardada = this.authService.getCurrentPartida();
-    if (!partidaGuardada) {
+    this.partida = this.authService.getCurrentPartida();
+    if (!this.partida) {
       //alert("No hay partida en curso");
       Swal.fire({
         title: 'No hay partida en curso',
@@ -65,22 +65,24 @@ export class LobbyComponent implements OnInit, OnDestroy {
       return;
     }
 
-    console.log(partidaGuardada);
-    this.partidaService.obtenerPartidaPorId(partidaGuardada.id).subscribe({
+    console.log(this.partida);
+    this.partidaService.obtenerPartidaPorId(this.partida.id).subscribe({
       next: (data: PartidaDto) => {
         this.partida = data;
         this.token = data.token;
+        this.authService.setCurrentPartida(data);
 
         console.log(data);
         if(data.estado==='PRIMERA_RONDA'){
           console.log(data);
+          this.authService.setCurrentPartida(data);
           this.router.navigate(['/partida_layout']);
           if(this.intervalId) clearInterval((this.intervalId));
         }
 
         if (data.jugadores && Array.isArray(data.jugadores)) {
-          this.players = data.jugadores.map((j, i) => ({
-            id: i,
+          this.players = data.jugadores.map(j => ({
+            id: j.id,
             nombre: j.nombre,
             avatarUrl: j.esBot ? '/assets/images/soldado.png' : '/assets/images/soldado2.png'
           }));

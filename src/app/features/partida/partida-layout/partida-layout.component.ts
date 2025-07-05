@@ -138,6 +138,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
               .find(j => j.id === this.currentPlayerId);
             this.paisesList = me?.paises ?? [];
           }
+          this.currentPlayer = partida.turnoActual.nombre.toUpperCase();
         },
         error: (err) => {
           Swal.fire({
@@ -288,6 +289,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.partidaService.cambiarTurno(this.partida?.id!).subscribe({
       next: response => {
         this.partida = response;
+        this.authService.setCurrentPartida(response);
         this.currentPlayer = response.turnoActual.nombre.toUpperCase();
         if (this.partida.turnoActual.esBot) {
           this.jugarTurno();
