@@ -1047,28 +1047,21 @@
       <line data-source="java" data-target="australia" x1="1160" y1="375" x2="1160" y2="465" class="connection" />
       <line data-source="australia" data-target="chile" x1="1175" y1="490" x2="1300" y2="500" class="connection" />
     </g>
-    <!-- Render dinámico de tropas
-    <ng-container *ngFor="let pais of paises">
-      <ng-container *ngIf="getTroopPosition(entry[0]) as pos">
-        <g class="troop-count-container">
-          <circle
-            [attr.cx]="pos.x"
-            [attr.cy]="pos.y"
-            r="15"
-            class="troop-count-bg"
-          />
-          <text
-            [attr.x]="pos.x"
-            [attr.y]="pos.y"
-            dy=".3em"
-            class="troop-count"
-            text-anchor="middle"
-          >
-            {{ entry[1] }}
-          </text>
-        </g>
-      </ng-container>
-    </ng-container>-->
   </svg>
 </div>
+  <div *ngIf="infoBoxData"
+       class="country-info-box"
+       [style.left.px]="infoBoxPosition?.x"
+       [style.top.px]="infoBoxPosition?.y">
+    <h3>{{ infoBoxData.nombre }}</h3>
+    <p>Ejércitos: <strong>{{ infoBoxData.ejercitos }}</strong></p>
+    <p>Dueño: <strong>{{ infoBoxData.dueno }}</strong></p>
+    <button class="close-info-box-btn" (click)="closeInfoBox()">&times;</button>
+  </div>
+  <!-- --------------------------------------------------- -->
+
+  <!-- Mensaje de error general -->
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
 </div>

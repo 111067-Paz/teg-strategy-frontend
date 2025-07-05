@@ -24,8 +24,9 @@ export class PartidaHeaderComponent {
   @Output() togglePause       = new EventEmitter<void>();
   @Input() myPlayerName!: string;
   @Input() playerColor: string = 'negro';
+  @Input() playerTurnoColor!: string;
   colorMap: { [key: string]: string } = {
-    rojo: '#9c0104',
+    rojo: '#F3090FFF',
     rosa: '#d51c88',
     verde: '#1da322',
     amarillo: '#c1a719',
@@ -37,6 +38,7 @@ export class PartidaHeaderComponent {
 
   partida: PartidaDto | null = null;
   authService = inject(AuthService);
+
 
   constructor(private router: Router) {
     this.partida = this.authService.getCurrentPartida();
@@ -50,6 +52,10 @@ export class PartidaHeaderComponent {
   getColor(): string {
     return this.colorMap[this.playerColor] || this.playerColor || 'negro';
   }
+  getColorTurno(): string {
+    return this.colorMap[this.playerTurnoColor] || this.playerColor || 'negro';
+  }
+
   onRequestObjective() {
     this.objectiveRequested.emit();
   }

@@ -71,6 +71,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   currentPlayerId!: number | null;
   currentPlayer!: string;
   myPlayerColor!: string;
+  turnoActualColor!: string;
   myPlayerName!: string;
   partidaId: number | undefined;
   partida :PartidaDto|null ;
@@ -140,7 +141,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           }
           this.currentPlayer = partida.turnoActual.nombre.toUpperCase();
           this.partidaService.finalizarPartidaPorId(this.partidaId!);
-
+          this.turnoActualColor = partida.turnoActual.color?.descripcion?.toLowerCase();
 
         },
         error: (err) => {
@@ -268,36 +269,6 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.phase = 'ACCIONES';
   }
   onFinishTurn() {
-    /*let partida = this.authService.getCurrentPartida();
-    if (!partida) {
-      return;
-    }
-    this.partidaService.obtenerPartidaPorId(partida.id).pipe(
-      switchMap((parti: PartidaDto) =>
-        this.jugadorService.finalizarTurno(parti.turnoActual.id).pipe(
-          switchMap(() => this.partidaService.jugarTurno(parti.id)),
-          switchMap(() => this.partidaService.obtenerPartidaPorId(parti.id))
-        )
-      )
-    ).subscribe({
-      next: (partidaActualizada: PartidaDto) => {
-        this.authService.setCurrentPartida(partidaActualizada);
-        console.log("Turno finalizado y cambiado correctamente", partidaActualizada);
-      },
-      error: (err) => {
-        Swal.fire({
-          title: 'Error al finalizar el turno',
-          text: typeof err === 'string' ? err : err?.message || 'Ocurrió un error inesperado.',
-          icon: 'error',
-          confirmButtonText: 'Aceptar',
-          customClass: {
-            popup: 'custom-modal-swal',
-            title: 'custom-modal-title-swal',
-            confirmButton: 'custom-modal-btn-swal'
-          }
-        });
-      }
-    });*/
     this.partidaService.cambiarTurno(this.partida?.id!).subscribe({
       next: response => {
         this.partida = response;
@@ -318,9 +289,9 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   jugarTurno(): void {
     this.partidaService.jugarTurno(this.partidaId!).subscribe({
       next: () => {
-        if (this.partida!.turnoActual.esBot) {
+        /*if (this.partida!.turnoActual.esBot) {
           this.onFinishTurn();
-        }
+        }*/
       },
       error: err => {
         this.errorMessage = "Error al intentar jugar" + err.message;
@@ -574,7 +545,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
       error: (error) => {
         console.error('Error al atacar:', error);
         Swal.fire({
-          title: 'Error al realizar ataque',
+          title: 'Error al realizar el ataque', //error.error.message
           //text: error,
           icon: 'warning',
           confirmButtonText: 'Aceptar',

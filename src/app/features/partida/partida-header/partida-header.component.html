@@ -24,7 +24,9 @@
     <span class="info-label cerrar">
       Jugador actual:
       <br>
-      {{ playerName }}
+      <span class="player-name"  [style.background-color]="getColorTurno()">
+        {{ playerName }}
+      </span>
     </span>
 
     <span class="info-label cerrar">
