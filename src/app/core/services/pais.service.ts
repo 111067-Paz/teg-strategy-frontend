@@ -8,7 +8,7 @@ import {PaisResumenDto} from '../models/PaisResumenDto';
 @Injectable({ providedIn: 'root' })
 export class PaisService {
 
-  private readonly API = ' https://anne-bacteria-march-kai.trycloudflare.com/pais';
+  private readonly API = 'http://localhost:8080/pais';
 
   private http = inject(HttpClient);
 
@@ -30,5 +30,12 @@ export class PaisService {
 
   buscarLimitrofesById(id: number): Observable<PaisResumenDto[]> {
     return this.http.get<PaisResumenDto[]>(`${this.API}/${id}/limitrofes`);
+  }
+
+  buscarLimitrofesPropios(idPais:number, idJugador:number, idPartida:number): Observable<PaisJugadorDto[]> {
+    return this.http.get<PaisJugadorDto[]>(`${this.API}/${idPais}/jugador/${idJugador}/partida/${idPartida}/reagrupar`);
+  }
+  buscarLimitrofesAjenos(idPais:number, idJugador:number, idPartida:number): Observable<PaisJugadorDto[]> {
+    return this.http.get<PaisJugadorDto[]>(`${this.API}/${idPais}/jugador/${idJugador}/partida/${idPartida}/atacar`);
   }
 }

@@ -133,3 +133,7 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+.error-message{
+  color: #f4e4bc;
+  text-decoration: none;
+}

@@ -2,7 +2,7 @@ import {Component, inject, OnDestroy, OnInit} from '@angular/core';
 import {PartidaSidebarComponent} from '../partida-sidebar/partida-sidebar.component';
 import {MapaComponent} from '../../mapa/mapa/mapa.component';
 import {PartidaHeaderComponent} from '../partida-header/partida-header.component';
-import {EMPTY, forkJoin, interval, map, startWith, Subscription, switchMap} from 'rxjs';
+import {EMPTY, forkJoin, interval, map, of, startWith, Subscription, switchMap} from 'rxjs';
 import {PartidaService} from '../../../core/services/partida.service';
 import {Router} from '@angular/router';
 import {VerObjetivoComponent} from '../../help/ver-objetivo/ver-objetivo.component';
@@ -13,41 +13,17 @@ import {PartidaDto} from '../../../core/models/Partida';
 import {AuthService} from '../../../core/services/auth.service';
 import {TarjetaPaisDto} from '../../../core/models/TarjetaPaisDto';
 import {VerTarjetaPaisComponent} from '../../help/ver-tarjeta-pais/ver-tarjeta-pais.component';
-import {PaisDto} from '../../../core/models/PaisDto';
 import {AttackData, AttackModalComponent} from '../attack-modal/attack-modal.component';
 import {GameManagmentService} from '../../../core/services/game-managment.service';
 import {ModoReagruparComponent, ReagruparData} from '../modo-reagrupar/modo-reagrupar.component';
 import {PaisService} from '../../../core/services/pais.service';
 import {PaisResumenDto} from '../../../core/models/PaisResumenDto';
+import {SolicitarTarjetaComponent} from '../solicitar-tarjeta/solicitar-tarjeta.component';
+import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
+import Swal from 'sweetalert2';
 
 type Phase = 'OBJETIVO' | 'PAISES' | 'EJERCITOS' | 'ACCIONES';
 
-export enum EstadoPartida {
-  CREADA = 'CREADA',
-  INICIADA = 'INICIADA',
-  PRIMERA_RONDA = 'PRIMERA_RONDA',
-  SEGUNDA_RONDA = 'SEGUNDA_RONDA',
-  INICIO_HOSTILIDADES = 'INICIO_HOSTILIDADES',
-  EN_CURSO = 'EN_CURSO'
-}
-export function avanzarEstado(estadoActual: "CREADA" | "INICIADA" | "PRIMERA_RONDA" | "SEGUNDA_RONDA" | "INICIO_HOSTILIDADES" | "EN_CURSO" | "PAUSADA" | "FINALIZADA"): EstadoPartida {
-  switch (estadoActual) {
-    case EstadoPartida.CREADA:
-      return EstadoPartida.INICIADA;
-    case EstadoPartida.INICIADA:
-      return EstadoPartida.PRIMERA_RONDA;
-    case EstadoPartida.PRIMERA_RONDA:
-      return EstadoPartida.SEGUNDA_RONDA;
-    case EstadoPartida.SEGUNDA_RONDA:
-      return EstadoPartida.INICIO_HOSTILIDADES;
-    case EstadoPartida.INICIO_HOSTILIDADES:
-      return EstadoPartida.EN_CURSO;
-    case EstadoPartida.EN_CURSO:
-      return EstadoPartida.INICIO_HOSTILIDADES;
-    default:
-      throw new Error(`No se puede avanzar desde el estado: ${estadoActual}`);
-  }
-}
 @Component({
   selector: 'app-partida-layout',
   imports: [
@@ -58,6 +34,7 @@ export function avanzarEstado(estadoActual: "CREADA" | "INICIADA" | "PRIMERA_RON
     VerTarjetaPaisComponent,
     AttackModalComponent,
     ModoReagruparComponent,
+    SolicitarTarjetaComponent,
   ],
   templateUrl: './partida-layout.component.html',
   styleUrl: './partida-layout.component.css'
@@ -80,6 +57,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   showRegroupModal = false;
   showDefensiveModal = false;
   showRequestCardModal = false;
+  solicitarTarjeta = false;
   tarjetaRecibida!: TarjetaPaisDto;
 
   // “Mis Países”
@@ -89,10 +67,14 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
 
 
   // Datos de quién juega
-  //todo taer id y nombre del jugador actual y el id de la partida
+//currentPlayerId  viene del AuthService y es siempre el ID de quien está logueado.
   currentPlayerId!: number | null;
   currentPlayer!: string;
+  myPlayerColor!: string;
+  turnoActualColor!: string;
+  myPlayerName!: string;
   partidaId: number | undefined;
+  partida :PartidaDto|null ;
 
   // Subscripciones
   private subscription: Subscription = new Subscription();
@@ -102,6 +84,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   authService: AuthService = inject(AuthService);
   paisesDestino: PaisResumenDto[] = [];
   private paisService = inject(PaisService)
+  errorMessage: string = '';
   constructor(
     private partidaService: PartidaService,
     private jugadorService: JugadorService,
@@ -110,8 +93,8 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.partidaId = this.authService.getCurrentPartida()?.id;
     this.currentPlayerId = this.authService.getJugadorId()!;
     this.openObjetivo();
-    const partida = this.authService.getCurrentPartida()!;
-    partida.estado = "INICIADA";
+    this.partida = this.authService.getCurrentPartida()!;
+    this.currentPlayer = this.authService.getCurrentPartida()!.turnoActual.nombre.toUpperCase();
   }
 
   onPaisOrigenSeleccionado(idPaisOrigen: number) {
@@ -130,9 +113,13 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     const partida = this.authService.getCurrentPartida()!;
     this.partidaId = partida.id;
     this.currentPlayerId = this.authService.getJugadorId()!;
+    const myPlayer = partida.jugadores.find(j => j.id === this.currentPlayerId);
+    this.myPlayerName = myPlayer?.nombre ?? '';
+    this.myPlayerColor = myPlayer?.color?.descripcion?.toLowerCase() ?? 'negro';
     // cargar el texto del objetivo y disparar el modal
     // this.openObjetivo();
     //refrescar inmediatamente y luego cada 2seg
+    this.loadPaisesDelJugador();
     this.timerSub = interval(2000)
       .pipe(startWith(0),
         switchMap(() => {
@@ -149,12 +136,26 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           if (this.phase === 'PAISES' && !this.manualMode) {
             this.manualMode = true;
             const me = partida.jugadores
-              .find(j => j.idJugador === this.currentPlayerId);
+              .find(j => j.id === this.currentPlayerId);
             this.paisesList = me?.paises ?? [];
           }
+          this.currentPlayer = partida.turnoActual.nombre.toUpperCase();
+          this.partidaService.finalizarPartidaPorId(this.partidaId!);
+          this.turnoActualColor = partida.turnoActual.color?.descripcion?.toLowerCase();
+
         },
         error: (err) => {
-          alert('Error obteniendo el estado de la partida.'+err);
+          Swal.fire({
+            title: 'Error al obtener los Paises',
+            //text: err,
+            icon: 'warning',
+            confirmButtonText: 'Aceptar',
+            customClass: {
+              popup: 'custom-modal-swal',
+              title: 'custom-modal-title-swal',
+              confirmButton: 'custom-modal-btn-swal'
+            }
+          });
         }
       });
   }
@@ -170,31 +171,81 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   }
 
   onAbandonarPartida(): void {
-    const confirmado = confirm('¿Confirma que desea abandonar la partida?');
-    if (!confirmado) {
-      return; // el jugador canceló, no hacemos nada
-    }
-    this.jugadorService.abandonarPartida(this.currentPlayerId!, this.partidaId!)
-      .subscribe({
-        next: response => {
-          this.router.navigate(['/menu_principal']);
-        },
-        error: err => {
-          alert('Error al abandonar la partida');
-        }
-      });
+    Swal.fire({
+      title: '¿Confirma que desea abandonar la partida?',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, abandonar',
+      cancelButtonText: 'No, continuar',
+      customClass: {
+        popup: 'custom-modal-swal',
+        title: 'custom-modal-title-swal',
+        confirmButton: 'custom-modal-btn-swal',
+        cancelButton: 'custom-modal-cancel-btn-swal'
+      }
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.jugadorService.abandonarPartida(this.currentPlayerId!, this.partidaId!)
+          .subscribe({
+            next: response => {
+              this.router.navigate(['/menu_principal']);
+            },
+            error: err => {
+              Swal.fire({
+                title: 'Error al abandonar partida',
+                //text: err,
+                icon: 'warning',
+                confirmButtonText: 'Aceptar',
+                customClass: {
+                  popup: 'custom-modal-swal',
+                  title: 'custom-modal-title-swal',
+                  confirmButton: 'custom-modal-btn-swal'
+                }
+              });
+            }
+          });
+      }
+    });
   }
 
   openObjetivo() {
-    this.currentPlayerId =this.authService.getJugadorId();
-    this.jugadorService.getObjetivoSecreto(this.currentPlayerId!)
+    this.partidaService.getPartida(this.partidaId!)
       .subscribe({
-        next: (dto: TarjetaObjetivoDto) => {
-          this.objetivoTexto = dto.descripcion;
-          this.showObjetivo = true;
+        next: (partida) => {
+          this.partida = partida;
+          const jugadorEnTurno = partida.turnoActual.id;
+          this.jugadorService.getObjetivoSecreto(jugadorEnTurno)
+            .subscribe({
+              next:(dto) => {
+                this.objetivoTexto = dto.descripcion;
+                this.showObjetivo = true;
+              },
+              error: (err) => {
+                Swal.fire({
+                  title: 'Error al abrir objetivo',
+                  icon: 'warning',
+                  confirmButtonText: 'Aceptar',
+                  customClass: {
+                    popup: 'custom-modal-swal',
+                    title: 'custom-modal-title-swal',
+                    confirmButton: 'custom-modal-btn-swal'
+                  }
+                });
+              }
+            })
         },
         error: (err) => {
-          alert('No se pudo obtener el objetivo.'+err);
+          Swal.fire({
+            title: 'Error al obtener la partida',
+            //text: err,
+            icon: 'warning',
+            confirmButtonText: 'Aceptar',
+            customClass: {
+              popup: 'custom-modal-swal',
+              title: 'custom-modal-title-swal',
+              confirmButton: 'custom-modal-btn-swal'
+            }
+          });
         }
       });
   }
@@ -217,30 +268,35 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.manualMode = false;
     this.phase = 'ACCIONES';
   }
-
   onFinishTurn() {
-    this.jugadorService.finalizarTurno(this.partidaId!)
-      .subscribe({
-        next: (RES) => {
-          let partida = this.authService.getCurrentPartida()!;
-          let jugadores = partida.jugadores;
-          let turnoActual = partida.turnoActual;
-          const indexActual = jugadores.findIndex(j => j.idJugador === turnoActual.idJugador);
-          const indexSiguiente = (indexActual + 1) % jugadores.length;
-          if (partida.estado === EstadoPartida.INICIADA) {
-            partida.estado = avanzarEstado(partida.estado);
-            partida.jugadores.forEach(jugador => {
-              jugador.ejercitosAAgregar = (jugador.ejercitosAAgregar || 0) + 5;
-            });
-          }
-          if (partida.estado === EstadoPartida.PRIMERA_RONDA) {
-            partida.estado = avanzarEstado(partida.estado);
-          }
-          partida.turnoActual = jugadores[indexSiguiente];
-          this.authService.setCurrentPartida(partida);
-        },
-        error: () => alert('Error al finalizar turno.')
-      });
+    this.partidaService.cambiarTurno(this.partida?.id!).subscribe({
+      next: response => {
+        this.partida = response;
+        this.authService.setCurrentPartida(response);
+        this.currentPlayer = response.turnoActual.nombre.toUpperCase();
+        if (this.partida.turnoActual.esBot) {
+          this.jugarTurno();
+        }
+        console.log(response);
+      },
+      error: err => {
+        this.errorMessage = "Error al cambiar el turno" + err.message;
+      }
+    })
+
+  }
+  //Todo: Probar finalizar turnos hasta que de error en esta línea
+  jugarTurno(): void {
+    this.partidaService.jugarTurno(this.partidaId!).subscribe({
+      next: () => {
+        /*if (this.partida!.turnoActual.esBot) {
+          this.onFinishTurn();
+        }*/
+      },
+      error: err => {
+        this.errorMessage = "Error al intentar jugar" + err.message;
+      }
+    })
   }
 
 
@@ -277,46 +333,58 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   /** OK de “Incorporar Ejército” guarda y vuelve a ACCIONES */
   onEjercitoOk(): void {
 
-    const requests = Array.from(this.ejercitosAgregados.entries()).map(
-      ([idPais, cant]) =>
-        this.jugadorService.agregarEjercito(
-          this.currentPlayerId!,
-          idPais,
-          cant
-        )
-    );
-
-    if (requests.length === 0) {
+    if (this.ejercitosAgregados.size === 0) {
       this.manualMode = false;
       this.phase = 'ACCIONES';
       return;
     }
-    // forkJoin para ejecutar en paralelo y esperar a todas
-    forkJoin(requests).subscribe({
-      next: (results: number[]) => {
-        console.log('Ejércitos agregados, respuestas del servidor:', results);
+
+    const idJugador = this.currentPlayerId!;
+    const requests = Array.from(this.ejercitosAgregados.entries())
+      .map(([idPais, cantidad]) =>
+        this.jugadorService.agregarEjercito(idJugador, idPais, cantidad)
+      );
+
+    forkJoin(requests).pipe(
+      switchMap(() => this.partidaService.getPartida(this.partidaId!))
+    ).subscribe({
+      next: partidaActualizada => {
+        const jugadorLogueado = partidaActualizada.jugadores
+          .find(j => j.id === idJugador)!;
+        this.paisesList = jugadorLogueado.paises;
+
         this.ejercitosAgregados.clear();
         this.manualMode = false;
-        this.phase = 'ACCIONES';
+        this.phase      = 'ACCIONES';
       },
       error: err => {
-        alert('Ocurrió un error al guardar los ejércitos.');
+        Swal.fire('Error',
+          'No fue posible guardar los ejércitos',
+          'warning');
         this.phase = 'EJERCITOS';
       }
     });
   }
 
   private loadPaisesDelJugador() {
-    console.log("sadasdqwasdcq", this.currentPlayerId);
     this.partidaService.getPartida(this.partidaId!)
       .subscribe({
         next: (partida: PartidaDto) => {
-          const me = partida.jugadores
-            .find(j => j.idJugador === this.currentPlayerId);
-          this.paisesList = me?.paises ?? [];
+          this.partida = partida;
+          this.paisesList = partida.jugadores.find(j=> j.id === this.currentPlayerId!)!.paises;
         },
         error: (err: any) => {
-          console.error('Error al cargar países del jugador:', err);
+          Swal.fire({
+            title: 'Error al cargar los paises del jugador',
+            //text: err,
+            icon: 'warning',
+            confirmButtonText: 'Aceptar',
+            customClass: {
+              popup: 'custom-modal-swal',
+              title: 'custom-modal-title-swal',
+              confirmButton: 'custom-modal-btn-swal'
+            }
+          });
           this.paisesList = [];
         }
       });
@@ -330,7 +398,17 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
             this.paused = true;
           },
           error: err => {
-            alert('No se pudo pausar la partida.');
+            Swal.fire({
+              title: 'No se pudo cargar la partida',
+              //text: err,
+              icon: 'warning',
+              confirmButtonText: 'Aceptar',
+              customClass: {
+                popup: 'custom-modal-swal',
+                title: 'custom-modal-title-swal',
+                confirmButton: 'custom-modal-btn-swal'
+              }
+            });
           }
         });
     } else {
@@ -341,7 +419,17 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
             this.paused = false;
           },
           error: err => {
-            alert('No se pudo reanudar la partida.');
+            Swal.fire({
+              title: 'No se pudo renaudar la partida',
+              //text: err,
+              icon: 'warning',
+              confirmButtonText: 'Aceptar',
+              customClass: {
+                popup: 'custom-modal-swal',
+                title: 'custom-modal-title-swal',
+                confirmButton: 'custom-modal-btn-swal'
+              }
+            });
           }
         });
     }
@@ -350,14 +438,46 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
   onIncorporarEjercito() {
     this.manualMode = true;
     this.phase = 'EJERCITOS';
-    this.partidaService.getPartida(this.currentPlayerId!).subscribe(p => {
-      const me = p.jugadores.find(j =>
-        j.idJugador === this.currentPlayerId)!;
-      this.paisesList = me.paises;
-      this.ejercitosRestantes = me.ejercitosAAgregar;
-      this.ejercitosAgregados.clear();
-    });
+
+    this.partidaService.getPartida(this.partidaId!)
+      .subscribe({
+        next: partida => {
+          console.log('ESTADO RECIBIDO:', partida.estado);
+          const jugadorLogueado = partida.jugadores
+            .find(jugador => jugador.id === this.currentPlayerId!);
+
+          this.paisesList = jugadorLogueado?.paises ?? [];
+
+          switch (partida.estado) {
+            case 'PRIMERA_RONDA':
+              this.ejercitosRestantes = 5;
+              break;
+            case 'SEGUNDA_RONDA':
+              this.ejercitosRestantes = 3;
+              break;
+            default:
+              this.ejercitosRestantes = 0;
+          }
+
+          this.ejercitosAgregados.clear();
+        },
+        error: err => {
+          Swal.fire({
+            title: 'Error al obtener ejércitos',
+            icon: 'warning',
+            confirmButtonText: 'Aceptar',
+            customClass: {
+              popup: 'custom-modal-swal',
+              title: 'custom-modal-title-swal',
+              confirmButton: 'custom-modal-btn-swal'
+            }
+          });
+          this.phase = 'ACCIONES';
+          this.manualMode = false;
+        }
+      });
   }
+
 
   onAtacar() {
     this.showAttackModal = true;
@@ -380,12 +500,33 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
       reagruparData.ejercitos,
     ).subscribe({
       next: () => {
-        alert('Reagrupación realizada');
+        //alert('Reagrupación realizada');
+        Swal.fire({
+          title: 'Reagrupación realizada',
+          //text: error,
+          icon: 'success',
+          confirmButtonText: 'Aceptar',
+          customClass: {
+            popup: 'custom-modal-swal',
+            title: 'custom-modal-title-swal',
+            confirmButton: 'custom-modal-btn-swal'
+          }
+        });
         this.cerrarReagruparModal();
       },
       error: (error) => {
         console.error('Error al reagrupar:', error);
-        alert('Error al realizar el reagrupamiento');
+        Swal.fire({
+          title: 'Error en el reagrupamiento',
+          //text: error,
+          icon: 'warning',
+          confirmButtonText: 'Aceptar',
+          customClass: {
+            popup: 'custom-modal-swal',
+            title: 'custom-modal-title-swal',
+            confirmButton: 'custom-modal-btn-swal'
+          }
+        });
       }
     });
   }
@@ -395,7 +536,7 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
       attackData.paisOrigen,
       attackData.paisDestino,
       attackData.ejercitoAtaque,
-      attackData.jugadorDefensor
+      attackData.jugadorDefensor.id
     ).subscribe({
       next: () => {
         console.log('Ataque realizado exitosamente');
@@ -403,7 +544,17 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
       },
       error: (error) => {
         console.error('Error al atacar:', error);
-        alert('Error al realizar el ataque');
+        Swal.fire({
+          title: 'Error al realizar el ataque', //error.error.message
+          //text: error,
+          icon: 'warning',
+          confirmButtonText: 'Aceptar',
+          customClass: {
+            popup: 'custom-modal-swal',
+            title: 'custom-modal-title-swal',
+            confirmButton: 'custom-modal-btn-swal'
+          }
+        });
       }
     });
   }
@@ -420,7 +571,17 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
           this.showRequestCardModal = true;
         },
         error: err => {
-          alert('No fue posible solicitar la tarjeta.');
+          Swal.fire({
+            title: 'Error al solicitar tarjeta',
+            //text: err,
+            icon: 'warning',
+            confirmButtonText: 'Aceptar',
+            customClass: {
+              popup: 'custom-modal-swal',
+              title: 'custom-modal-title-swal',
+              confirmButton: 'custom-modal-btn-swal'
+            }
+          });
         }
       });
   }

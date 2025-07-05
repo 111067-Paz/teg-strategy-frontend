@@ -56,6 +56,8 @@ export class UsuarioRegistroComponent {
         console.log('Registro exitoso:', response);
         this.showSuccess = true;
         setTimeout(() => {
+          speechSynthesis.speak(new SpeechSynthesisUtterance("¡El usuario se ha registrado con éxito!"));
+
           this.router.navigate(['/login']);
         }, 2000);
       },

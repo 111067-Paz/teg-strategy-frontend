@@ -2,12 +2,16 @@
   <!-- Header fijo -->
   <app-partida-header
     [playerName]="currentPlayer"
+    [myPlayerName]="myPlayerName"
+    [playerColor]="myPlayerColor"
+    [playerTurnoColor]="turnoActualColor"
     [phase]="phase"
     [paused]="paused"
     (objectiveRequested)="openObjetivo()"
     (misPaises)="onMisPaises()"
     (abandonarPartida)="onAbandonarPartida()"
     (togglePause)="onTogglePause()"
+    [estadoPartida]="partida?.estado!"
   ></app-partida-header>
   <!--                      (objectiveRequested)="onSecretClose()"-->
 
@@ -34,9 +38,10 @@
     [paisesList]="paisesList"
     [paisesAdyacentesYEnemigos]="paisesDestino"
     (close)="closeAttackModal()"
-    (attackConfirmed)="onAttackConfirmed($event)">
+    (attackConfirmed)="onAttackConfirmed($event)"
     (paisOrigenSeleccionado)="onPaisOrigenSeleccionado($event)">
   </app-attack-modal>
+
 
   <!-- Modal de Reagrupar -->
   <app-modo-reagrupar
@@ -61,6 +66,13 @@
       (requestCard)="onSolicitarTarjeta()"
       (finishTurn)="onFinishTurn()"
     ></app-partida-sidebar>
+
+    <app-solicitar-tarjeta
+      [visible]="showRequestCardModal"
+      [tarjeta]="tarjetaRecibida"
+      (close)="onTarjetaClose()">
+    </app-solicitar-tarjeta>
+
 
     <app-mapa></app-mapa>
   </div>

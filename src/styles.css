@@ -35,3 +35,47 @@
   background: #980000;
   box-shadow: 0 8px 38px 0 rgb(191, 0, 0);
 }
+
+.custom-modal-swal {
+  background: linear-gradient(90deg, #f5f5f0, #e0f7cc);
+  border-radius: 28px;
+  padding: 2rem;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 8px 38px rgba(0, 0, 0, 0.2);
+}
+.custom-modal-title-swal {
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+  color: #591307;
+}
+.custom-modal-btn-swal {
+  margin-bottom: 1.5rem;
+  font-weight: bold;
+  line-height: 1.4;
+  background-color: #550000;
+  border-radius: 12px;
+}
+.custom-modal-btn-swal:hover{
+  background: #980000;
+  box-shadow: 0 8px 38px 0 rgb(191, 0, 0);
+  color: #fff !important;
+}
+
+.custom-modal-cancel-btn-swal {
+  margin-bottom: 1.5rem;
+  font-weight: bold;
+  line-height: 1.4;
+  background-color: #266bb8;
+  color: #ffffff ;
+  border-radius: 12px;
+}
+
+.custom-modal-cancel-btn-swal:hover {
+  background-color: #1f6e00;
+  box-shadow: 0 8px 38px 0 rgb(31, 110, 0);
+  color: #ffffff !important;
+}

@@ -4,6 +4,9 @@ import {PartidaService} from '../../../core/services/partida.service';
 import {Router} from '@angular/router';
 import {AuthService} from '../../../core/services/auth.service';
 import {PartidaDto} from '../../../core/models/Partida';
+import {switchMap} from 'rxjs';
+import {JugadorService} from '../../../core/services/jugador.service';
+import Swal from 'sweetalert2';
 
 interface PlayerDto {
   id: number;
@@ -26,6 +29,7 @@ export class LobbyComponent implements OnInit, OnDestroy {
 
   private authService = inject(AuthService);
   private partidaService = inject(PartidaService);
+  private jugadorService = inject(JugadorService);
   private router = inject(Router);
 
   ngOnInit() {
@@ -43,37 +47,60 @@ export class LobbyComponent implements OnInit, OnDestroy {
   }
 
   loadPartida() {
-    const partidaGuardada = this.authService.getCurrentPartida();
-    if (!partidaGuardada) {
-      alert("No hay partida en curso");
+    this.partida = this.authService.getCurrentPartida();
+    if (!this.partida) {
+      //alert("No hay partida en curso");
+      Swal.fire({
+        title: 'No hay partida en curso',
+        //text: err,
+        icon: 'warning',
+        confirmButtonText: 'Aceptar',
+        customClass: {
+          popup: 'custom-modal-swal',
+          title: 'custom-modal-title-swal',
+          confirmButton: 'custom-modal-btn-swal'
+        }
+      });
       this.router.navigate(['/menu_principal']);
       return;
     }
 
-    console.log(partidaGuardada);
-    this.partidaService.obtenerPartidaPorId(partidaGuardada.id).subscribe({
+    console.log(this.partida);
+    this.partidaService.obtenerPartidaPorId(this.partida.id).subscribe({
       next: (data: PartidaDto) => {
         this.partida = data;
         this.token = data.token;
+        this.authService.setCurrentPartida(data);
 
         console.log(data);
-       //TODO: VERIFICAR EN EL BACK PORQUE REGRESA PRIMERA RONDA DEBERIA SER INICIADA
-        if(data.estado==='INICIADA'){
+        if(data.estado==='PRIMERA_RONDA'){
           console.log(data);
+          this.authService.setCurrentPartida(data);
           this.router.navigate(['/partida_layout']);
           if(this.intervalId) clearInterval((this.intervalId));
         }
 
         if (data.jugadores && Array.isArray(data.jugadores)) {
-          this.players = data.jugadores.map((j, i) => ({
-            id: i,
+          this.players = data.jugadores.map(j => ({
+            id: j.id,
             nombre: j.nombre,
             avatarUrl: j.esBot ? '/assets/images/soldado.png' : '/assets/images/soldado2.png'
           }));
         }
       },
       error: () => {
-        alert("No se pudo obtener la partida");
+        //alert("No se pudo obtener la partida");
+        Swal.fire({
+          title: 'No se pudo obtener la partida',
+          //text: err,
+          icon: 'warning',
+          confirmButtonText: 'Aceptar',
+          customClass: {
+            popup: 'custom-modal-swal',
+            title: 'custom-modal-title-swal',
+            confirmButton: 'custom-modal-btn-swal'
+          }
+        });
         this.router.navigate(['/menu_principal']);
       }
     });
@@ -95,20 +122,60 @@ export class LobbyComponent implements OnInit, OnDestroy {
   }
 
   iniciarPartida() {
-    console.log(this.partida);
     if (!this.partida) return;
-    console.log("acaaaaaaaaaaaaaa" + this.partida);
     this.partidaService.iniciarPartida(this.partida.id).subscribe({
-      next: (respuesta) => {
-        console.log(respuesta);
-        console.log(this.partida);
-        this.partida = respuesta;
-        this.authService.setCurrentPartida(this.partida);
-        this.router.navigate(['/partida_layout']);
-        console.log(this.partida);
+      next: (partida: PartidaDto) => {
+        this.partida = partida;
+        this.authService.setCurrentPartida(partida);
+        speechSynthesis.speak(
+          new SpeechSynthesisUtterance("¡Iniciando partida… espera un momento!")
+        );
+
+        //si el primer turno es del bot juega e inicia la partida lista para el jugador Humano
+        if (partida.turnoActual && partida.turnoActual.esBot) {
+          this.partidaService.jugarTurno(partida.id).pipe(
+
+            switchMap(() =>   this.jugadorService.finalizarTurno(partida.turnoActual.id)),
+            switchMap(() => this.partidaService.obtenerPartidaPorId(partida.id))
+          ).subscribe({
+            next: (partidaActualizada: PartidaDto) => {
+              this.partida = partidaActualizada;
+              this.authService.setCurrentPartida(partidaActualizada);
+              this.router.navigate(['/partida_layout']);
+            },
+            error: (err) => {
+              //alert('Error al ejecutar turno del bot: ' + err);
+              Swal.fire({
+                title: 'Error al ejecutar turno del bot',
+                //text: err,
+                icon: 'warning',
+                confirmButtonText: 'Aceptar',
+                customClass: {
+                  popup: 'custom-modal-swal',
+                  title: 'custom-modal-title-swal',
+                  confirmButton: 'custom-modal-btn-swal'
+                }
+              });
+              this.router.navigate(['/partida_layout']);
+            }
+          });
+        } else {
+          this.router.navigate(['/partida_layout']);
+        }
       },
       error: (err) => {
-        alert('No se pudo iniciar la partida'+err);
+        //alert('No se pudo iniciar la partida: '+err);
+        Swal.fire({
+          title: 'No se pudo iniciar la partida',
+          //text: err,
+          icon: 'warning',
+          confirmButtonText: 'Aceptar',
+          customClass: {
+            popup: 'custom-modal-swal',
+            title: 'custom-modal-title-swal',
+            confirmButton: 'custom-modal-btn-swal'
+          }
+        });
       }
     });
   }

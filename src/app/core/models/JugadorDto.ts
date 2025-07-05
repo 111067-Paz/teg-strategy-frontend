@@ -5,7 +5,7 @@ import {TarjetaObjetivoDto} from './TarjetaObjetivoDto';
 import {PaisJugadorDto, PaisPartidaDto} from './PaisJugadorDto';
 
 export interface JugadorPartidaDto {
-  idJugador: number;
+  id: number;
   nombre: string;
   color: ColorDto;
   paises: PaisJugadorDto[];

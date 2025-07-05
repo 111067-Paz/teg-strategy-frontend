@@ -13,16 +13,36 @@
 
   .player-name {
     margin-right: 0.5rem;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 20px;
+    border-radius: 20px;
+    text-align: center;
+    padding: 0 1rem;
+    color: #ffffff;
+
   }
 
   .actions {
     display: flex;
     gap: 0.5rem;
+    padding: 0 1rem;
   }
 
   > .logo:last-of-type {
     margin-left: auto;
     margin-right: 0.5rem;
   }
-
+}
+.info-label {
+  background-color: #6d0000; /* mismo rojo oscuro */
+  color: white;
+  padding: 6px 12px;
+  margin: 4px;
+  border: none;
+  border-radius: 20px;
+  font-weight: bold;
+  display: inline-block;
+  font-size: 14px;
+  text-align: center;
+  min-width: 200px;
 }

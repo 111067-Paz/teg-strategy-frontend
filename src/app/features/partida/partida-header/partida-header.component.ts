@@ -1,5 +1,8 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Component, EventEmitter, inject, Input, Output} from '@angular/core';
 import {Router} from '@angular/router';
+import {EstadoDto, EstadoPartida} from '../../../core/models/Estado';
+import {PartidaDto} from '../../../core/models/Partida';
+import {AuthService} from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-partida-header',
@@ -11,6 +14,7 @@ export class PartidaHeaderComponent {
 
   /** Nombre del jugador en turno, lo inyecta el padre */
   @Input() playerName: string = 'Jugador';
+  @Input() estadoPartida: string = "";
   /** Evento que dispara cuando se hace click en “Abandonar Partida” */
   @Input() phase!: 'OBJETIVO'|'PAISES'| 'EJERCITOS' |'ACCIONES';
   @Input() paused = false;
@@ -18,12 +22,38 @@ export class PartidaHeaderComponent {
   @Output() objectiveRequested = new EventEmitter<void>();
   @Output() misPaises          = new EventEmitter<void>();
   @Output() togglePause       = new EventEmitter<void>();
+  @Input() myPlayerName!: string;
+  @Input() playerColor: string = 'negro';
+  @Input() playerTurnoColor!: string;
+  colorMap: { [key: string]: string } = {
+    rojo: '#F3090FFF',
+    rosa: '#d51c88',
+    verde: '#1da322',
+    amarillo: '#c1a719',
+    negro: '#000000',
+    celeste: '#23a2b5',
+  };
 
-  constructor(private router: Router) {}
+
+
+  partida: PartidaDto | null = null;
+  authService = inject(AuthService);
+
+
+  constructor(private router: Router) {
+    this.partida = this.authService.getCurrentPartida();
+  }
 
   /** Navegar a la pantalla de reglas */
   viewRules(): void {
     this.router.navigate(['/reglas']);
+  }
+
+  getColor(): string {
+    return this.colorMap[this.playerColor] || this.playerColor || 'negro';
+  }
+  getColorTurno(): string {
+    return this.colorMap[this.playerTurnoColor] || this.playerColor || 'negro';
   }
 
   onRequestObjective() {

@@ -3,7 +3,7 @@
     <img src="/assets/images/soldado1.png" alt="Soldado">
   </div>
 
-  <span class="player-name">{{ playerName }}</span>
+  <span class="player-name"  [style.background-color]="getColor()">{{ myPlayerName }}</span>
 
   <div class="actions">
     <button class="menu-btn cerrar" (click)="viewRules()">
@@ -20,6 +20,18 @@
       (click)="onTogglePauseClick()">
       {{ paused ? 'Reanudar Partida' : 'Pausar Partida' }}
     </button>
+
+    <span class="info-label cerrar">
+      Turno actual:
+      <br>
+      <span class="player-name"  [style.background-color]="getColorTurno()">
+        {{ playerName }}
+      </span>
+    </span>
+
+    <span class="info-label cerrar">
+      Estado de la partida: {{ estadoPartida }}
+    </span>
   </div>
 
   <div class="logo">

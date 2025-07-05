@@ -3,13 +3,14 @@ import {HttpClient, HttpParams} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {TarjetaObjetivoDto} from '../models/TarjetaObjetivoDto';
 import {TarjetaPaisDto} from '../models/TarjetaPaisDto';
+import {JugadorPartidaDto} from '../models/JugadorDto';
 
 @Injectable({
   providedIn: 'root'
 })
 export class JugadorService {
 
-  private readonly API = 'https://anne-bacteria-march-kai.trycloudflare.com/jugador';
+  private readonly API = 'http://localhost:8080/jugador';
 
   private http = inject(HttpClient);
 
@@ -57,5 +58,17 @@ export class JugadorService {
     const params = new HttpParams()
       .set('idPaisRefuerzo', idPaisRefuerzo.toString());
     return this.http.post<void>(`${this.API}/${jugadorId}/canjear-tarjetas`, null, { params });
+  }
+
+  getById(id: number): Observable<JugadorPartidaDto>{
+    return this.http.get<JugadorPartidaDto>(`${this.API}/${id}`);
+  }
+
+  /**
+   * Consulta la cantidad de ejércitos a agregar para el jugador humano en la partida.
+   */
+  getEjercitosAAgregar(idJugador: number, idPartida: number): Observable<number> {
+    const url = `${this.API}/${idJugador}/partida/${idPartida}/ejercitos-a-agregar`;
+    return this.http.get<number>(url);
   }
 }

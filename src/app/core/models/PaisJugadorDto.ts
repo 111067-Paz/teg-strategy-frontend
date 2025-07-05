@@ -4,10 +4,10 @@ export interface PaisJugadorDto {
   id: number;
   nombre: string;
   ejercitos: number;
-  paisesLimitrofes: PaisResumenDto[];
+  idJugador: number;
 }
 
 export interface PaisPartidaDto {
   pais: PaisJugadorDto;
-  idJugador: number;
+  id: number;
 }

@@ -1,0 +1,94 @@
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.2);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #7d1b1b;
+  border: 4px solid #e4c590;
+  border-radius: 18px;
+  min-width: 340px;
+  max-width: 90vw;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  display: flex; flex-direction: column;
+  color: #fffbe7;
+}
+
+.modal-header {
+  padding: 1.2rem 1.5rem 1rem 1.5rem;
+  background: #7d1b1b;
+  border-bottom: 2px solid #e4c590;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+}
+
+.modal-header h2 {
+  margin: 0; color: #fffbe7; font-size: 1.5rem;
+}
+
+.close-btn {
+  background: none; border: none; color: #fffbe7;
+  font-size: 2rem; cursor: pointer; line-height: 1;
+  transition: color 0.2s;
+}
+.close-btn:hover {
+  color: #e4c590;
+}
+
+.modal-body {
+  padding: 2rem 1.5rem 1rem 1.5rem;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+.tarjeta-card {
+  background: #f9e9c6;
+  border: 3px solid #e4c590;
+  border-radius: 12px;
+  padding: 1.2rem 2rem;
+  min-width: 220px;
+  text-align: center;
+  color: #7d1b1b;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+.tarjeta-figura {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #7d1b1b;
+  margin-bottom: 0.7rem;
+}
+
+.tarjeta-pais {
+  color: #3c2415;
+  font-size: 1rem;
+}
+
+.modal-footer {
+  padding: 1.2rem 1.5rem 1.2rem 1.5rem;
+  background: #7d1b1b;
+  border-top: 2px solid #e4c590;
+  display: flex; justify-content: flex-end;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+
+.btn-cancelar {
+  background: #e4c590;
+  color: #7d1b1b;
+  border: none;
+  border-radius: 10px;
+  padding: 0.5rem 2rem;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+  transition: background 0.2s, color 0.2s;
+}
+.btn-cancelar:hover {
+  background: #fffbe7;
+  color: #a86a1b;
+}

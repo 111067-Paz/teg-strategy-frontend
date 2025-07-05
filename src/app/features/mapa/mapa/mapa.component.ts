@@ -7,10 +7,15 @@ import {PartidaService} from '../../../core/services/partida.service';
 import {PaisPartidaDto} from '../../../core/models/PaisJugadorDto';
 import {JugadorPartidaDto} from '../../../core/models/JugadorDto';
 import {Router, RouterLink, RouterModule} from '@angular/router';
+import Swal from 'sweetalert2';
+import {CommonModule, NgClass} from '@angular/common';
 
 @Component({
   selector: 'app-mapa',
   templateUrl: './mapa.component.html',
+  imports: [
+    NgClass, CommonModule
+  ],
   styleUrls: ['./mapa.component.css']
 })
 export class MapaComponent implements OnInit {
@@ -18,41 +23,55 @@ export class MapaComponent implements OnInit {
   paises: PaisPartidaDto[] = [];
   paisSeleccionado: PaisPartidaDto | null = null;
   paisSeleccionadoId: string | null = null;
-  partidaService = inject(PartidaService);
   errorMessage: string | null = null;
   authService = inject(AuthService);
-  partidaId: number | undefined;
+  partida: PartidaDto | null;
   usuarioId: number | null;
+  idJugador: number = 0;
   router: Router = inject(Router);
+
+  infoBoxData: {
+    nombre: string;
+    ejercitos: number;
+    dueno: string;
+  } | null = null;
+  infoBoxPosition: { x: number; y: number } | null = null;
 
   @ViewChild('mapSvg', { static: true }) mapRef!: ElementRef<SVGSVGElement>;
 
   constructor() {
-    this.partidaId = this.authService.getCurrentPartida()?.id;
+    this.partida = this.authService.getCurrentPartida();
     this.usuarioId = this.authService.getUserId();
+    this.idJugador = this.authService.getJugadorId()!;
   }
 
   ngOnInit(): void {
-    if (!this.partidaId || !this.usuarioId) {
+    if (!this.partida || !this.usuarioId) {
       this.router.navigate(['/menu_principal']);
-      alert("No hay partidas en curso");
+      Swal.fire({
+        title: 'No hay partidas en curso',
+        //text: err,
+        icon: 'warning',
+        confirmButtonText: 'Aceptar',
+        customClass: {
+          popup: 'custom-modal-swal',
+          title: 'custom-modal-title-swal',
+          confirmButton: 'custom-modal-btn-swal'
+        }
+      });
+      this.router.navigate(['/login']);
+      //alert("No hay partidas en curso");
       return;
     }
     this.listarPaises();
   }
 
   listarPaises(): void {
-    this.partidaService.obtenerPartidaPorId(this.partidaId!).subscribe({
-      next: response => {
-        this.jugadores = response.jugadores;
-        this.obtenerPaises(this.jugadores);
-        this.setupSvgClickListeners();
-      },
-      error: err => {
-        console.log(err);
-        this.errorMessage = "Ocurrio un error al obtener los paises";
-      }
-    })
+    if (this.partida){
+      this.jugadores = this.partida.jugadores;
+      this.obtenerPaises(this.jugadores);
+      this.setupSvgClickListeners();
+    }
   }
   obtenerPaises(jugadores: JugadorPartidaDto[]): void {
     this.paises = [];
@@ -61,7 +80,7 @@ export class MapaComponent implements OnInit {
       jugador.paises.forEach(paisJugador => {
         const paisPartida: PaisPartidaDto = {
           pais: paisJugador,
-          idJugador: jugador.idJugador
+          id: jugador.id
         };
         this.paises.push(paisPartida);
       });
@@ -89,30 +108,66 @@ export class MapaComponent implements OnInit {
 
     if (countryIdStr) {
       const countryId = parseInt(countryIdStr, 10); // Convertir ID de string a número
-      this.seleccionarPais(countryId);
+      this.seleccionarPais(countryId, target);
     }
   }
 
-  /**
-   * Selecciona un país, haciendo una llamada al servicio para obtener su DTO completo.
-   * @param id El ID numérico del país.
-   */
-  seleccionarPais(id: number): void {
-    if (this.paisSeleccionado?.pais.id === id) {
+  seleccionarPais(id: number, svgElement: SVGElement): void {
+    // --- CAMBIO AQUÍ: Verificar si paisSeleccionado existe antes de acceder a .pais ---
+    if (this.paisSeleccionado && this.paisSeleccionado.pais.id === id) {
       this.paisSeleccionado = null;
-      this.paisSeleccionadoId = null; // Para actualizar el estilo del SVG
+      this.paisSeleccionadoId = null;
+      this.infoBoxData = null;
+      this.infoBoxPosition = null;
       console.log('País deseleccionado.');
       return;
     }
-    const paisEncontrado = this.paises.find((pais) => pais.pais.id === id)!;
+
+    const paisEncontrado = this.paises.find((paisPartida) => paisPartida.pais.id === id);
+
     if (paisEncontrado) {
       this.paisSeleccionado = paisEncontrado;
       this.paisSeleccionadoId = id.toString();
+
+      const dueno = this.jugadores.find(j => j.id === paisEncontrado.id)?.nombre || 'Sin Dueño';
+      this.infoBoxData = {
+        nombre: paisEncontrado.pais.nombre,
+        ejercitos: paisEncontrado.pais.ejercitos,
+        dueno: dueno
+      };
+
+      const bbox = svgElement.getBoundingClientRect();
+      this.infoBoxPosition = {
+        x: bbox.right + 10,
+        y: bbox.top - 50
+      };
+      if (this.infoBoxPosition.y < 0) this.infoBoxPosition.y = 10;
+      if (this.infoBoxPosition.x + 200 > window.innerWidth) this.infoBoxPosition.x = window.innerWidth - 210;
+
+      console.log('País seleccionado y datos para cartelito:', this.infoBoxData);
+    } else {
+      console.warn(`No se encontró el país con ID ${id} en los datos de la partida.`);
+      this.paisSeleccionado = null;
+      this.paisSeleccionadoId = null;
+      this.infoBoxData = null;
+      this.infoBoxPosition = null;
     }
-    console.log(paisEncontrado);
   }
 
   estaSeleccionado(paisId: string): boolean {
     return this.paisSeleccionadoId === paisId;
+  }
+
+  esPaisEnTurno(paisId: string): boolean {
+    return !!this.partida
+      && !!this.idJugador
+      && this.partida.jugadores.find(j=> j.id === this.idJugador)!.paises
+        .some(p => p.id.toString() === paisId);
+  }
+  closeInfoBox(): void {
+    this.infoBoxData = null;
+    this.infoBoxPosition = null;
+    this.paisSeleccionado = null; // Deseleccionar el país también
+    this.paisSeleccionadoId = null;
   }
 }
