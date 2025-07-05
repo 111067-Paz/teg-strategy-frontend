@@ -16,6 +16,7 @@
     </div>
     <div class="ok-container">
       <button class="menu-btn cerrar"
+              [disabled]="disabled"
               (click)="onTerritoryOk()">
         OK
       </button>
@@ -44,11 +45,11 @@
 
   @if (phase !== 'PAISES' && phase !== 'EJERCITOS') {
     <div class="actions-group">
-    <button class="menu-btn cerrar" (click)="onIncorporate()">Incorporar Ejército</button>
-    <button class="menu-btn cerrar" (click)="onAttack()">Atacar</button>
-    <button class="menu-btn cerrar" (click)="onRegroup()">Reagrupar</button>
-    <button class="menu-btn cerrar" (click)="onDefensiveTrade()">Canje Defensivo</button>
-    <button class="menu-btn cerrar" (click)="onRequestCard()">Solicitar Tarjeta</button>
+    <button class="menu-btn cerrar" (click)="onIncorporate()" [disabled]="disabled">Incorporar Ejército</button>
+    <button class="menu-btn cerrar" (click)="onAttack()" [disabled]="disabled">Atacar</button>
+    <button class="menu-btn cerrar" (click)="onRegroup()" [disabled]="disabled">Reagrupar</button>
+    <button class="menu-btn cerrar" (click)="onDefensiveTrade()" [disabled]="disabled">Canje Defensivo</button>
+    <button class="menu-btn cerrar" (click)="onRequestCard()" [disabled]="disabled">Solicitar Tarjeta</button>
     </div>
     <div class="end-turn">
     <button class="menu-btn cerrar" (click)="onFinishTurn()">Finalizar mi turno</button>

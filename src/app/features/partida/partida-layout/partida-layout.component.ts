@@ -622,4 +622,8 @@ export class PartidaLayoutComponent implements OnInit, OnDestroy {
     this.subscription.unsubscribe();
     this.timerSub.unsubscribe();
   }
+
+  get esMiTurno(): boolean {
+    return this.currentPlayer === this.myPlayerName;
+  }
 }

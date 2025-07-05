@@ -53,6 +53,7 @@
   <!-- Contenedor sidebar + mapa -->
   <div class="partida-container">
     <app-partida-sidebar
+      [disabled]="!esMiTurno"
       [phase]="phase"
       [paisesList]="paisesList"
       [ejercitosRestantes]="ejercitosRestantes"
