@@ -5,6 +5,7 @@
       <div class="territory-header">
         Tus {{ paisesList.length }} países son:
       </div>
+      <div class="territory-list-container">
       <ul class="territory-list">
         @for (pais of paisesList; track pais) {
           <li class="territory-item">
@@ -13,10 +14,10 @@
           </li>
         }
       </ul>
+      </div>
     </div>
     <div class="ok-container">
       <button class="menu-btn cerrar"
-              [disabled]="disabled"
               (click)="onTerritoryOk()">
         OK
       </button>
@@ -28,14 +29,17 @@
       <div class="territory-header">
         Colocar Ejércitos (restan {{ ejercitosRestantes }})
       </div>
-      <ul class="territory-list">
-        @for (pais of paisesList; track pais) {
-          <li class="territory-item" (click)="onCountryClick(pais)">
-            <span class="territory-name">{{ pais.nombre }}</span>
-            <span class="territory-count">{{ pais.ejercitos }}</span>
-          </li>
-        }
-      </ul>
+      <div class="territory-list-container">
+        <ul class="territory-list">
+          @for (pais of paisesList; track pais) {
+            <li class="territory-item" (click)="onCountryClick(pais)">
+              <span class="territory-name">{{ pais.nombre }}</span>
+              <span class="territory-count">{{ pais.ejercitos }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
       <div class="remaining-box">{{ ejercitosRestantes }}</div>
       <div class="ok-container">
         <button class="menu-btn cerrar" (click)="onTerritoryOk()">OK</button>
